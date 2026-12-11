@@ -1,172 +1,441 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Wedding of Aisyah & Rizky</title>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Poppins',sans-serif;background:#b07a5a;color:#4a2c1a;overflow-x:hidden}
-.bg-fixed{position:fixed;inset:0;z-index:-2;background:url('terracotta-bg.jpg') center center / cover no-repeat}
-.bg-fixed::after{content:'';position:absolute;inset:0;background:rgba(255,244,235,0.18)}
-section{position:relative;padding:60px 20px;display:flex;flex-direction:column;align-items:center;text-align:center;min-height:100vh;justify-content:center;background:rgba(255,248,242,0.28)}
-.cover-sec{background:rgba(255,248,242,0.10)}
-.script{font-family:'Great Vibes',cursive;font-size:58px;line-height:1;color:#5a2e1a}
-.label{letter-spacing:4px;font-size:11px;font-weight:600;margin:12px 0}
-.divider{width:60px;height:1px;background:#8a4b2e;margin:12px auto}
-.countdown{display:flex;gap:8px;justify-content:center;margin:20px 0}
-.countdown div{background:#fff;border-radius:14px;padding:12px 6px;width:68px;box-shadow:0 6px 18px rgba(0,0,0,.10)}
-.countdown b{font-size:22px;display:block}
-.countdown span{font-size:10px;letter-spacing:1px}
-.main-photo{width:270px;height:370px;object-fit:cover;border-radius:140px 140px 18px 18px;border:8px solid #fff;box-shadow:0 14px 34px rgba(0,0,0,.25);background:url('terracotta-bg.jpg') center/cover}
-.card{background:rgba(255,255,255,0.86);border-radius:22px;padding:28px 20px;width:100%;max-width:390px;box-shadow:0 10px 26px rgba(0,0,0,.08);margin:12px 0}
-.card img{width:100%;height:260px;object-fit:cover;border-radius:140px 140px 14px 14px;background:url('terracotta-bg.jpg') center/cover}
-h2{font-family:'Great Vibes',cursive;font-size:42px;color:#6b3a23;font-weight:400}
-h3{font-size:18px;margin:12px 0 6px}
-p{font-size:14px;line-height:1.75}
-.badge{background:#8a4b2e;color:#fff;padding:8px 18px;border-radius:20px;font-size:12px;display:inline-block;margin-bottom:12px}
-input,select,textarea{width:100%;padding:14px;border:1px solid #e5d5c8;border-radius:12px;margin:7px 0;font-family:inherit;font-size:14px;background:#fff}
-.btn{background:#8a4b2e;color:#fff;border:none;padding:15px;border-radius:30px;width:100%;font-size:15px;font-weight:600;margin-top:8px;cursor:pointer}
-.btn-light{background:#fff;color:#8a4b2e;border:1px solid #8a4b2e}
-.gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:390px;margin:14px 0}
-.gallery div{height:160px;border-radius:14px;background:url('terracotta-bg.jpg') center/cover;border:4px solid #fff;box-shadow:0 6px 14px rgba(0,0,0,.10)}
-.flower{font-size:30px}
-.small-note{font-size:12px;opacity:.7;margin-top:10px}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Wedding of Aisyah & Rizky</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: #4a2c1a;
+      overflow-x: hidden;
+      background: #c98a6a;
+    }
+    .bg-fixed {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background: url('terracotta-bg.jpg') center / cover no-repeat;
+    }
+    .bg-fixed::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 244, 235, 0.18);
+    }
+    /* ================= COVER ================= */
+    #cover {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: url('terracotta-bg.jpg') center / cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+    }
+    .cover-card {
+      width: 100%;
+      max-width: 340px;
+      background: rgba(255, 235, 220, 0.28);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 22px;
+      padding: 30px 20px 26px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    }
+    .cover-card .top {
+      letter-spacing: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #fff;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+    .names {
+      font-family: 'Great Vibes', cursive;
+      font-size: 58px;
+      line-height: 0.95;
+      color: #fff;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+      margin: 10px 0 8px;
+    }
+    .cover-card .date {
+      letter-spacing: 3px;
+      font-weight: 700;
+      color: #fff;
+      font-size: 15px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+    .heart {
+      font-size: 26px;
+      margin: 12px 0 8px;
+    }
+    .kepada {
+      color: #fff;
+      font-size: 13px;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    }
+    .guest {
+      background: #fff;
+      color: #8a4b2e;
+      font-weight: 700;
+      border-radius: 12px;
+      padding: 13px;
+      margin: 8px 0 0;
+      font-size: 15px;
+    }
+    .btn-open {
+      background: #fff;
+      color: #8a4b2e;
+      border: none;
+      width: 100%;
+      max-width: 340px;
+      padding: 16px;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 16px;
+      margin-top: 14px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+    /* ================= ISI ================= */
+    section {
+      position: relative;
+      padding: 60px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-height: 100vh;
+      justify-content: center;
+      background: rgba(255, 248, 242, 0.28);
+    }
+    .label {
+      letter-spacing: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      margin: 12px 0;
+    }
+    .script {
+      font-family: 'Great Vibes', cursive;
+      font-size: 52px;
+      line-height: 1;
+      color: #5a2e1a;
+    }
+    .countdown {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin: 20px 0;
+    }
+    .countdown div {
+      background: #fff;
+      border-radius: 14px;
+      padding: 12px 6px;
+      width: 68px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.10);
+    }
+    .countdown b {
+      font-size: 22px;
+      display: block;
+    }
+    .countdown span {
+      font-size: 10px;
+      letter-spacing: 1px;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.86);
+      border-radius: 22px;
+      padding: 28px 20px;
+      width: 100%;
+      max-width: 390px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.08);
+      margin: 12px 0;
+    }
+    .card img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 140px 140px 14px 14px;
+      background: url('terracotta-bg.jpg') center / cover;
+    }
+    h2 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 42px;
+      color: #6b3a23;
+      font-weight: 400;
+    }
+    h3 {
+      font-size: 18px;
+      margin: 12px 0 6px;
+    }
+    p {
+      font-size: 14px;
+      line-height: 1.75;
+    }
+    .badge {
+      background: #8a4b2e;
+      color: #fff;
+      padding: 8px 18px;
+      border-radius: 20px;
+      font-size: 12px;
+      display: inline-block;
+      margin-bottom: 12px;
+    }
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #e5d5c8;
+      border-radius: 12px;
+      margin: 7px 0;
+      font-family: inherit;
+      font-size: 14px;
+      background: #fff;
+    }
+    .btn {
+      background: #8a4b2e;
+      color: #fff;
+      border: none;
+      padding: 15px;
+      border-radius: 30px;
+      width: 100%;
+      font-size: 15px;
+      font-weight: 600;
+      margin-top: 8px;
+      cursor: pointer;
+    }
+    .main-photo {
+      width: 270px;
+      height: 370px;
+      object-fit: cover;
+      border-radius: 140px 140px 18px 18px;
+      border: 8px solid #fff;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.25);
+      background: url('terracotta-bg.jpg') center / cover;
+    }
+  </style>
 </head>
 <body>
-<div class="bg-fixed"></div>
+  <div class="bg-fixed"></div>
 
-<!-- COVER -->
-<section class="cover-sec">
-<div class="label">THE WEDDING OF</div>
-<div class="script">Aisyah<br>& Rizky</div>
-<div class="label">— SAVE THE DATE —</div>
-<p>Minggu, 15 Desember 2026</p>
-<div class="countdown">
-<div><b id="d">03</b><span>HARI</span></div>
-<div><b id="h">10</b><span>JAM</span></div>
-<div><b id="m">52</b><span>MENIT</span></div>
-<div><b id="s">32</b><span>DETIK</span></div>
-</div>
-<div style="position:relative;margin-top:10px">
-<img class="main-photo" src="terracotta-bg.jpg" alt="Aisyah & Rizky">
-<div style="position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.45);color:#fff;padding:7px 14px;border-radius:20px;font-size:12px;white-space:nowrap">AISYAH & RIZKY ❤️</div>
-</div>
-</section>
+  <!-- COVER DEPAN -->
+  <div id="cover">
+    <div class="cover-card">
+      <div class="top">THE WEDDING OF</div>
+      <div class="names">
+        Aisyah
+        <br>
+        & Rizky
+      </div>
+      <div class="date">15 . 12 . 2026</div>
+      <div class="heart">❤️</div>
+      <div class="kepada">Kepada Yth</div>
+      <div class="guest">Tamu Undangan</div>
+    </div>
+    <button class="btn-open" onclick="openInvite()">
+      Buka Undangan ♥
+    </button>
+  </div>
 
-<!-- AYAT -->
-<section>
-<div class="flower">🌸</div>
-<div class="label">DENGAN PENUH SYUKUR</div>
-<div class="card">
-<p style="font-size:22px;line-height:2.1;font-weight:500">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُمْ مِنْ أَنْفُسِكُمْ أَزْوَاجًا لِتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِقَوْمٍ يَتَفَكَّرُونَ</p>
-<div class="divider"></div>
-<p>"Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang."</p>
-<p style="margin-top:14px;font-weight:600">QS. AR-RUM : 21</p>
-</div>
-</section>
+  <!-- ISI SETELAH BUKA -->
+  <div id="isi" style="display:none">
 
-<!-- BRIDE & GROOM -->
-<section>
-<div class="label">BRIDE & GROOM</div>
-<h2>Mempelai</h2>
-<div class="card">
-<img src="terracotta-bg.jpg" alt="Aisyah">
-<h2>Aisyah Putri</h2>
-<p>Putri dari Bapak H. Ahmad & Ibu Siti</p>
-<div style="font-size:22px;margin-top:10px">❤️</div>
-</div>
-<div class="card">
-<img src="terracotta-bg.jpg" alt="Rizky">
-<h2>Rizky Pratama</h2>
-<p>Putra dari Bapak H. Budi & Ibu Ani</p>
-<div style="font-size:22px;margin-top:10px">❤️</div>
-</div>
-</section>
+    <!-- HOME / COUNTDOWN -->
+    <section>
+      <div class="label">THE WEDDING OF</div>
+      <div class="script">Aisyah & Rizky</div>
+      <p style="margin-top:10px">
+        Minggu, 15 Desember 2026
+      </p>
+      <div class="countdown">
+        <div>
+          <b id="d">03</b>
+          <span>HARI</span>
+        </div>
+        <div>
+          <b id="h">10</b>
+          <span>JAM</span>
+        </div>
+        <div>
+          <b id="m">52</b>
+          <span>MENIT</span>
+        </div>
+        <div>
+          <b id="s">32</b>
+          <span>DETIK</span>
+        </div>
+      </div>
+      <div class="main-photo"></div>
+      <p style="margin-top:14px;background:rgba(0,0,0,.35);color:#fff;padding:6px 14px;border-radius:20px;font-size:12px">
+        AISYAH & RIZKY ❤️
+      </p>
+    </section>
 
-<!-- DETAIL ACARA -->
-<section>
-<div class="label">DETAIL ACARA</div>
-<h2>Save The Date</h2>
-<div class="card">
-<span class="badge">AKAD NIKAH</span>
-<h3>Minggu, 15 Desember 2026</h3>
-<p>09.00 WIB<br>Gedung Serbaguna Mahkota, Jakarta Selatan</p>
-</div>
-<div class="card">
-<span class="badge">RESEPSI</span>
-<h3>Minggu, 15 Desember 2026</h3>
-<p>11.00 - 14.00 WIB<br>Gedung Serbaguna Mahkota<br>Dresscode : Terracotta, Beige & Sage</p>
-<button class="btn">📍 Lihat Lokasi</button>
-</div>
-</section>
+    <!-- AYAT -->
+    <section>
+      <div class="label">DENGAN PENUH SYUKUR</div>
+      <div style="font-size:30px">🌸</div>
+      <div class="card">
+        <p style="font-size:22px;line-height:2.1">
+          وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُمْ مِنْ أَنْفُسِكُمْ أَزْوَاجًا لِتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِقَوْمٍ يَتَفَكَّرُونَ
+        </p>
+        <p style="margin-top:14px">
+          "Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang."
+        </p>
+        <p style="margin-top:14px;font-weight:700">
+          QS. AR-RUM : 21
+        </p>
+      </div>
+    </section>
 
-<!-- LOVE STORY -->
-<section>
-<div class="label">OUR LOVE STORY</div>
-<h2>How We Met</h2>
-<div class="card"><b>2020 - Pertama Bertemu</b><p>Tak sengaja bertemu di sebuah acara, dan sejak itu semuanya berubah.</p></div>
-<div class="card"><b>2023 - Lamaran</b><p>Dengan niat karena Allah, Rizky datang melamar Aisyah.</p></div>
-<div class="card"><b>2024 - Makin Dekat</b><p>Melewati banyak hal bersama, tawa, dan mimpi bersama.</p></div>
-<div class="card"><b>2026 - Menikah ❤️</b><p>Dan kini, kami siap mengikat janji suci sehidup semati.</p></div>
-</section>
+    <!-- BRIDE & GROOM -->
+    <section>
+      <div class="label">BRIDE & GROOM</div>
+      <h2>Mempelai</h2>
+      <div class="card">
+        <img src="terracotta-bg.jpg" alt="Aisyah">
+        <h2>Aisyah Putri</h2>
+        <p>
+          Putri dari Bapak H. Ahmad & Ibu Siti
+        </p>
+        <div style="font-size:22px">❤️</div>
+      </div>
+      <div class="card">
+        <img src="terracotta-bg.jpg" alt="Rizky">
+        <h2>Rizky Pratama</h2>
+        <p>
+          Putra dari Bapak H. Budi & Ibu Ani
+        </p>
+        <div style="font-size:22px">❤️</div>
+      </div>
+    </section>
 
-<!-- GALLERY -->
-<section>
-<div class="label">GALLERY</div>
-<h2>Momen Kami</h2>
-<div class="gallery"><div></div><div></div><div></div><div></div></div>
-<p class="small-note">Galeri foto akan tampil dengan background bunga yang sama seperti cover.</p>
-</section>
+    <!-- DETAIL ACARA -->
+    <section>
+      <div class="label">DETAIL ACARA</div>
+      <h2>Save The Date</h2>
+      <div class="card">
+        <span class="badge">AKAD NIKAH</span>
+        <h3>Minggu, 15 Desember 2026</h3>
+        <p>
+          09.00 WIB
+          <br>
+          Gedung Serbaguna Mahkota, Jakarta Selatan
+        </p>
+      </div>
+      <div class="card">
+        <span class="badge">RESEPSI</span>
+        <h3>Minggu, 15 Desember 2026</h3>
+        <p>
+          11.00 - 14.00 WIB
+          <br>
+          Gedung Serbaguna Mahkota
+          <br>
+          Dresscode : Terracotta, Beige & Sage
+        </p>
+        <button class="btn">📍 Lihat Lokasi</button>
+      </div>
+    </section>
 
-<!-- GIFT -->
-<section>
-<div class="label">WEDDING GIFT</div>
-<h2>Tanda Kasih</h2>
-<div class="card">
-<p>Doa restu Anda adalah hadiah terindah. Namun jika berkenan memberi tanda kasih, dapat melalui :</p>
-<p style="margin-top:14px"><b>BCA - 1234567890</b><br>a.n Aisyah Putri</p>
-<button class="btn btn-light">Salin No. Rekening</button>
-</div>
-</section>
+    <!-- LOVE STORY -->
+    <section>
+      <div class="label">OUR LOVE STORY</div>
+      <h2>How We Met</h2>
+      <div class="card">
+        <b>2020 - Pertama Bertemu</b>
+        <p>
+          Tak sengaja bertemu di sebuah acara, dan sejak itu semuanya berubah.
+        </p>
+      </div>
+      <div class="card">
+        <b>2023 - Lamaran</b>
+        <p>
+          Dengan niat karena Allah, Rizky datang melamar Aisyah.
+        </p>
+      </div>
+      <div class="card">
+        <b>2026 - Menikah ❤️</b>
+        <p>
+          Dan kini, kami siap mengikat janji suci sehidup semati.
+        </p>
+      </div>
+    </section>
 
-<!-- RSVP & WISHES -->
-<section>
-<div class="label">RSVP</div>
-<h2>Konfirmasi Kehadiran</h2>
-<div class="card">
-<input placeholder="Nama Kamu">
-<select><option>Hadir</option><option>Berhalangan</option></select>
-<input placeholder="Jumlah Tamu (cth: 2)">
-<button class="btn">Kirim RSVP →</button>
-</div>
-<div class="label" style="margin-top:24px">WISHES</div>
-<h2>Doa & Ucapan</h2>
-<div class="card">
-<input placeholder="Nama Kamu">
-<textarea rows="3" placeholder="Tulis ucapan..."></textarea>
-<button class="btn">Kirim Ucapan →</button>
-</div>
-<div style="margin-top:28px">
-<div class="flower">🌸</div>
-<p>Thank you ❤️<br><b style="font-size:18px">Aisyah & Rizky</b></p>
-<p class="small-note">15 . 12 . 2026 - Jakarta Selatan</p>
-</div>
-</section>
+    <!-- RSVP -->
+    <section>
+      <div class="label">RSVP</div>
+      <h2>Konfirmasi Kehadiran</h2>
+      <div class="card">
+        <input placeholder="Nama Kamu">
+        <select>
+          <option>Hadir</option>
+          <option>Berhalangan</option>
+        </select>
+        <button class="btn">Kirim RSVP →</button>
+      </div>
+      <div class="label" style="margin-top:20px">WISHES</div>
+      <h2>Doa & Ucapan</h2>
+      <div class="card">
+        <input placeholder="Nama Kamu">
+        <textarea rows="3" placeholder="Tulis ucapan..."></textarea>
+        <button class="btn">Kirim Ucapan →</button>
+      </div>
+      <p style="margin-top:24px">
+        Thank you ❤️
+        <br>
+        <b>Aisyah & Rizky</b>
+      </p>
+    </section>
 
-<script>
-const target = new Date('2026-12-15T09:00:00').getTime();
-function update(){
-let diff = target - Date.now(); if(diff<0) diff=0;
-let d=Math.floor(diff/86400000), h=Math.floor(diff%86400000/3600000), m=Math.floor(diff%3600000/60000), s=Math.floor(diff%60000/1000);
-document.getElementById('d').innerText=String(d).padStart(2,'0');
-document.getElementById('h').innerText=String(h).padStart(2,'0');
-document.getElementById('m').innerText=String(m).padStart(2,'0');
-document.getElementById('s').innerText=String(s).padStart(2,'0');
-}
-update(); setInterval(update,1000);
-</script>
+  </div>
+
+  <script>
+    function openInvite() {
+      document.getElementById('cover').style.display = 'none';
+      document.getElementById('isi').style.display = 'block';
+      window.scrollTo(0, 0);
+    }
+
+    const target = new Date('2026-12-15T09:00:00').getTime();
+
+    function update() {
+      let diff = target - Date.now();
+      if (diff < 0) diff = 0;
+      let d = Math.floor(diff / 86400000);
+      let h = Math.floor(diff % 86400000 / 3600000);
+      let m = Math.floor(diff % 3600000 / 60000);
+      let s = Math.floor(diff % 60000 / 1000);
+      document.getElementById('d').innerText = String(d).padStart(2, '0');
+      document.getElementById('h').innerText = String(h).padStart(2, '0');
+      document.getElementById('m').innerText = String(m).padStart(2, '0');
+      document.getElementById('s').innerText = String(s).padStart(2, '0');
+    }
+
+    update();
+    setInterval(update, 1000);
+
+    // Nama tamu dari link ?to=Nama
+    const params = new URLSearchParams(location.search);
+    const to = params.get('to');
+    if (to) {
+      document.querySelectorAll('.guest').forEach(function(e) {
+        e.textContent = to;
+      });
+    }
+  </script>
 </body>
 </html>
