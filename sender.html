@@ -1,1 +1,113 @@
-
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sender Kit - Aisyah & Rizky</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Poppins',sans-serif;background:#8B4A2F;padding:20px;color:#2E1205}
+.wrap{max-width:480px;margin:auto}
+h1{font-family:'Great Vibes',cursive;font-size:52px;text-align:center;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.3)}
+.sub{text-align:center;color:#FFE8D6;font-size:13px;font-weight:600;margin-top:-6px}
+.card{background:#FFFDF8;border-radius:22px;padding:22px;margin-top:18px;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.card h3{font-size:16px}
+.card p{font-size:13px;color:#7A5A45;margin-top:4px}
+label{font-size:12px;font-weight:800;letter-spacing:1px;color:#6B2E0F;display:block;margin-top:16px}
+input,select,textarea{width:100%;padding:14px;border:1.5px solid #E8C9B5;border-radius:14px;margin-top:6px;font-family:'Poppins',sans-serif;font-size:14px;background:#fff;color:#2E1205}
+textarea{height:130px;resize:none;line-height:1.6}
+.btn{background:#6B2E0F;color:#fff;border:none;padding:14px;border-radius:100px;font-weight:800;cursor:pointer;width:100%;margin-top:12px;font-size:14px}
+.btn-green{background:#25D366;color:#fff}
+.btn-outline{background:#fff;color:#6B2E0F;border:2px solid #6B2E0F}
+.link-box{background:#FFF3E8;border:1.5px dashed #C67B5C;padding:12px;border-radius:14px;font-size:13px;word-break:break-all;margin-top:10px}
+.guest-item{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px dashed #E8C9B5}
+.pill{display:inline-block;background:#FFE8D6;color:#6B2E0F;padding:6px 12px;border-radius:20px;font-size:11px;font-weight:800;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Aisyah & Rizky</h1>
+<p class="sub">SENDER KIT • KIRIM UNDANGAN 10 DETIK</p>
+<div class="card">
+<h3>1. Siapa Tamu nya?</h3>
+<p>Ketik nama tamu, link nya otomatis jadi!</p>
+<label>NAMA TAMU</label>
+<input id="namaTamu" placeholder="Contoh: Kak Sarah & Bang Dimas" oninput="buatLink()">
+<label>NAMA PENGIRIM</label>
+<input id="namaPengirim" placeholder="Aisyah & Rizky" value="Aisyah & Rizky" oninput="buatLink()">
+<label>LINK UNDANGAN</label>
+<div class="link-box" id="linkHasil">https://undangan-aisyah-rizky.vercel.app/?to=Tamu+Undangan</div>
+<button class="btn" onclick="salinLink()">📋 Salin Link</button>
+<button class="btn btn-outline" onclick="tambahTamu()">➕ Simpan ke Daftar Tamu</button>
+</div>
+<div class="card">
+<h3>2. Pesan WhatsApp nya</h3>
+<p>Udah otomatis pake nama tamu nya!</p>
+<label>PILIH GAYA PESAN</label>
+<select id="gayaPesan" onchange="buatLink()">
+<option value="formal">Formal - Buat Orang Tua / Guru</option>
+<option value="santai" selected>Santai - Buat Teman / Sepupu</option>
+<option value="pendek">Pendek - Buat Grup / Broadcast</option>
+</select>
+<label>PREVIEW PESAN</label>
+<textarea id="pesanHasil" readonly></textarea>
+<button class="btn btn-green" onclick="kirimWA()">💬 Kirim via WhatsApp</button>
+<button class="btn btn-outline" onclick="salinPesan()">📋 Salin Pesan</button>
+</div>
+<div class="card">
+<h3>3. Daftar Tamu Kamu <span class="pill" id="totalTamu">0 Tamu</span></h3>
+<div id="listTamu"><p style="text-align:center;padding:14px;color:#999">Belum ada tamu!</p></div>
+<button class="btn btn-outline" onclick="salinSemua()">📋 Salin Semua Link Tamu</button>
+</div>
+<div class="card" style="text-align:center">
+<h3>Tips Biar Gak Ke Banned!</h3>
+<p style="margin-top:8px;line-height:1.7">Kirim 10-15 orang, istirahat 5 menit, lanjut lagi.</p>
+<a href="https://undangan-aisyah-rizky.vercel.app/" target="_blank" style="display:inline-block;margin-top:12px;color:#6B2E0F;font-weight:800">Lihat Undangan →</a>
+</div>
+</div>
+<script>
+const BASE = "https://undangan-aisyah-rizky.vercel.app/";
+let daftar = JSON.parse(localStorage.getItem('tamu_aisyah') || '[]');
+function buatLink(){
+  const nama = document.getElementById('namaTamu').value.trim() || 'Tamu Undangan';
+  const pengirim = document.getElementById('namaPengirim').value.trim() || 'Aisyah & Rizky';
+  const gaya = document.getElementById('gayaPesan').value;
+  const link = BASE + '?to=' + encodeURIComponent(nama);
+  document.getElementById('linkHasil').innerText = link;
+  let pesan = '';
+  if(gaya==='formal'){
+    pesan = `Assalamu'alaikum Wr. Wb.\n\nYth. Bapak/Ibu/Saudara/i ${nama},\n\nDengan hormat, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di acara pernikahan kami:\n\n🤎 Aisyah & Rizky\n📅 Minggu, 15 Desember 2026\n🕘 09.00 WIB - Selesai\n📍 Gedung Serbaguna Mahkota, Jakarta Selatan\n\nUntuk detail acara, lokasi, dan RSVP, silakan buka link berikut:\n${link}\n\nMerupakan suatu kehormatan bagi kami jika Bapak/Ibu/Saudara/i berkenan hadir.\n\nTerima kasih.\n\nHormat kami,\n${pengirim}`;
+  } else if(gaya==='pendek'){
+    pesan = `Hai ${nama}! 🤎\n\nKamu diundang ke nikahan kita!\n\nAisyah & Rizky\nMinggu, 15 Desember 2026\nGedung Serbaguna Mahkota, Jakarta\n\nBuka undangan nya di sini ya:\n${link}\n\nDitunggu kehadiran nya! 🥰\n- ${pengirim}`;
+  } else {
+    pesan = `Hai ${nama}! 🤎\n\nAssalamu'alaikum!\n\nGak kerasa ya, akhirnya hari nya dateng juga! Kami mau ngundang kamu ke hari bahagia kami:\n\n💍 Aisyah & Rizky\n📅 Minggu, 15 Desember 2026\n🕘 Akad 09.00 WIB | Resepsi 11.00 - 14.00 WIB\n📍 Gedung Serbaguna Mahkota, Jakarta Selatan\n\nBuka undangan lengkap nya di sini ya, ada foto kita, maps, sama RSVP nya:\n${link}\n\nPlis dateng ya, gak seru kalo kamu gak ada! 🥹🤎\n\n- ${pengirim}`;
+  }
+  document.getElementById('pesanHasil').value = pesan;
+  return {nama, link, pesan};
+}
+function salinLink(){ const {link} = buatLink(); navigator.clipboard.writeText(link).then(()=>alert('Link tersalin! ✅\n'+link)); }
+function salinPesan(){ const {pesan} = buatLink(); navigator.clipboard.writeText(pesan).then(()=>alert('Pesan tersalin! ✅')); }
+function kirimWA(){ const {pesan} = buatLink(); window.open('https://wa.me/?text=' + encodeURIComponent(pesan), '_blank'); }
+function tambahTamu(){
+  const {nama, link} = buatLink();
+  if(!document.getElementById('namaTamu').value.trim()){ alert('Isi dulu nama tamu nya!'); return; }
+  daftar.push({nama, link, tgl: new Date().toLocaleDateString('id-ID')});
+  localStorage.setItem('tamu_aisyah', JSON.stringify(daftar));
+  renderTamu();
+  alert('Tamu ditambahkan! ✅ ' + nama);
+  document.getElementById('namaTamu').value = '';
+  buatLink();
+}
+function hapusTamu(i){ daftar.splice(i,1); localStorage.setItem('tamu_aisyah', JSON.stringify(daftar)); renderTamu(); }
+function renderTamu(){
+  const el = document.getElementById('listTamu');
+  document.getElementById('totalTamu').innerText = daftar.length + ' Tamu';
+  if(!daftar.length){ el.innerHTML = '<p style="text-align:center;padding:14px;color:#999">Belum ada tamu!</p>'; return; }
+  el.innerHTML = daftar.map((t,i)=>`<div class="guest-item"><div><b>${t.nama}</b><br><span>${t.tgl} • <a href="${t.link}" target="_blank" style="color:#6B2E0F">Lihat Link</a></span></div><button onclick="hapusTamu(${i})" style="background:#FFE8E8;border:none;padding:6px 10px;border-radius:20px;cursor:pointer">🗑️</button></div>`).join('');
+}
+function salinSemua(){ if(!daftar.length){ alert('Belum ada tamu!'); return; } const teks = daftar.map(t=>`${t.nama} - ${t.link}`).join('\n'); navigator.clipboard.writeText(teks).then(()=>alert('Semua link tersalin! ✅')); }
+buatLink(); renderTamu();
+</script>
+</body>
+</html>
