@@ -4,21 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Aisyah & Rizky — Terracotta Full BG</title>
-<meta property="og:title" content="Aisyah & Rizky — Terracotta 💍">
-<meta property="og:description" content="Minggu, 15 Desember 2026 — Jakarta Selatan">
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Poppins',sans-serif;background:#8B4A2F;color:#4A2C1A;overflow-x:hidden}
+body{font-family:'Poppins',sans-serif;background:#8B4A2F;color:#2E1205;overflow-x:hidden}
 h1,h2{font-family:'Great Vibes',cursive}
 .serif{font-family:'Cormorant Garamond',serif}
 .arabic{font-family:'Amiri',serif;direction:rtl;line-height:2}
-/* BACKGROUND FULL FOTO BUNGA - NATURAL KAYA COVER, GAK ADA KOTAK */
 #bgSlideshow{position:fixed;inset:0;z-index:0;overflow:hidden;background:url('terracotta-bg.jpg') center/cover no-repeat}
-.bg-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
-.bg-photo.active{opacity:1}
-#bgOverlay{position:fixed;inset:0;z-index:1;background:rgba(253,246,240,.38);pointer-events:none}
+.bg-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1}
+#bgOverlay{position:fixed;inset:0;z-index:1;background:rgba(255,248,240,.42);pointer-events:none}
 #main{position:relative;z-index:2}
+/* TULISAN JELAS - COKLAT TUA PEKAT + BAYANGAN PUTIH */
+.judul-jelas{color:#2E1205 !important;text-shadow:0 2px 0 #fff,0 0 14px #fff,0 0 22px #fff !important;font-weight:700}
+.label-jelas{color:#6B2E0F !important;background:rgba(255,255,255,.88);display:inline-block;padding:8px 16px;border-radius:20px;box-shadow:0 4px 14px rgba(0,0,0,.12);font-weight:800 !important;letter-spacing:4px}
+.pill-putih{background:rgba(255,255,255,.92);padding:16px 20px;border-radius:20px;box-shadow:0 8px 22px rgba(0,0,0,.12);display:inline-block}
 .reveal{opacity:0;transform:translateY(50px) scale(.98);filter:blur(5px);transition:all .9s ease}
 .reveal.show{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
 .reveal-left{opacity:0;transform:translateX(-70px);transition:all .9s ease}
@@ -35,65 +35,59 @@ h1,h2{font-family:'Great Vibes',cursive}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 .pulse{animation:pulse 2s infinite}
 @keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.1)}100%{transform:scale(1)}}
-.word{opacity:0;transform:translateY(25px);display:inline-block;transition:all .6s ease}
-.word.show{opacity:1;transform:translateY(0)}
 .frame-arch{border-radius:150px 150px 24px 24px;overflow:hidden;position:relative}
 .frame-arch-outer{padding:10px;border:1px solid rgba(255,255,255,.8);border-radius:160px 160px 30px 30px;background:rgba(255,255,255,.15);backdrop-filter:blur(4px)}
 .frame-arch-outer2{padding:6px;border:1px solid rgba(255,255,255,.4);border-radius:170px 170px 36px 36px}
 .count-hero{display:flex;gap:8px;justify-content:center;margin-top:16px}
-.count-hero-item{background:rgba(255,255,255,.92);border-radius:16px;padding:12px 6px;min-width:62px;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.15)}
-.count-hero-item b{font-size:24px;display:block;line-height:1;color:#4A2C1A}
-.count-hero-item span{font-size:9px;letter-spacing:1.5px;color:#8B4A2F;font-weight:700}
-/* SECTION TRANSPARAN BIAR BUNGA NYA KELIATAN NATURAL */
-.sec-glass{background:transparent;color:#4A2C1A;padding:52px 22px;text-align:center;position:relative}
-.sec-terra-glass{background:rgba(198,123,92,.30);color:#fff;position:relative;padding:56px 22px;text-align:center;min-height:520px;display:flex;flex-direction:column;justify-content:center}
+.count-hero-item{background:#fff;border-radius:16px;padding:12px 6px;min-width:62px;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.18);border:1px solid #E8C9B5}
+.count-hero-item b{font-size:24px;display:block;line-height:1;color:#2E1205}
+.count-hero-item span{font-size:9px;letter-spacing:1.5px;color:#6B2E0F;font-weight:800}
+.sec-glass{background:transparent;color:#2E1205;padding:52px 22px;text-align:center;position:relative}
+.sec-terra-glass{background:rgba(198,123,92,.28);color:#fff;position:relative;padding:56px 22px;text-align:center;min-height:520px;display:flex;flex-direction:column;justify-content:center}
 .sec-hero{background:transparent;padding:28px 22px 40px;text-align:center;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .sec-ayat{background:transparent;padding:52px 18px;text-align:center;position:relative}
-.ayat-card{background:rgba(255,248,232,.92);border:1.5px solid #D4AF37;border-radius:22px;padding:32px 20px;position:relative;z-index:2;box-shadow:0 10px 30px rgba(0,0,0,.06)}
-.ayat-title{letter-spacing:5px;font-size:14px;color:#4A2C1A;font-weight:500;margin-bottom:20px}
-.ayat-arab{font-size:28px;color:#4A2C1A;line-height:1.9;margin-bottom:20px}
-.ayat-arti{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;line-height:1.6;color:#4A2C1A}
-.ayat-source{margin-top:20px;letter-spacing:3px;font-size:13px;color:#C9A227;font-weight:700}
+.ayat-card{background:#FFFDF8;border:2px solid #D4AF37;border-radius:22px;padding:32px 20px;position:relative;z-index:2;box-shadow:0 10px 30px rgba(0,0,0,.10)}
+.ayat-title{letter-spacing:5px;font-size:14px;color:#2E1205;font-weight:800;margin-bottom:20px}
+.ayat-arab{font-size:28px;color:#2E1205;line-height:1.9;margin-bottom:20px}
+.ayat-arti{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;line-height:1.6;color:#2E1205;font-weight:600}
+.ayat-source{margin-top:20px;letter-spacing:3px;font-size:13px;color:#8B4A2F;font-weight:800}
 #cover{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;text-align:center;transition:transform .9s,opacity .8s;padding:20px;overflow:hidden;background:#111}
 #cover.hide{transform:translateY(-100%);opacity:0;pointer-events:none}
-.cover-outer-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
-.cover-outer-slide.active{opacity:1}
+.cover-outer-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1}
 .cover-outer-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,.15) 40%,rgba(0,0,0,.45) 100%);z-index:1;pointer-events:none}
 .cover-phone{width:300px;height:580px;background:#C67B5C url('terracotta-bg.jpg') center/cover no-repeat;border:10px solid #111;border-radius:38px;position:relative;overflow:hidden;box-shadow:0 25px 50px rgba(0,0,0,.5);z-index:2}
 .cover-phone .notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:110px;height:22px;background:#111;border-radius:0 0 18px 18px;z-index:10;pointer-events:none}
-#openBtn{position:relative;z-index:50 !important;pointer-events:auto !important;background:#fff;color:#8B4A2F;border:none;padding:15px 28px;border-radius:100px;font-weight:700;cursor:pointer;width:100%;margin-top:14px;font-size:15px;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+#openBtn{position:relative;z-index:50 !important;pointer-events:auto !important;background:#fff;color:#6B2E0F;border:none;padding:15px 28px;border-radius:100px;font-weight:800;cursor:pointer;width:100%;margin-top:14px;font-size:15px;box-shadow:0 8px 20px rgba(0,0,0,.3)}
 .cover-content{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:5;color:#fff;padding:20px;pointer-events:none}
-.cover-text-box{background:rgba(0,0,0,.28);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.25);border-radius:22px;padding:18px 14px;width:100%}
-.cover-text-box .cover-sub{letter-spacing:4px;font-size:10px;color:#FFD9C0;font-weight:700;text-shadow:0 2px 8px rgba(0,0,0,.8)}
-.cover-text-box .cover-name{font-size:44px;line-height:1.05;margin:8px 0;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.6),0 4px 16px rgba(0,0,0,.7)}
-.cover-text-box .cover-date{font-size:13px;color:#fff;font-weight:700;letter-spacing:2px;text-shadow:0 2px 8px rgba(0,0,0,.8)}
-.cover-text-box .cover-to{font-size:11px;color:#FFD9C0;font-weight:600;margin-top:10px;text-shadow:0 2px 6px rgba(0,0,0,.8)}
+.cover-text-box{background:rgba(0,0,0,.32);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.25);border-radius:22px;padding:18px 14px;width:100%}
+.cover-text-box .cover-sub{letter-spacing:4px;font-size:10px;color:#FFD9C0;font-weight:700}
+.cover-text-box .cover-name{font-size:44px;line-height:1.05;margin:8px 0;color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.8)}
+.cover-text-box .cover-date{font-size:13px;color:#fff;font-weight:700;letter-spacing:2px}
+.cover-text-box .cover-to{font-size:11px;color:#FFD9C0;font-weight:600;margin-top:10px}
 .cover-content #guestName,.cover-content #openBtn{pointer-events:auto}
 section{max-width:480px;margin:auto;position:relative}
-.card{background:rgba(255,255,255,.95);border-radius:22px;padding:24px;box-shadow:0 10px 30px rgba(0,0,0,.12);color:#4A2C1A;position:relative;z-index:2}
-.card-terra{background:rgba(255,255,255,.95);border-radius:22px;padding:24px;color:#4A2C1A}
-.timeline{border-left:2px solid #E8C9B5;padding-left:20px;text-align:left;position:relative;z-index:2}
-.t-item{position:relative;margin-bottom:22px;background:rgba(255,255,255,.95);border-radius:16px;padding:16px;color:#4A2C1A;box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.card{background:#FFFDF8;border-radius:22px;padding:24px;box-shadow:0 10px 30px rgba(0,0,0,.14);color:#2E1205;position:relative;z-index:2}
+.card-terra{background:#FFFDF8;border-radius:22px;padding:24px;color:#2E1205}
+.timeline{border-left:3px solid #6B2E0F;padding-left:20px;text-align:left;position:relative;z-index:2}
+.t-item{position:relative;margin-bottom:22px;background:#FFFDF8;border-radius:16px;padding:16px;color:#2E1205;box-shadow:0 6px 18px rgba(0,0,0,.10)}
 .t-item img{width:100%;height:180px;object-fit:cover}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative;z-index:2}
 .grid2 img{width:100%;height:170px;object-fit:cover}
-input,select,textarea{width:100%;padding:14px;border:1px solid #E8C9B5;border-radius:14px;margin-top:10px;background:rgba(255,255,255,.95);font-family:'Poppins',sans-serif;font-size:14px;outline:none}
-.btn-brown{background:#8B4A2F;color:#fff;border:none;padding:14px;border-radius:100px;font-weight:600;cursor:pointer;width:100%;margin-top:12px}
-.ucapan{background:rgba(255,255,255,.95);border:1px solid #F0D9C8;border-radius:16px;padding:16px;margin-top:12px;text-align:left;color:#4A2C1A;position:relative;z-index:2}
+input,select,textarea{width:100%;padding:14px;border:1.5px solid #D8BFAE;border-radius:14px;margin-top:10px;background:#fff;font-family:'Poppins',sans-serif;font-size:14px;outline:none;color:#2E1205}
+.btn-brown{background:#6B2E0F;color:#fff;border:none;padding:14px;border-radius:100px;font-weight:700;cursor:pointer;width:100%;margin-top:12px}
+.ucapan{background:#fff;border:1px solid #F0D9C8;border-radius:16px;padding:16px;margin-top:12px;text-align:left;color:#2E1205;position:relative;z-index:2}
 #musicBtn{position:fixed;bottom:16px;right:16px;z-index:99;width:46px;height:46px;border-radius:50%;background:#fff;border:1px solid #E8C9B5;font-size:18px;cursor:pointer;display:none;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 #musicBtn.playing{animation:spinSlow 3s linear infinite}
 @keyframes spinSlow{to{transform:rotate(360deg)}}
-.progress-bar{position:fixed;top:0;left:0;height:4px;background:#C67B5C;z-index:120;width:0%}
-.bg-indicator{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:90;display:none;gap:6px;background:rgba(0,0,0,.35);backdrop-filter:blur(6px);padding:8px 12px;border-radius:100px}
-.bg-indicator span{width:6px;height:6px;border-radius:10px;background:rgba(255,255,255,.5);transition:all .4s;cursor:pointer}
+.progress-bar{position:fixed;top:0;left:0;height:4px;background:#6B2E0F;z-index:120;width:0%}
+.bg-indicator{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:90;display:none;gap:6px;background:rgba(0,0,0,.35);padding:8px 12px;border-radius:100px}
+.bg-indicator span{width:6px;height:6px;border-radius:10px;background:rgba(255,255,255,.5)}
 .bg-indicator span.active{width:22px;background:#fff}
 </style>
 </head>
 <body>
 <div class="progress-bar" id="progressBar"></div>
-<div id="bgSlideshow">
-  <img class="bg-photo active" src="terracotta-bg.jpg">
-</div>
+<div id="bgSlideshow"><img class="bg-photo active" src="terracotta-bg.jpg"></div>
 <div id="bgOverlay"></div>
 <div class="bg-indicator" id="bgIndicator"><span class="active"></span></div>
 <audio id="music" loop preload="none"><source src="https://www.bensound.com/bensound-music/bensound-tenderness.mp3" type="audio/mpeg"></audio>
@@ -106,11 +100,11 @@ input,select,textarea{width:100%;padding:14px;border:1px solid #E8C9B5;border-ra
     <div class="cover-content">
       <div class="cover-text-box">
         <p class="cover-sub">THE WEDDING OF</p>
-        <h1 class="cover-name">Aisyah<br>& Rizky</h1>
+        <h1 class="cover-name">Aisyah<br>&amp; Rizky</h1>
         <p class="cover-date">15 . 12 . 2026</p>
         <p style="font-size:20px;margin:8px 0;color:#FF6B6B" class="pulse">♥</p>
         <p class="cover-to">Kepada Yth</p>
-        <div style="background:#fff;color:#8B4A2F;padding:10px 14px;border-radius:12px;font-weight:700;width:100%;font-size:13px;margin-top:6px" id="guestName">Tamu Undangan</div>
+        <div style="background:#fff;color:#6B2E0F;padding:10px 14px;border-radius:12px;font-weight:800;width:100%;font-size:13px;margin-top:6px" id="guestName">Tamu Undangan</div>
       </div>
       <button id="openBtn" type="button">Buka Undangan ♥</button>
     </div></div></div>
@@ -119,10 +113,12 @@ input,select,textarea{width:100%;padding:14px;border:1px solid #E8C9B5;border-ra
 <div id="main" style="display:none">
 <section class="sec-hero">
   <div style="position:relative;z-index:5;width:100%">
-    <p class="reveal" style="letter-spacing:4px;font-size:11px;color:#8B4A2F;font-weight:700">THE WEDDING OF</p>
-    <h1 style="font-size:58px;line-height:1;color:#4A2C1A" id="heroTitle">Aisyah<br>& Rizky</h1>
-    <p class="reveal d1" style="font-size:14px;margin-top:14px;letter-spacing:5px;font-weight:700;color:#8B4A2F">— SAVE THE DATE —</p>
-    <p class="reveal d1" style="font-size:12px;margin-top:6px;letter-spacing:1px;color:#4A2C1A;font-weight:600">Minggu, 15 Desember 2026</p>
+    <p class="reveal label-jelas">THE WEDDING OF</p>
+    <div class="pill-putih" style="margin-top:14px">
+      <h1 class="judul-jelas" style="font-size:62px;line-height:.95">Aisyah<br>&amp; Rizky</h1>
+    </div>
+    <p class="reveal d1" style="margin-top:16px"><span class="label-jelas">— SAVE THE DATE —</span></p>
+    <p class="reveal d1" style="margin-top:12px"><span class="label-jelas">Minggu, 15 Desember 2026</span></p>
     <div class="count-hero reveal d2">
       <div class="count-hero-item"><b id="cd-d">00</b><span>HARI</span></div>
       <div class="count-hero-item"><b id="cd-h">00</b><span>JAM</span></div>
@@ -130,13 +126,13 @@ input,select,textarea{width:100%;padding:14px;border:1px solid #E8C9B5;border-ra
       <div class="count-hero-item"><b id="cd-s">00</b><span>DETIK</span></div>
     </div>
     <div style="margin-top:20px">
-      <div class="frame-arch-outer2" style="width:190px;margin:auto"><div class="frame-arch-outer"><div class="frame-arch" style="width:100%;height:240px;position:relative"><img src="terracotta-bg.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><div style="position:absolute;bottom:0;left:0;right:0;padding:10px;background:linear-gradient(transparent,rgba(0,0,0,.5));color:#fff;font-size:11px">AISYAH & RIZKY ♥</div></div></div></div>
+      <div class="frame-arch-outer2" style="width:190px;margin:auto"><div class="frame-arch-outer"><div class="frame-arch" style="width:100%;height:240px;position:relative"><img src="terracotta-bg.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><div style="position:absolute;bottom:0;left:0;right:0;padding:10px;background:linear-gradient(transparent,rgba(0,0,0,.5));color:#fff;font-size:11px">AISYAH &amp; RIZKY ♥</div></div></div></div>
     </div>
   </div>
 </section>
 
 <section class="sec-ayat">
-  <p class="ayat-title reveal">DENGAN PENUH SYUKUR</p>
+  <p class="ayat-title reveal"><span class="label-jelas">DENGAN PENUH SYUKUR</span></p>
   <div class="ayat-card reveal d1">
     <p class="arabic ayat-arab">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُمْ مِنْ أَنْفُسِكُمْ أَزْوَاجًا لِتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِقَوْمٍ يَتَفَكَّرُونَ</p>
     <p class="ayat-arti">"Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang."</p>
@@ -145,24 +141,24 @@ input,select,textarea{width:100%;padding:14px;border:1px solid #E8C9B5;border-ra
 </section>
 
 <section class="sec-terra-glass">
-  <div style="position:relative;z-index:5"><p class="reveal" style="letter-spacing:3px;font-size:11px">BRIDE & GROOM</p><div class="card-terra reveal-left d1" style="margin-top:16px"><div class="kenburns frame-arch" style="height:280px"><img src="terracotta-bg.jpg"></div><h3 class="serif reveal d1" style="font-size:26px;color:#8B4A2F;margin-top:10px">Aisyah Putri</h3><p class="reveal d2" style="font-size:12px;color:#888">Putri dari Bapak H. Ahmad & Ibu Siti</p></div><div class="float" style="font-size:24px;margin:14px">🤎</div><div class="card-terra reveal-right d1"><div class="kenburns frame-arch" style="height:280px"><img src="terracotta-bg.jpg"></div><h3 class="serif reveal d1" style="font-size:26px;color:#8B4A2F;margin-top:10px">Rizky Pratama</h3><p class="reveal d2" style="font-size:12px;color:#888">Putra dari Bapak H. Budi & Ibu Ani</p></div></div></section>
+  <div style="position:relative;z-index:5"><p class="reveal"><span class="label-jelas">BRIDE &amp; GROOM</span></p><div class="card-terra reveal-left d1" style="margin-top:16px"><div class="kenburns frame-arch" style="height:280px"><img src="terracotta-bg.jpg"></div><h3 class="serif reveal d1" style="font-size:28px;color:#2E1205;margin-top:10px">Aisyah Putri</h3><p class="reveal d2" style="font-size:13px;color:#5A3A2A;font-weight:600">Putri dari Bapak H. Ahmad &amp; Ibu Siti</p></div><div class="float" style="font-size:24px;margin:14px">🤎</div><div class="card-terra reveal-right d1"><div class="kenburns frame-arch" style="height:280px"><img src="terracotta-bg.jpg"></div><h3 class="serif reveal d1" style="font-size:28px;color:#2E1205;margin-top:10px">Rizky Pratama</h3><p class="reveal d2" style="font-size:13px;color:#5A3A2A;font-weight:600">Putra dari Bapak H. Budi &amp; Ibu Ani</p></div></div></section>
 
 <section class="sec-terra-glass">
-  <div style="position:relative;z-index:5"><p class="reveal" style="letter-spacing:3px;font-size:11px">DETAIL ACARA</p><div class="card-terra reveal d1" style="margin-top:16px;text-align:left"><p style="letter-spacing:2px;font-size:11px;color:#C67B5C">AKAD NIKAH</p><h3 class="serif" style="font-size:28px;color:#8B4A2F">Minggu, 15 Desember 2026</h3><p style="font-size:13px;color:#7A5A40;margin-top:6px;line-height:1.6">09.00 WIB<br>Gedung Serbaguna Mahkota, Jakarta Selatan</p><hr style="margin:14px 0;border:1px dashed #E8C9B5"><p style="letter-spacing:2px;font-size:11px;color:#C67B5C">RESEPSI</p><h3 class="serif" style="font-size:28px;color:#8B4A2F">11.00 — 14.00 WIB</h3><p style="font-size:13px;color:#7A5A40;margin-top:6px">Gedung Serbaguna Mahkota<br>Dresscode: Terracotta, Beige & Sage</p><button type="button" class="btn-brown" onclick="window.open('https://maps.google.com/?q=Gedung+Serbaguna+Mahkota+Jakarta','_blank')">📍 Lihat Lokasi</button></div></div></section>
+  <div style="position:relative;z-index:5"><p class="reveal"><span class="label-jelas">DETAIL ACARA</span></p><div class="card-terra reveal d1" style="margin-top:16px;text-align:left"><p style="letter-spacing:2px;font-size:11px;color:#6B2E0F;font-weight:800">AKAD NIKAH</p><h3 class="serif" style="font-size:28px;color:#2E1205">Minggu, 15 Desember 2026</h3><p style="font-size:14px;color:#2E1205;font-weight:600;margin-top:6px;line-height:1.6">09.00 WIB<br>Gedung Serbaguna Mahkota, Jakarta Selatan</p><hr style="margin:14px 0;border:1px dashed #E8C9B5"><p style="letter-spacing:2px;font-size:11px;color:#6B2E0F;font-weight:800">RESEPSI</p><h3 class="serif" style="font-size:28px;color:#2E1205">11.00 — 14.00 WIB</h3><p style="font-size:14px;color:#2E1205;font-weight:600;margin-top:6px">Gedung Serbaguna Mahkota<br>Dresscode: Terracotta, Beige &amp; Sage</p><button type="button" class="btn-brown" onclick="window.open('https://maps.google.com/?q=Gedung+Serbaguna+Mahkota+Jakarta','_blank')">📍 Lihat Lokasi</button></div></div></section>
 
-<section class="sec-glass"><p class="reveal" style="letter-spacing:3px;font-size:11px;color:#C67B5C;position:relative;z-index:2">LOVE STORY</p><h2 class="serif reveal d1" style="font-size:34px;color:#8B4A2F;margin:10px 0;position:relative;z-index:2">How we met.</h2><div class="timeline" style="margin-top:16px">
-<div class="t-item reveal-left"><div class="frame-arch" style="height:200px"><img src="terracotta-bg.jpg" style="width:100%;height:100%;object-fit:cover"></div><p style="letter-spacing:2px;font-size:11px;color:#C67B5C;margin-top:10px">2020</p><b>Pertama Bertemu</b><p style="font-size:13px;color:#7A5A40;margin-top:4px">Tak sengaja bertemu di sebuah acara, dan sejak itu semuanya berubah.</p></div>
-<div class="t-item reveal-right"><div class="frame-arch" style="height:200px"><img src="terracotta-bg.jpg" style="width:100%;height:100%;object-fit:cover"></div><p style="letter-spacing:2px;font-size:11px;color:#C67B5C;margin-top:10px">2021</p><b>Mulai Dekat</b><p style="font-size:13px;color:#7A5A40;margin-top:4px">Semakin sering berbagi cerita, tawa, dan mimpi bersama.</p></div>
-<div class="t-item reveal-left"><div class="frame-arch" style="height:200px"><img src="terracotta-bg.jpg" style="width:100%;height:100%;object-fit:cover"></div><p style="letter-spacing:2px;font-size:11px;color:#C67B5C;margin-top:10px">2023</p><b>Lamaran</b><p style="font-size:13px;color:#7A5A40;margin-top:4px">Dengan niat karena Allah, Rizky datang melamar Aisyah.</p></div>
-<div class="t-item reveal-right"><div class="frame-arch" style="height:200px"><img src="terracotta-bg.jpg" style="width:100%;height:100%;object-fit:cover"></div><p style="letter-spacing:2px;font-size:11px;color:#C67B5C;margin-top:10px">2026</p><b>Menikah 🤎</b><p style="font-size:13px;color:#7A5A40;margin-top:4px">Dan kini, kami siap mengikat janji suci sehidup semati.</p></div>
+<section class="sec-glass"><p class="reveal"><span class="label-jelas">LOVE STORY</span></p><h2 class="serif reveal d1 judul-jelas" style="font-size:36px;margin:14px 0">How we met.</h2><div class="timeline" style="margin-top:16px">
+<div class="t-item reveal-left"><div class="frame-arch" style="height:200px"><img src="terracotta-bg.jpg" style="width:100%;height:100%;object-fit:cover"></div><p style="letter-spacing:2px;font-size:11px;color:#6B2E0F;font-weight:800;margin-top:10px">2020</p><b>Pertama Bertemu</b><p style="font-size:14px;color:#2E1205;font-weight:500;margin-top:4px">Tak sengaja bertemu di sebuah acara, dan sejak itu semuanya berubah.</p></div>
+<div class="t-item reveal-right"><div class="frame-arch" style="height:200px"><img src="terracotta-bg.jpg" style="width:100%;height:100%;object-fit:cover"></div><p style="letter-spacing:2px;font-size:11px;color:#6B2E0F;font-weight:800;margin-top:10px">2021</p><b>Mulai Dekat</b><p style="font-size:14px;color:#2E1205;font-weight:500;margin-top:4px">Semakin sering berbagi cerita, tawa, dan mimpi bersama.</p></div>
+<div class="t-item reveal-left"><div class="frame-arch" style="height:200px"><img src="terracotta-bg.jpg" style="width:100%;height:100%;object-fit:cover"></div><p style="letter-spacing:2px;font-size:11px;color:#6B2E0F;font-weight:800;margin-top:10px">2023</p><b>Lamaran</b><p style="font-size:14px;color:#2E1205;font-weight:500;margin-top:4px">Dengan niat karena Allah, Rizky datang melamar Aisyah.</p></div>
+<div class="t-item reveal-right"><div class="frame-arch" style="height:200px"><img src="terracotta-bg.jpg" style="width:100%;height:100%;object-fit:cover"></div><p style="letter-spacing:2px;font-size:11px;color:#6B2E0F;font-weight:800;margin-top:10px">2026</p><b>Menikah 🤎</b><p style="font-size:14px;color:#2E1205;font-weight:500;margin-top:4px">Dan kini, kami siap mengikat janji suci sehidup semati.</p></div>
 </div></section>
 
 <section class="sec-terra-glass">
-  <div style="position:relative;z-index:5"><p class="reveal" style="letter-spacing:3px;font-size:11px">GALLERY</p><h2 class="serif reveal d1" style="font-size:34px;margin:10px 0">Moments.</h2><div class="grid2"><img class="reveal-zoom d1" src="terracotta-bg.jpg" style="border-radius:140px 140px 16px 16px"><img class="reveal-zoom d2" src="terracotta-bg.jpg" style="border-radius:140px 140px 16px 16px"><img class="reveal-zoom d3" src="terracotta-bg.jpg" style="border-radius:140px 140px 16px 16px"><img class="reveal-zoom d4" src="terracotta-bg.jpg" style="border-radius:140px 140px 16px 16px"></div></div></section>
+  <div style="position:relative;z-index:5"><p class="reveal"><span class="label-jelas">GALLERY</span></p><h2 class="serif reveal d1 judul-jelas" style="font-size:36px;margin:10px 0">Moments.</h2><div class="grid2"><img class="reveal-zoom d1" src="terracotta-bg.jpg" style="border-radius:140px 140px 16px 16px"><img class="reveal-zoom d2" src="terracotta-bg.jpg" style="border-radius:140px 140px 16px 16px"><img class="reveal-zoom d3" src="terracotta-bg.jpg" style="border-radius:140px 140px 16px 16px"><img class="reveal-zoom d4" src="terracotta-bg.jpg" style="border-radius:140px 140px 16px 16px"></div></div></section>
 
-<section class="sec-glass reveal"><p style="letter-spacing:3px;font-size:11px;color:#C67B5C;position:relative;z-index:2">WEDDING GIFT</p><div class="card reveal d1" style="text-align:left;margin-top:14px"><p style="letter-spacing:2px;font-size:11px;color:#C67B5C">BCA — AISYAH PUTRI</p><b style="font-size:22px">1234 5678 90</b><br><button type="button" class="btn-brown" style="width:auto;padding:10px 18px;font-size:12px" onclick="copyText('1234567890')">Salin No. Rekening</button></div></section>
-<section class="sec-glass reveal" style="padding-top:0"><p style="letter-spacing:3px;font-size:11px;color:#C67B5C;position:relative;z-index:2">RSVP</p><div class="card reveal d1" style="text-align:left;margin-top:14px"><input placeholder="Nama Kamu"><select><option>Hadir</option><option>Berhalangan</option></select><button type="button" class="btn-brown" onclick="alert('Terima kasih! ♥')">Kirim RSVP →</button></div></section>
-<section class="sec-glass reveal" style="padding-top:0;padding-bottom:90px"><p style="letter-spacing:3px;font-size:11px;color:#C67B5C;position:relative;z-index:2">WISHES</p><div class="card reveal d1" style="text-align:left;margin-top:14px"><input id="namaUcapan" placeholder="Nama Kamu"><textarea id="isiUcapan" placeholder="Tulis ucapan..."></textarea><button type="button" class="btn-brown" onclick="kirimUcapan()">Kirim Ucapan 🤎</button></div><div id="listUcapan"></div><p style="font-size:12px;color:#666;margin-top:20px;position:relative;z-index:2">Thank you ♥<br><b style="color:#8B4A2F">Aisyah & Rizky</b></p></section>
+<section class="sec-glass reveal"><p><span class="label-jelas">WEDDING GIFT</span></p><div class="card reveal d1" style="text-align:left;margin-top:14px"><p style="letter-spacing:2px;font-size:11px;color:#6B2E0F;font-weight:800">BCA — AISYAH PUTRI</p><b style="font-size:22px;color:#2E1205">1234 5678 90</b><br><button type="button" class="btn-brown" style="width:auto;padding:10px 18px;font-size:12px" onclick="copyText('1234567890')">Salin No. Rekening</button></div></section>
+<section class="sec-glass reveal" style="padding-top:0"><p><span class="label-jelas">RSVP</span></p><div class="card reveal d1" style="text-align:left;margin-top:14px"><input placeholder="Nama Kamu"><select><option>Hadir</option><option>Berhalangan</option></select><button type="button" class="btn-brown" onclick="alert('Terima kasih! ♥')">Kirim RSVP →</button></div></section>
+<section class="sec-glass reveal" style="padding-top:0;padding-bottom:90px"><p><span class="label-jelas">WISHES</span></p><div class="card reveal d1" style="text-align:left;margin-top:14px"><input id="namaUcapan" placeholder="Nama Kamu"><textarea id="isiUcapan" placeholder="Tulis ucapan..."></textarea><button type="button" class="btn-brown" onclick="kirimUcapan()">Kirim Ucapan 🤎</button></div><div id="listUcapan"></div><p style="font-size:13px;color:#2E1205;font-weight:600;margin-top:20px;position:relative;z-index:2">Thank you ♥<br><b style="color:#2E1205">Aisyah &amp; Rizky</b></p></section>
 </div>
 
 <script>
@@ -181,9 +177,8 @@ function openInvitation(){ const cover=safe('cover'); const main=safe('main'); i
 const openBtn=safe('openBtn'); if(openBtn){ openBtn.addEventListener('click', openInvitation); openBtn.addEventListener('touchstart', function(e){ e.preventDefault(); openInvitation(); }, {passive:false}); }
 const musicBtn=safe('musicBtn'); if(musicBtn) musicBtn.addEventListener('click', function(){ const m=safe('music'); if(!m) return; if(m.paused){ m.play().catch(()=>{}); musicBtn.classList.add('playing'); } else { m.pause(); musicBtn.classList.remove('playing'); } });
 function copyText(t){ if(navigator.clipboard) navigator.clipboard.writeText(t).then(()=>alert('Disalin: '+t)); else alert(t); }
-function kirimUcapan(){ const n=safe('namaUcapan')?.value || 'Tamu'; const isi=safe('isiUcapan')?.value || 'Selamat! Samawa ya!'; const div=document.createElement('div'); div.className='ucapan'; div.innerHTML='<b>'+n+'</b><p style="font-size:13px;color:#7A5A40;margin-top:4px">'+isi+'</p>'; safe('listUcapan')?.prepend(div); alert('Ucapan terkirim 🤎'); }
+function kirimUcapan(){ const n=safe('namaUcapan')?.value || 'Tamu'; const isi=safe('isiUcapan')?.value || 'Selamat! Samawa ya!'; const div=document.createElement('div'); div.className='ucapan'; div.innerHTML='<b>'+n+'</b><p style="font-size:13px;color:#2E1205;margin-top:4px">'+isi+'</p>'; safe('listUcapan')?.prepend(div); alert('Ucapan terkirim 🤎'); }
 window.addEventListener('scroll',()=>{ const h=document.documentElement; const bar=safe('progressBar'); if(bar) bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'; });
-try{ const hero=safe('heroTitle'); if(hero){ hero.innerHTML=hero.innerHTML.split('<br>').map(part=>part.split('').map(c=>'<span class="word">'+c+'</span>').join('')).join('<br>'); setTimeout(()=>{ document.querySelectorAll('#heroTitle .word').forEach((w,i)=>{ setTimeout(()=>w.classList.add('show'), i*70); }); },500); } }catch(e){}
 </script>
 </body>
 </html>
