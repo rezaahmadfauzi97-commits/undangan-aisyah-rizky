@@ -56,11 +56,11 @@ h1,h2{font-family:'Great Vibes',cursive}
 .ayat-arti{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;line-height:1.6;color:#4A2C1A}
 .ayat-source{margin-top:20px;letter-spacing:3px;font-size:13px;color:#C9A227;font-weight:700}
 .deco{position:absolute;pointer-events:none;z-index:0;opacity:.9}
-/* BUNGA POJOK KAYA COVER - BARU */
-.flower-tl{position:absolute;top:-10px;left:-10px;width:130px;height:130px;background:url('terracotta-bg.jpg') left top / 280px no-repeat;border-radius:0 0 90px 0;z-index:1;pointer-events:none;opacity:.95}
-.flower-br{position:absolute;bottom:-10px;right:-10px;width:130px;height:130px;background:url('terracotta-bg.jpg') right bottom / 280px no-repeat;border-radius:90px 0 0 0;z-index:1;pointer-events:none;opacity:.95}
-.flower-top{position:absolute;top:0;left:0;right:0;height:90px;background:url('terracotta-bg.jpg') center top / cover no-repeat;opacity:.85;pointer-events:none;z-index:1}
-.flower-bottom{position:absolute;bottom:0;left:0;right:0;height:90px;background:url('terracotta-bg.jpg') center bottom / cover no-repeat;opacity:.85;pointer-events:none;z-index:1}
+/* BUNGA NATURAL KAYA COVER - NO POTONG BULAT */
+.flower-tl{position:absolute;top:0;left:0;width:170px;height:210px;background:url('terracotta-bg.jpg') left top / 320px no-repeat;z-index:1;pointer-events:none;opacity:.95;-webkit-mask-image:linear-gradient(to bottom right, black 55%, transparent 95%);mask-image:linear-gradient(to bottom right, black 55%, transparent 95%)}
+.flower-br{position:absolute;bottom:0;right:0;width:170px;height:210px;background:url('terracotta-bg.jpg') right bottom / 320px no-repeat;z-index:1;pointer-events:none;opacity:.95;-webkit-mask-image:linear-gradient(to top left, black 55%, transparent 95%);mask-image:linear-gradient(to top left, black 55%, transparent 95%)}
+.flower-top{position:absolute;top:0;left:0;right:0;height:110px;background:url('terracotta-bg.jpg') center top / cover no-repeat;opacity:.9;pointer-events:none;z-index:1;-webkit-mask-image:linear-gradient(to bottom, black 60%, transparent 100%);mask-image:linear-gradient(to bottom, black 60%, transparent 100%)}
+.flower-bottom{position:absolute;bottom:0;left:0;right:0;height:110px;background:url('terracotta-bg.jpg') center bottom / cover no-repeat;opacity:.9;pointer-events:none;z-index:1;-webkit-mask-image:linear-gradient(to top, black 60%, transparent 100%);mask-image:linear-gradient(to top, black 60%, transparent 100%)}
 #cover{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;text-align:center;transition:transform .9s,opacity .8s;padding:20px;overflow:hidden;background:#111}
 #cover.hide{transform:translateY(-100%);opacity:0;pointer-events:none}
 .cover-outer-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease, transform 2.5s ease;transform:scale(1.05)}
