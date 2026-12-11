@@ -1,1 +1,114 @@
 
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aisyah & Rizky - FINALLY! 💍</title>
+<meta property="og:title" content="Aisyah & Rizky - FINALLY! 💍">
+<meta property="og:description" content="15.12.2026 - We’re getting married! Gas dateng ya bestie!">
+<meta property="og:image" content="https://undangan-aisyah-rizky.vercel.app/IMG_0380.PNG">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Space Grotesk',sans-serif;background:#FFD6F5;color:#1A1A1A;overflow-x:hidden}
+h1,.black{font-family:'Archivo Black',sans-serif}
+.hand{font-family:'Caveat',cursive}
+.wrap{max-width:480px;margin:auto;position:relative}
+.marquee{background:#1A1A1A;color:#D9FF4B;padding:10px 0;overflow:hidden;white-space:nowrap;font-weight:700;font-size:14px;letter-spacing:1px}
+.marquee span{display:inline-block;animation:jalan 12s linear infinite}
+@keyframes jalan{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.pill{display:inline-block;background:#fff;border:2px solid #1A1A1A;box-shadow:4px 4px 0 #1A1A1A;padding:8px 14px;border-radius:100px;font-weight:700;font-size:12px}
+.card{background:#fff;border:2px solid #1A1A1A;border-radius:20px;padding:20px;box-shadow:6px 6px 0 #1A1A1A;margin:16px}
+.sticker{position:absolute;font-size:28px;transform:rotate(-10deg);z-index:5}
+.btn{width:100%;padding:15px;border:2px solid #1A1A1A;border-radius:100px;font-weight:800;cursor:pointer;font-size:15px;box-shadow:4px 4px 0 #1A1A1A;margin-top:10px}
+.btn-pink{background:#FF5DA2;color:#fff}
+.btn-lime{background:#D9FF4B;color:#1A1A1A}
+.btn-black{background:#1A1A1A;color:#fff}
+input,select,textarea{width:100%;padding:14px;border:2px solid #1A1A1A;border-radius:14px;margin-top:8px;font-family:'Space Grotesk',sans-serif;font-size:14px;background:#FFFBEA}
+.slide-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
+.slide-foto.active{opacity:1}
+.count{display:flex;gap:8px;justify-content:center;margin-top:14px}
+.count div{background:#1A1A1A;color:#fff;border-radius:16px;padding:12px 6px;min-width:68px;text-align:center}
+.count b{font-size:22px;display:block}
+.count span{font-size:10px;letter-spacing:1px;color:#D9FF4B;font-weight:700}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid2 img{width:100%;height:170px;object-fit:cover;border:2px solid #1A1A1A;border-radius:16px}
+.reveal{opacity:0;transform:translateY(30px);transition:.7s}
+.reveal.show{opacity:1;transform:translateY(0)}
+#cover{position:fixed;inset:0;z-index:100;background:#FFD6F5;display:flex;align-items:center;justify-content:center;padding:20px;transition:.8s}
+#cover.hide{transform:translateY(-100%);opacity:0;pointer-events:none}
+.cover-card{background:#fff;border:3px solid #1A1A1A;border-radius:24px;padding:20px;text-align:center;box-shadow:8px 8px 0 #1A1A1A;max-width:360px;width:100%}
+</style>
+</head>
+<body>
+<div class="marquee"><span>FINALLY! 💍 AISYAH & RIZKY ARE GETTING MARRIED • 15.12.2026 • JAKARTA • SAVE THE DATE BESTIE! • FINALLY! 💍 AISYAH & RIZKY ARE GETTING MARRIED • 15.12.2026 • JAKARTA • SAVE THE DATE BESTIE! • </span></div>
+
+<div id="cover">
+<div class="cover-card">
+<div style="font-size:40px">💌</div>
+<p class="pill">YOU'RE INVITED, BESTIE!</p>
+<h1 style="font-size:38px;line-height:1;margin:14px 0">AISYAH<br><span style="color:#FF5DA2">&</span> RIZKY</h1>
+<p style="font-weight:700">15 . 12 . 2026 • JAKARTA</p>
+<div style="border:2px solid #1A1A1A;border-radius:16px;overflow:hidden;height:200px;position:relative;margin:14px 0">
+<img class="slide-foto cover-slide active" src="IMG_0380.PNG">
+<img class="slide-foto cover-slide" src="IMG_0379.PNG">
+<img class="slide-foto cover-slide" src="IMG_0381.JPG">
+</div>
+<p style="font-size:13px">Kepada Yth</p>
+<div id="guestName" style="background:#D9FF4B;border:2px solid #1A1A1A;border-radius:12px;padding:10px;font-weight:800;margin:8px 0">Bestieku Tersayang</div>
+<button class="btn btn-pink" onclick="buka()">BUKA UNDANGAN →</button>
+<p style="font-size:11px;margin-top:10px;color:#888">tap tap tap! ada foto kita di dalem! 👆</p>
+</div>
+</div>
+
+<div class="wrap" id="main" style="display:none">
+<div style="padding:28px 16px 10px;text-align:center;position:relative">
+<span class="sticker" style="left:20px;top:20px">✨</span>
+<span class="sticker" style="right:20px;top:40px">💅</span>
+<p class="pill">THE WEDDING OF</p>
+<h1 style="font-size:52px;line-height:.95;margin-top:14px">AISYAH<br><span style="color:#FF5DA2">&</span> RIZKY</h1>
+<p class="hand" style="font-size:28px;margin-top:8px">finally, after all this time...</p>
+<div class="count"><div><b id="cd-d">00</b><span>HARI</span></div><div><b id="cd-h">00</b><span>JAM</span></div><div><b id="cd-m">00</b><span>MENIT</span></div><div><b id="cd-s">00</b><span>DETIK</span></div></div>
+<div style="margin:18px auto;max-width:300px;border:3px solid #1A1A1A;border-radius:160px 160px 20px 20px;overflow:hidden;height:340px;position:relative;background:#fff;box-shadow:8px 8px 0 #1A1A1A">
+<img class="slide-foto hero-slide active" src="IMG_0380.PNG">
+<img class="slide-foto hero-slide" src="IMG_0379.PNG">
+<img class="slide-foto hero-slide" src="IMG_0381.JPG">
+<div style="position:absolute;bottom:0;left:0;right:0;background:#1A1A1A;color:#fff;padding:10px;font-size:12px;font-weight:700">POV: KITA MAU NIKAH! 🤯💍</div>
+</div>
+<p style="font-size:13px;font-weight:700;margin-top:10px">📍 GEDUNG SERBAGUNA MAHKOTA, JAKSEL<br>📅 MINGGU, 15 DESEMBER 2026</p>
+</div>
+
+<div class="card reveal"><p class="pill">OUR STORY IN SHORT</p><h2 class="black" style="font-size:24px;margin:12px 0">HOW WE MET? LONG STORY, BUT...</h2><p style="line-height:1.7;font-size:14px">Awalnya cuma <b>temen nongkrong</b>, eh tiba-tiba jadi <b>temen hidup</b>. Dari yang awalnya <i>“ih apaan sih dia”</i> sampe sekarang <i>“gak bisa hidup tanpa dia”</i>. Cringe? Iya. Tapi nyata. 🥹<br><br>Dan sekarang, kita mau ngajak kalian jadi saksi hari paling <b>chaos + bahagia</b> kita!</p><div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><span class="pill">✨ 2020 - First Meet</span><span class="pill">💬 2021 - Chat Tiap Hari</span><span class="pill">💍 2023 - Lamaran</span><span class="pill">💒 2026 - MARRIED!</span></div></div>
+
+<div class="card reveal"><p class="pill">BRIDE & GROOM</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px"><div style="text-align:center"><div style="border:2px solid #1A1A1A;border-radius:16px;overflow:hidden;height:180px;position:relative"><img class="slide-foto bride-slide active" src="IMG_0380.PNG"><img class="slide-foto bride-slide" src="IMG_0379.PNG"><img class="slide-foto bride-slide" src="IMG_0381.JPG"></div><b style="display:block;margin-top:8px">Aisyah Putri</b><span style="font-size:12px;color:#888">@the bride 💅</span><p style="font-size:12px;margin-top:4px">Putri dari Bapak H. Ahmad & Ibu Siti</p></div><div style="text-align:center"><div style="border:2px solid #1A1A1A;border-radius:16px;overflow:hidden;height:180px;position:relative"><img class="slide-foto groom-slide active" src="IMG_0379.PNG"><img class="slide-foto groom-slide" src="IMG_0381.JPG"><img class="slide-foto groom-slide" src="IMG_0380.PNG"></div><b style="display:block;margin-top:8px">Rizky Pratama</b><span style="font-size:12px;color:#888">@the groom 😎</span><p style="font-size:12px;margin-top:4px">Putra dari Bapak H. Budi & Ibu Ani</p></div></div></div>
+
+<div class="card reveal" style="background:#D9FF4B"><p class="pill">DETAIL ACARA - SAVE THIS!</p><h2 class="black" style="font-size:22px;margin:12px 0">AKAD + RESEPSI</h2><p style="font-size:14px;line-height:1.7"><b>📅 Minggu, 15 Desember 2026</b><br><b>🕘 Akad:</b> 09.00 WIB<br><b>🎉 Resepsi:</b> 11.00 - 14.00 WIB<br><b>📍</b> Gedung Serbaguna Mahkota, Jakarta Selatan</p><button class="btn btn-black" onclick="window.open('https://maps.google.com/?q=Gedung+Serbaguna+Mahkota+Jakarta','_blank')">📍 BUKA MAPS</button><p style="font-size:12px;margin-top:12px;font-weight:700">DRESSCODE: Terracotta / Beige / Sage<br>Jangan pake putih ya, itu jatah pengantin! 😭🤍</p></div>
+
+<div class="card reveal"><p class="pill">PHOTO DUMP 📸</p><h2 class="black" style="font-size:22px;margin:12px 0">OUR FAV MOMENTS</h2><div class="grid2"><img src="IMG_0380.PNG"><img src="IMG_0379.PNG"><img src="IMG_0381.JPG"><img src="IMG_0380.PNG"></div><p class="hand" style="font-size:22px;margin-top:10px;text-align:center">+ many more memories to make!</p></div>
+
+<div class="card reveal" style="background:#1A1A1A;color:#fff"><p class="pill" style="background:#D9FF4B">🎧 OUR PLAYLIST</p><h2 class="black" style="font-size:22px;margin:12px 0">LAGU KITA!</h2><p style="font-size:13px;line-height:1.6;color:#ddd">Lagu yang selalu kita puter pas lagi di jalan bareng:</p><div style="background:#222;border-radius:14px;padding:14px;margin-top:12px"><p style="font-weight:700">🎵 Perfect - Ed Sheeran</p><p style="font-size:12px;color:#aaa">Our first dance song</p></div><div style="background:#222;border-radius:14px;padding:14px;margin-top:8px"><p style="font-weight:700">🎵 Hingga Tua Nanti - Rizky Febian</p><p style="font-size:12px;color:#aaa">Lagu lamaran kita</p></div><button class="btn btn-pink" onclick="window.open('https://open.spotify.com/','_blank')">▶️ DENGERIN DI SPOTIFY</button></div>
+
+<div class="card reveal"><p class="pill">OUTFIT INSPO 👗</p><h2 class="black" style="font-size:22px;margin:12px 0">MAU PAKE APA?</h2><p style="font-size:14px;line-height:1.7">Gak usah pusing! Yang penting <b>nyaman + sopan + kece</b> buat foto-foto! 📸<br><br>✅ Boleh: Dress, kebaya, batik, kemeja<br>❌ Jangan: Putih full, jeans robek, sendal jepit</p></div>
+
+<div class="card reveal"><p class="pill">RSVP - GAS KE?</p><h2 class="black" style="font-size:22px;margin:12px 0">KAMU DATENG GAK?</h2><input id="namaRSVP" placeholder="Nama kamu bestie"><select id="hadirRSVP"><option>GAS DATENG! 🔥</option><option>InsyaAllah dateng 🤲</option><option>Maaf gabisa 😭 (kirim doa ya)</option></select><button class="btn btn-lime" onclick="alert('YAY! Ditunggu ya bestie! 🤎')">KIRIM RSVP →</button><p style="font-size:12px;margin-top:10px;text-align:center;color:#888">RSVP paling lambat 1 Desember ya!</p></div>
+
+<div class="card reveal"><p class="pill">WEDDING GIFT 💸</p><h2 class="black" style="font-size:22px;margin:12px 0">MAU NGASIH KADO?</h2><p style="font-size:14px">Kehadiran kalian udah kado terbaik! Tapi kalo mau transfer, boleh banget hehe:</p><div style="background:#FFFBEA;border:2px dashed #1A1A1A;border-radius:14px;padding:14px;margin-top:12px"><b>BCA - Aisyah Putri</b><br><b style="font-size:20px">1234 5678 90</b></div><button class="btn btn-black" onclick="navigator.clipboard.writeText('1234567890').then(()=>alert('Disalin!'))">📋 SALIN NO. REKENING</button></div>
+
+<div class="card reveal"><p class="pill">DROP YOUR WISHES 💌</p><h2 class="black" style="font-size:22px;margin:12px 0">KASIH KATA-KATA DONG!</h2><input id="namaUcapan" placeholder="Nama kamu"><textarea id="isiUcapan" placeholder="Tulis yang manis-manis ya... contoh: samawa till jannah!"></textarea><button class="btn btn-pink" onclick="kirimUcapan()">KIRIM UCAPAN 💕</button><div id="listUcapan"></div></div>
+
+<div style="padding:20px;text-align:center"><h1 style="font-size:32px">THANK YOU BESTIE! 🫶</h1><p class="hand" style="font-size:24px">see you at our wedding!</p><p style="font-weight:700;margin-top:8px">Aisyah & Rizky</p><p style="font-size:12px;color:#888;margin-top:8px">Made with love + a little chaos 💕</p><br><br></div>
+</div>
+
+<script>
+try{ const p=new URLSearchParams(location.search); if(p.get('to')) document.getElementById('guestName').innerText=p.get('to').replace(/\+/g,' '); }catch(e){}
+const target=new Date('2026-12-15T09:00:00+07:00').getTime();
+function upd(){ let d=target-Date.now(); if(d<0) d=0; const dd=Math.floor(d/86400000), hh=Math.floor(d%86400000/3600000), mm=Math.floor(d%3600000/60000), ss=Math.floor(d%60000/1000); const pad=n=>String(n).padStart(2,'0'); document.getElementById('cd-d').innerText=pad(dd); document.getElementById('cd-h').innerText=pad(hh); document.getElementById('cd-m').innerText=pad(mm); document.getElementById('cd-s').innerText=pad(ss); }
+upd(); setInterval(upd,1000);
+function buka(){ document.getElementById('cover').classList.add('hide'); document.getElementById('main').style.display='block'; document.querySelectorAll('.reveal').forEach(el=>new IntersectionObserver((e,o)=>{e.forEach(x=>{if(x.isIntersecting) x.target.classList.add('show')})}).observe(el)); }
+function kirimUcapan(){ const n=document.getElementById('namaUcapan').value||'Bestie'; const isi=document.getElementById('isiUcapan').value||'Samawa ya!'; const div=document.createElement('div'); div.style.cssText='background:#FFFBEA;border:2px solid #1A1A1A;border-radius:14px;padding:12px;margin-top:10px;text-align:left'; div.innerHTML='<b>'+n+'</b><p style="font-size:13px;margin-top:4px">'+isi+'</p>'; document.getElementById('listUcapan').prepend(div); alert('Makasih bestie! 💕'); }
+function slide(cls){ const s=document.querySelectorAll('.'+cls); if(!s.length) return; let i=0; setInterval(()=>{ i=(i+1)%s.length; s.forEach((x,idx)=>x.classList.toggle('active',idx===i)); },2000); }
+slide('cover-slide'); slide('hero-slide'); slide('bride-slide'); slide('groom-slide');
+</script>
+</body>
+</html>
