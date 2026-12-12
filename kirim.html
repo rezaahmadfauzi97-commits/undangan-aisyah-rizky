@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kirim Undangan - Aisyah & Rizky</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:sans-serif;background:#FFD6F5;padding:20px}
+.card{max-width:420px;margin:auto;background:#fff;border:3px solid #000;border-radius:20px;padding:22px;box-shadow:8px 8px 0 #000;text-align:center}
+h1{font-size:28px;margin:10px 0}
+input{width:100%;padding:15px;border:2px solid #000;border-radius:14px;margin-top:12px;font-size:16px}
+.linkbox{background:#D9FF4B;border:2px solid #000;border-radius:12px;padding:12px;margin-top:14px;font-size:13px;word-break:break-all;text-align:left}
+button{width:100%;padding:14px;border:2px solid #000;border-radius:100px;font-weight:800;font-size:15px;margin-top:10px;cursor:pointer;box-shadow:4px 4px 0 #000}
+.btn-pink{background:#FF5DA2;color:#fff}
+.btn-green{background:#25D366;color:#fff}
+.btn-black{background:#000;color:#fff}
+</style>
+</head>
+<body>
+<div class="card">
+<div style="font-size:40px">💌</div>
+<h1>KIRIM UNDANGAN</h1>
+<p style="font-size:14px">Aisyah & Rizky - 15.12.2026</p>
+<input id="nama" placeholder="Ketik nama tamu, contoh: Kak Sarah" oninput="buatLink()">
+<div class="linkbox" id="link">Link akan muncul di sini...</div>
+<button class="btn-pink" onclick="salin()">📋 SALIN LINK</button>
+<button class="btn-green" onclick="kirimWA()">💬 KIRIM VIA WHATSAPP</button>
+<button class="btn-black" onclick="buatLink()">🔄 BUAT LINK LAGI</button>
+<p style="font-size:12px;margin-top:12px;color:#888">Tinggal ketik nama, salin, kirim ke WA tamu!</p>
+</div>
+<script>
+function buatLink(){
+  var nama = document.getElementById('nama').value || 'Tamu Undangan';
+  var link = 'https://undangan-aisyah-rizky.vercel.app/?to=' + encodeURIComponent(nama);
+  document.getElementById('link').innerText = link;
+  return link;
+}
+function salin(){
+  var link = buatLink();
+  navigator.clipboard.writeText(link).then(function(){ alert('Berhasil disalin! Tinggal paste di WA! ✅'); });
+}
+function kirimWA(){
+  var nama = document.getElementById('nama').value || 'Tamu Undangan';
+  var link = buatLink();
+  var pesan = 'Halo ' + nama + '! 💌\n\nKamu diundang ke pernikahan Aisyah & Rizky!\nMinggu, 15 Desember 2026\n\nBuka undangan nya di sini ya:\n' + link + '\n\nDitunggu kehadiran nya! 🤎';
+  window.open('https://wa.me/?text=' + encodeURIComponent(pesan), '_blank');
+}
+buatLink();
+</script>
+</body>
+</html>
