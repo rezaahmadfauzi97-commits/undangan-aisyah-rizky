@@ -73,9 +73,18 @@ input,select,textarea{width:100%;border:2px solid #2F5D43;border-radius:12px;pad
 .story-item{display:flex;gap:12px;margin-bottom:16px;align-items:flex-start}
 .story-item img{width:88px;height:88px;object-fit:cover;border-radius:14px;border:2px solid #2F5D43;flex-shrink:0}
 .story-item div{text-align:left;line-height:1.5}
+/* COUNTER HADIR / TIDAK HADIR KAYA DI SCREENSHOT */
+.rsvp-count{display:flex;gap:10px;margin-bottom:14px}
+.rsvp-count div{flex:1;border-radius:14px;padding:14px 8px;text-align:center;border:2px solid #2F5D43}
+.rsvp-count .hadir-box{background:#C8E6C9}
+.rsvp-count .tidak-box{background:#FFC9C9}
+.rsvp-count b{font-size:28px;display:block}
+.rsvp-count span{font-size:12px;font-weight:700}
 .wish{border:2px solid #2F5D43;border-radius:16px;padding:12px;margin-bottom:10px;background:#FFF8E7;text-align:left;animation:fade .4s ease}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 .wish b{font-size:14px}.wish p{font-size:13px;line-height:1.5;margin-top:4px}.wish small{font-size:11px;opacity:.6}
+.badge{display:inline-block;font-size:10px;font-weight:700;padding:3px 8px;border-radius:100px;margin-left:4px}
+.badge-hadir{background:#C8E6C9;color:#2F5D43}.badge-tidak{background:#FFC9C9;color:#7A1F1F}.badge-ragu{background:#FFE9B0;color:#5A4A00}
 .nav{position:fixed;bottom:0;left:0;right:0;background:#FFF8E7;border-top:2px solid #2F5D43;display:flex;z-index:999;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .nav::-webkit-scrollbar{display:none}
 .nav a{flex:1;min-width:70px;text-decoration:none;color:#2F5D43;padding:8px 4px 7px;font-size:11px;white-space:nowrap;display:block;text-align:center}
@@ -129,7 +138,6 @@ input,select,textarea{width:100%;border:2px solid #2F5D43;border-radius:12px;pad
 </div>
 </div>
 
-<!-- SALAM UDAH DIHAPUS, LANGSUNG KE QUOTE -->
 <div id="quote" class="section reveal" style="text-align:center;border-radius:80px 80px 20px 20px"><h3>Quote 💌</h3><p style="line-height:1.7">"Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang."</p><b style="display:block;margin-top:12px">Q.S. Ar-Rum: 21</b></div>
 
 <div id="mempelai"><div class="sec-title reveal">Mempelai <span class="float">💍</span></div>
@@ -157,17 +165,25 @@ input,select,textarea{width:100%;border:2px solid #2F5D43;border-radius:12px;pad
 
 <div id="galeri"><div class="sec-title reveal">Our Moments <span class="float">📸</span></div><div style="padding:0 16px" class="reveal"><div class="gallery"><img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&q=80"><img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=600&q=80"><img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=600&q=80"><img src="https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?w=600&q=80"></div></div></div>
 
+<!-- RSVP + WISHES + COUNTER KAYA DI SCREENSHOT -->
 <div id="rsvp"><div class="sec-title reveal">RSVP <span class="float">💌</span></div>
-<div class="rsvp reveal">💚 RSVP NOW</div>
-<div class="section reveal" style="background:#2F5D43;color:#FFF8E7"><h3>💌 RSVP</h3><input id="nama" placeholder="Nama kamu..."><select id="hadir"><option>Hadir dong! 🎉</option><option>InsyaAllah hadir</option><option>Maaf gabisa 😭</option></select><textarea id="ucapan" rows="3" placeholder="Ucapan buat kita..."></textarea><button onclick="kirimRSVP()" style="width:100%;background:#FFF8E7;color:#2F5D43;border:none;padding:14px;border-radius:100px;font-weight:700">Kirim RSVP 💚</button></div>
+<div class="section reveal" style="background:#2F5D43;color:#FFF8E7">
+<h3 style="text-align:center">Berikan Ucapan & Doa Restu 💚</h3>
+<!-- COUNTER -->
+<div class="rsvp-count"><div class="hadir-box"><b id="hadirCount">9</b><span>Hadir</span></div><div class="tidak-box"><b id="tidakCount">1</b><span>Tidak Hadir</span></div></div>
+<p style="font-size:12px;text-align:center;opacity:.8;margin-bottom:12px">Mohon maaf! Khusus untuk tamu undangan 🙏</p>
+<input id="nama" placeholder="Nama">
+<textarea id="ucapan" rows="3" placeholder="Ucapan"></textarea>
+<select id="hadir"><option value="hadir">✅ Hadir - Konfirmasi Kehadiran</option><option value="ragu">🤔 InsyaAllah Hadir</option><option value="tidak">❌ Maaf, Tidak Bisa Hadir</option></select>
+<button onclick="kirimRSVP()" style="width:100%;background:#FFF8E7;color:#2F5D43;border:none;padding:14px;border-radius:100px;font-weight:700">Kirim</button>
+</div>
 </div>
 
 <div id="wishes"><div class="sec-title reveal">Wishes 💌</div>
-<div class="section reveal"><h3>Kirim Doa Buat Kita 🫶</h3><input id="wishNama" placeholder="Nama kamu..."><textarea id="wishText" rows="3" placeholder="Tulis doa / ucapan buat Aisyah & Rizky..."></textarea><button class="btn" style="width:100%" onclick="kirimWish()">Kirim Wishes 💚</button></div>
-<div class="section reveal" style="background:#FFF8E7"><h3>💬 <span id="wishCount">3</span> Ucapan Masuk</h3><div id="wishList">
-<div class="wish"><b>🌼 Rani 💚</b><small> • Baru aja</small><p>Happy wedding Aisyah & Rizky! Samawa ya, langgeng sampe kakek nenek! 🥹💚</p></div>
-<div class="wish"><b>🦋 Dita</b><small> • Baru aja</small><p>Finallyyy! Dari jaman LDR sampe nikah, ikut terharu banget. Selamat yaa!</p></div>
-<div class="wish"><b>💒 Fajar</b><small> • Baru aja</small><p>Selamat Rizky! Jangan lupa traktir, ditunggu undangannya wkwk 🎉</p></div>
+<div class="section reveal" style="background:#FFF8E7"><h3>💬 <span id="wishCount">10</span> Ucapan Masuk</h3><div id="wishList">
+<div class="wish"><b>🌼 Rani 💚</b><span class="badge badge-hadir">✅ Hadir</span><small> • Baru aja</small><p>Happy wedding Aisyah & Rizky! Samawa ya, langgeng sampe kakek nenek! 🥹💚</p></div>
+<div class="wish"><b>🦋 Dita</b><span class="badge badge-hadir">✅ Hadir</span><small> • Baru aja</small><p>Finallyyy! Dari jaman LDR sampe nikah, ikut terharu banget. Selamat yaa!</p></div>
+<div class="wish"><b>💒 Fajar</b><span class="badge badge-tidak">❌ Tidak Hadir</span><small> • Baru aja</small><p>Selamat Rizky! Maaf gabisa dateng, doa terbaik buat kalian! 🎉</p></div>
 </div></div>
 </div>
 
@@ -193,12 +209,15 @@ function nextSlide(){goSlide((curSlide+1)%slides.length)}
 function prevSlide(){goSlide((curSlide-1+slides.length)%slides.length)}
 setInterval(nextSlide,3500);
 let tx=0;const ss=document.getElementById('slideshow');ss.addEventListener('touchstart',e=>tx=e.touches[0].clientX);ss.addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-tx;if(dx<-50)nextSlide();if(dx>50)prevSlide()});
-function kirimRSVP(){let n=document.getElementById('nama').value||'Tamu';let u=document.getElementById('ucapan').value;if(u)addWish(n,u);alert('Makasih '+n+'! RSVP + ucapan ke kirim 💚');document.getElementById('nama').value='';document.getElementById('ucapan').value='';document.getElementById('wishes').scrollIntoView({behavior:'smooth'})}
-function kirimWish(){let n=document.getElementById('wishNama').value.trim();let t=document.getElementById('wishText').value.trim();if(!n||!t){alert('Isi nama + ucapan dulu ya!');return}addWish(n,t);document.getElementById('wishNama').value='';document.getElementById('wishText').value='';alert('Makasih! Wishes kamu udah ke kirim 💚')}
-function addWish(n,t){let list=document.getElementById('wishList');let d=document.createElement('div');d.className='wish';d.innerHTML='<b>💚 '+n+'</b><small> • Baru aja</small><p>'+t.replace(/</g,'&lt;')+'</p>';list.prepend(d);let c=document.getElementById('wishCount');c.innerText=parseInt(c.innerText)+1}
+// RSVP + COUNTER
+let hadirN=9, tidakN=1;
+function kirimRSVP(){let n=document.getElementById('nama').value.trim()||'Tamu';let u=document.getElementById('ucapan').value.trim();let s=document.getElementById('hadir').value;if(!u){alert('Isi ucapan dulu ya!');return}
+let label='✅ Hadir',cls='badge-hadir';if(s==='tidak'){tidakN++;document.getElementById('tidakCount').innerText=tidakN;label='❌ Tidak Hadir';cls='badge-tidak'}else if(s==='ragu'){label='🤔 InsyaAllah';cls='badge-ragu'}else{hadirN++;document.getElementById('hadirCount').innerText=hadirN}
+addWish(n,u,label,cls);alert('Makasih '+n+'! Udah ke kirim 💚');document.getElementById('nama').value='';document.getElementById('ucapan').value='';document.getElementById('wishes').scrollIntoView({behavior:'smooth'})}
+function addWish(n,t,label,cls){let list=document.getElementById('wishList');let d=document.createElement('div');d.className='wish';d.innerHTML='<b>💚 '+n+'</b>'+(label?'<span class="badge '+cls+'">'+label+'</span>':'')+'<small> • Baru aja</small><p>'+t.replace(/</g,'&lt;')+'</p>';list.prepend(d);let c=document.getElementById('wishCount');c.innerText=parseInt(c.innerText)+1}
 const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')})},{threshold:.15});
 document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(e=>obs.observe(e));
-const p=new URLSearchParams(location.search);if(p.get('to')){let n=p.get('to');document.getElementById('toName').innerText=n;document.getElementById('toNameCover').innerText=n}
+const p=new URLSearchParams(location.search);if(p.get('to')){let n=p.get('to');document.getElementById('toName').innerText=n;document.getElementById('toNameCover').innerText=n;document.getElementById('nama').value=n}
 const t=new Date('2026-12-15T09:00:00+07:00').getTime();
 setInterval(()=>{let d=t-Date.now();if(d<0)d=0;document.getElementById('d').innerText=String(Math.floor(d/86400000)).padStart(2,'0');document.getElementById('h').innerText=String(Math.floor(d%86400000/3600000)).padStart(2,'0');document.getElementById('m').innerText=String(Math.floor(d%3600000/60000)).padStart(2,'0');document.getElementById('s').innerText=String(Math.floor(d%60000/1000)).padStart(2,'0')},1000);
 let playing=false;function toggleMusic(){const a=document.getElementById('lagu');if(!playing){a.play();document.getElementById('musicBtn').innerText='⏸️';playing=true}else{a.pause();document.getElementById('musicBtn').innerText='🎵';playing=false}}
