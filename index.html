@@ -27,7 +27,6 @@ h1 span{display:block}
 .photo-wrap{position:relative;margin:0 20px}
 .st{position:absolute;font-size:28px;z-index:3;animation:wiggle 2s ease-in-out infinite}
 @keyframes wiggle{0%,100%{transform:rotate(-8deg) translateY(0)}50%{transform:rotate(8deg) translateY(-6px)}}
-/* SLIDESHOW OPENING */
 .slideshow{position:relative;width:100%;height:360px;overflow:hidden;border:3px solid #2F5D43;border-radius:42px;background:#ddd}
 .slideshow img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease,transform 4s ease}
 .slideshow img.active{opacity:1;transform:scale(1.06)}
@@ -71,6 +70,12 @@ input,select,textarea{width:100%;border:2px solid #2F5D43;border-radius:12px;pad
 @keyframes spin{to{transform:rotate(360deg)}}
 .shimmer{background:linear-gradient(90deg,#2F5D43,#7A9B84,#2F5D43);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 3s linear infinite}
 @keyframes shimmer{to{background-position:200% center}}
+.story-item{display:flex;gap:12px;margin-bottom:16px;align-items:flex-start}
+.story-item img{width:88px;height:88px;object-fit:cover;border-radius:14px;border:2px solid #2F5D43;flex-shrink:0}
+.story-item div{text-align:left;line-height:1.5}
+.wish{border:2px solid #2F5D43;border-radius:16px;padding:12px;margin-bottom:10px;background:#FFF8E7;text-align:left;animation:fade .4s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.wish b{font-size:14px}.wish p{font-size:13px;line-height:1.5;margin-top:4px}.wish small{font-size:11px;opacity:.6}
 .nav{position:fixed;bottom:0;left:0;right:0;background:#FFF8E7;border-top:2px solid #2F5D43;display:flex;z-index:999;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .nav::-webkit-scrollbar{display:none}
 .nav a{flex:1;min-width:70px;text-decoration:none;color:#2F5D43;padding:8px 4px 7px;font-size:11px;white-space:nowrap;display:block;text-align:center}
@@ -110,8 +115,6 @@ input,select,textarea{width:100%;border:2px solid #2F5D43;border-radius:12px;pad
 <div class="top">✦ WE'RE GETTING MARRIED! ✦</div>
 <div class="checker"></div>
 <div style="position:relative"><span class="st" style="left:16px;top:10px">✦</span><span class="st" style="right:16px;top:10px">✦</span><h1 class="shimmer" style="-webkit-text-stroke:0;text-shadow:none">Aisyah<span>& Rizky</span></h1><p class="sub">are tying the knot 🌸</p><p style="margin-bottom:12px">Hai <b id="toName">Kamu</b>! 🫶 Kamu diundang!</p></div>
-
-<!-- SLIDESHOW FOTO MEMPELAI - AUTO SLIDE -->
 <div class="photo-wrap reveal show">
 <span class="st" style="left:-4px;top:-10px">🦋</span><span class="st" style="right:-4px;top:-10px">🦋</span><span class="st" style="left:-6px;bottom:20px">🌼</span><span class="st" style="right:-6px;bottom:20px">💚</span>
 <div class="slideshow" id="slideshow">
@@ -124,18 +127,21 @@ input,select,textarea{width:100%;border:2px solid #2F5D43;border-radius:12px;pad
 </div>
 <div class="dots" id="dots"><span class="active" onclick="goSlide(0)"></span><span onclick="goSlide(1)"></span><span onclick="goSlide(2)"></span><span onclick="goSlide(3)"></span></div>
 </div>
-
-<div class="date-box reveal"><b>SELASA, 15 DESEMBER 2026 • 09.00 WIB</b><p>GEDUNG SERBAGUNA MAHKOTA, JAKARTA SELATAN</p><a class="btn" href="https://maps.google.com/?q=Gedung+Serbaguna+Mahkota+Jakarta+Selatan" target="_blank">📍 Buka Maps</a></div>
 </div>
 
-<div id="salam" class="section reveal" style="text-align:center"><h3>Assalamu'alaikum Wr. Wb. 💚</h3><p style="line-height:1.7">Tanpa mengurangi rasa hormat, kami bermaksud mengundang Bapak / Ibu / Saudara/i pada acara resepsi pernikahan kami.</p><p style="line-height:1.7;margin-top:10px">Kehadiran kalian adalah hadiah paling berharga buat kita! Plis dateng ya 🙏</p><p style="margin-top:12px">Kepada Yth.<br><b style="font-size:20px" id="toName2">Tamu Undangan</b></p></div>
-
+<!-- SALAM UDAH DIHAPUS, LANGSUNG KE QUOTE -->
 <div id="quote" class="section reveal" style="text-align:center;border-radius:80px 80px 20px 20px"><h3>Quote 💌</h3><p style="line-height:1.7">"Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang."</p><b style="display:block;margin-top:12px">Q.S. Ar-Rum: 21</b></div>
 
 <div id="mempelai"><div class="sec-title reveal">Mempelai <span class="float">💍</span></div>
 <div class="section reveal-left" style="text-align:center"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&q=80" style="width:110px;height:110px;object-fit:cover;border-radius:100px;border:2px solid #2F5D43"><h3 style="margin-top:8px">Aisyah Putri</h3><p style="font-size:14px">Putri Kedua dari<br>Bapak H. Ahmad & Ibu Hj. Siti</p><span class="pill">@aisyah.putri</span></div>
 <div class="section reveal-right" style="text-align:center"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80" style="width:110px;height:110px;object-fit:cover;border-radius:100px;border:2px solid #2F5D43"><h3 style="margin-top:8px">Rizky Pratama</h3><p style="font-size:14px">Putra Pertama dari<br>Bapak H. Budi & Ibu Hj. Rina</p><span class="pill">@rizky.pratama</span></div>
-<div class="section reveal"><h3>💘 Our Love Story</h3><p><b>2022 • First Meet 🙈</b><br>Ketemu gak sengaja, sok cool sok cuek padahal salting.</p><br><p><b>2023 • Jadian 💬</b><br>Ditembak jam 00.00, dibales "HAHA IYA" tapi beneran IYA.</p><br><p><b>2024 • LDR 🥹</b><br>Sempat LDR & berantem, tapi balik lagi karena jodoh.</p><br><p><b>2025 • Lamaran 💍</b><br>Rizky gemeteran ngomong "Will you marry me?" Aisyah nangis bilang IYA!</p><br><p><b>2026 • Married! 💚</b><br>Dan sekarang kita nikah!</p></div>
+<div class="section reveal"><h3>💘 Our Love Story</h3>
+<div class="story-item"><img src="https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?w=400&q=80"><div><b>2022 • First Meet 🙈</b><br><span style="font-size:13px">Ketemu gak sengaja, sok cool sok cuek padahal salting.</span></div></div>
+<div class="story-item"><img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=400&q=80"><div><b>2023 • Jadian 💬</b><br><span style="font-size:13px">Ditembak jam 00.00, dibales "HAHA IYA" tapi beneran IYA.</span></div></div>
+<div class="story-item"><img src="https://images.unsplash.com/photo-1522098543979-ffc7f79a56c4?w=400&q=80"><div><b>2024 • LDR 🥹</b><br><span style="font-size:13px">Sempat LDR & berantem, tapi balik lagi karena jodoh.</span></div></div>
+<div class="story-item"><img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?w=400&q=80"><div><b>2025 • Lamaran 💍</b><br><span style="font-size:13px">Rizky gemeteran ngomong "Will you marry me?" Aisyah nangis bilang IYA!</span></div></div>
+<div class="story-item"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=400&q=80"><div><b>2026 • Married! 💚</b><br><span style="font-size:13px">Dan sekarang kita nikah! Makasih udah jadi bagian dari cerita kita.</span></div></div>
+</div>
 </div>
 
 <div id="akad"><div class="sec-title reveal">Akad Nikah <span class="float">💒</span></div>
@@ -144,7 +150,7 @@ input,select,textarea{width:100%;border:2px solid #2F5D43;border-radius:12px;pad
 </div>
 
 <div id="resepsi"><div class="sec-title reveal">Resepsi <span class="float">🎉</span></div>
-<div class="date-box reveal"><b>SELASA, 15 DESEMBER 2026 • 11.00 - 13.00 WIB</b><p>GEDUNG SERBAGUNA MAHKOTA, JAKARTA SELATAN</p></div>
+<div class="date-box reveal"><b>SELASA, 15 DESEMBER 2026 • 11.00 - 13.00 WIB</b><p>GEDUNG SERBAGUNA MAHKOTA, JAKARTA SELATAN</p><a class="btn" href="https://maps.google.com/?q=Gedung+Serbaguna+Mahkota+Jakarta+Selatan" target="_blank">📍 Buka Maps</a></div>
 <div class="section reveal"><h3>👗 Dresscode</h3><span class="pill">Sage Green</span><span class="pill">Pastel Pink</span><span class="pill">Cream</span><span class="pill">Lilac</span><p style="margin-top:10px;font-size:14px">Casual • Pastel • Comfy. Jangan pake putih ya, itu jatah pengantin 😜</p></div>
 <div class="section reveal" style="text-align:center"><h3>💸 Kirim Hadiah</h3><p>BCA - 123 456 7890<br>a.n Aisyah Putri</p><button class="btn" onclick="navigator.clipboard.writeText('1234567890');alert('Udah ke-copy!')">📋 Salin No. Rek</button></div>
 </div>
@@ -153,7 +159,16 @@ input,select,textarea{width:100%;border:2px solid #2F5D43;border-radius:12px;pad
 
 <div id="rsvp"><div class="sec-title reveal">RSVP <span class="float">💌</span></div>
 <div class="rsvp reveal">💚 RSVP NOW</div>
-<div class="section reveal" style="background:#2F5D43;color:#FFF8E7"><h3>💌 RSVP</h3><input id="nama" placeholder="Nama kamu..."><select><option>Hadir dong! 🎉</option><option>InsyaAllah hadir</option><option>Maaf gabisa 😭</option></select><textarea rows="3" placeholder="Ucapan buat kita..."></textarea><button onclick="alert('Makasih! RSVP ke kirim 💚')" style="width:100%;background:#FFF8E7;color:#2F5D43;border:none;padding:14px;border-radius:100px;font-weight:700">Kirim RSVP 💚</button></div>
+<div class="section reveal" style="background:#2F5D43;color:#FFF8E7"><h3>💌 RSVP</h3><input id="nama" placeholder="Nama kamu..."><select id="hadir"><option>Hadir dong! 🎉</option><option>InsyaAllah hadir</option><option>Maaf gabisa 😭</option></select><textarea id="ucapan" rows="3" placeholder="Ucapan buat kita..."></textarea><button onclick="kirimRSVP()" style="width:100%;background:#FFF8E7;color:#2F5D43;border:none;padding:14px;border-radius:100px;font-weight:700">Kirim RSVP 💚</button></div>
+</div>
+
+<div id="wishes"><div class="sec-title reveal">Wishes 💌</div>
+<div class="section reveal"><h3>Kirim Doa Buat Kita 🫶</h3><input id="wishNama" placeholder="Nama kamu..."><textarea id="wishText" rows="3" placeholder="Tulis doa / ucapan buat Aisyah & Rizky..."></textarea><button class="btn" style="width:100%" onclick="kirimWish()">Kirim Wishes 💚</button></div>
+<div class="section reveal" style="background:#FFF8E7"><h3>💬 <span id="wishCount">3</span> Ucapan Masuk</h3><div id="wishList">
+<div class="wish"><b>🌼 Rani 💚</b><small> • Baru aja</small><p>Happy wedding Aisyah & Rizky! Samawa ya, langgeng sampe kakek nenek! 🥹💚</p></div>
+<div class="wish"><b>🦋 Dita</b><small> • Baru aja</small><p>Finallyyy! Dari jaman LDR sampe nikah, ikut terharu banget. Selamat yaa!</p></div>
+<div class="wish"><b>💒 Fajar</b><small> • Baru aja</small><p>Selamat Rizky! Jangan lupa traktir, ditunggu undangannya wkwk 🎉</p></div>
+</div></div>
 </div>
 
 <div class="checker"></div>
@@ -161,27 +176,29 @@ input,select,textarea{width:100%;border:2px solid #2F5D43;border-radius:12px;pad
 
 <nav class="nav">
 <a href="#opening"><b>🏠</b><span>Opening</span></a>
-<a href="#salam"><b>💌</b><span>Salam</span></a>
 <a href="#quote"><b>📖</b><span>Quote</span></a>
 <a href="#mempelai"><b>💍</b><span>Mempelai</span></a>
 <a href="#akad"><b>💒</b><span>Akad</span></a>
 <a href="#resepsi"><b>🎉</b><span>Resepsi</span></a>
 <a href="#galeri"><b>📸</b><span>Galeri</span></a>
 <a href="#rsvp"><b>✅</b><span>RSVP</span></a>
+<a href="#wishes"><b>💬</b><span>Wishes</span></a>
 </nav>
 
 <script>
 function bukaUndangan(){document.getElementById('cover').classList.add('hide');document.body.classList.remove('locked');window.scrollTo(0,0);const a=document.getElementById('lagu');a.play().catch(()=>{});document.getElementById('musicBtn').innerText='⏸️';playing=true}
-// SLIDESHOW AUTO
 let curSlide=0;const slides=document.querySelectorAll('#slideshow img');const dots=document.querySelectorAll('#dots span');
 function goSlide(n){curSlide=n;slides.forEach((im,i)=>im.classList.toggle('active',i===n));dots.forEach((d,i)=>d.classList.toggle('active',i===n))}
 function nextSlide(){goSlide((curSlide+1)%slides.length)}
 function prevSlide(){goSlide((curSlide-1+slides.length)%slides.length)}
 setInterval(nextSlide,3500);
 let tx=0;const ss=document.getElementById('slideshow');ss.addEventListener('touchstart',e=>tx=e.touches[0].clientX);ss.addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-tx;if(dx<-50)nextSlide();if(dx>50)prevSlide()});
+function kirimRSVP(){let n=document.getElementById('nama').value||'Tamu';let u=document.getElementById('ucapan').value;if(u)addWish(n,u);alert('Makasih '+n+'! RSVP + ucapan ke kirim 💚');document.getElementById('nama').value='';document.getElementById('ucapan').value='';document.getElementById('wishes').scrollIntoView({behavior:'smooth'})}
+function kirimWish(){let n=document.getElementById('wishNama').value.trim();let t=document.getElementById('wishText').value.trim();if(!n||!t){alert('Isi nama + ucapan dulu ya!');return}addWish(n,t);document.getElementById('wishNama').value='';document.getElementById('wishText').value='';alert('Makasih! Wishes kamu udah ke kirim 💚')}
+function addWish(n,t){let list=document.getElementById('wishList');let d=document.createElement('div');d.className='wish';d.innerHTML='<b>💚 '+n+'</b><small> • Baru aja</small><p>'+t.replace(/</g,'&lt;')+'</p>';list.prepend(d);let c=document.getElementById('wishCount');c.innerText=parseInt(c.innerText)+1}
 const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')})},{threshold:.15});
 document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(e=>obs.observe(e));
-const p=new URLSearchParams(location.search);if(p.get('to')){let n=p.get('to');document.getElementById('toName').innerText=n;document.getElementById('toName2').innerText=n;document.getElementById('toNameCover').innerText=n}
+const p=new URLSearchParams(location.search);if(p.get('to')){let n=p.get('to');document.getElementById('toName').innerText=n;document.getElementById('toNameCover').innerText=n}
 const t=new Date('2026-12-15T09:00:00+07:00').getTime();
 setInterval(()=>{let d=t-Date.now();if(d<0)d=0;document.getElementById('d').innerText=String(Math.floor(d/86400000)).padStart(2,'0');document.getElementById('h').innerText=String(Math.floor(d%86400000/3600000)).padStart(2,'0');document.getElementById('m').innerText=String(Math.floor(d%3600000/60000)).padStart(2,'0');document.getElementById('s').innerText=String(Math.floor(d%60000/1000)).padStart(2,'0')},1000);
 let playing=false;function toggleMusic(){const a=document.getElementById('lagu');if(!playing){a.play();document.getElementById('musicBtn').innerText='⏸️';playing=true}else{a.pause();document.getElementById('musicBtn').innerText='🎵';playing=false}}
