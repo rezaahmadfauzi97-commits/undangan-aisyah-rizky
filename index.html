@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Aisyah & Rizky - The Wedding</title>
 <meta property="og:title" content="Aisyah & Rizky - The Wedding">
-<meta property="og:description" content="15 Desember 2026 | Jakarta Selatan. Buka undangan nya ya! 💚">
+<meta property="og:description" content="15 Desember 2026 | Jakarta Selatan. Buka undangan nya ya!">
 <meta property="og:image" content="https://invi.id/wp-content/uploads/user/1159/207670/1001455607-89969.webp">
 <meta property="og:image:secure_url" content="https://invi.id/wp-content/uploads/user/1159/207670/1001455607-89969.webp">
 <meta property="og:image:type" content="image/webp">
@@ -23,8 +23,6 @@ h1{font-family:'DM Serif Display',serif;font-size:78px;line-height:.85;margin:10
 h1 span{display:block}
 .sub{font-size:18px;margin:8px 0 18px;font-weight:500}
 .photo-wrap{position:relative;margin:0 20px}
-.st{position:absolute;font-size:28px;z-index:3;animation:wiggle 2s ease-in-out infinite}
-@keyframes wiggle{0%,100%{transform:rotate(-8deg) translateY(0)}50%{transform:rotate(8deg) translateY(-6px)}}
 .slideshow{position:relative;width:100%;height:360px;overflow:hidden;border:3px solid #2F5D43;border-radius:42px;background:#ddd}
 .slideshow img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 2.5s ease,transform 6s ease}
 .slideshow img.active{opacity:1;transform:scale(1.06)}
@@ -107,7 +105,6 @@ input,select,textarea{width:100%;border:2px solid #2F5D43;border-radius:12px;pad
 .wish b{font-size:14px}.wish p{font-size:13px;line-height:1.5;margin-top:4px}.wish small{font-size:11px;opacity:.6}
 .badge{display:inline-block;font-size:10px;font-weight:700;padding:3px 8px;border-radius:100px;margin-left:4px}
 .badge-hadir{background:#C8E6C9;color:#2F5D43}.badge-tidak{background:#FFC9C9;color:#7A1F1F}.badge-ragu{background:#FFE9B0;color:#5A4A00}
-/* POPUP WEDDING GIFT */
 .modal{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center}
 .modal.open{display:flex}
 .modal-box{background:#FFF8E7;width:100%;max-width:480px;border-radius:26px 26px 0 0;padding:22px 18px 28px;max-height:88vh;overflow-y:auto;animation:slideUp .5s ease}
@@ -139,7 +136,7 @@ input,select,textarea{width:100%;border:2px solid #2F5D43;border-radius:12px;pad
 
 <div id="cover">
 <div class="cover-checker"></div><div class="cover-checker b"></div>
-<span style="font-size:22px"><span class="spin-slow">✦</span> 🌼 <span class="spin-slow">✦</span></span>
+<span style="font-size:22px"><span class="spin-slow">✦</span> <span class="spin-slow">✦</span></span>
 <p style="letter-spacing:3px;font-weight:700;font-size:12px;margin-top:10px">✦ THE WEDDING OF ✦</p>
 <h1 style="font-size:64px">Aisyah<br><span>& Rizky</span></h1>
 <img class="cover-photo" src="https://invi.id/wp-content/uploads/user/1159/207670/1001455607-89969.webp">
@@ -148,16 +145,16 @@ input,select,textarea{width:100%;border:2px solid #2F5D43;border-radius:12px;pad
 <p style="font-size:12px;letter-spacing:1px">KEPADA YTH.<br>BAPAK / IBU / SAUDARA/I</p>
 <b style="font-size:22px" id="toNameCover">Tamu Undangan</b>
 </div>
-<button class="cover-btn" onclick="bukaUndangan()">💌 Buka Undangan</button>
+<button class="cover-btn" onclick="bukaUndangan()">Buka Undangan</button>
 <p style="font-size:11px;margin-top:12px;opacity:.7">Tap tombol di atas untuk membuka undangan</p>
 </div>
 
 <div id="opening">
 <div class="top">✦ WE'RE GETTING MARRIED! ✦</div>
 <div class="checker"></div>
-<div style="position:relative"><span class="st" style="left:16px;top:10px">✦</span><span class="st" style="right:16px;top:10px">✦</span><h1 class="shimmer" style="-webkit-text-stroke:0;text-shadow:none">Aisyah<span>& Rizky</span></h1><p class="sub">are tying the knot 🌸</p><p style="margin-bottom:12px">Hai <b id="toName">Kamu</b>! 🫶 Kamu diundang!</p></div>
+<div style="position:relative"><h1 class="shimmer" style="-webkit-text-stroke:0;text-shadow:none">Aisyah<span>& Rizky</span></h1><p class="sub">are tying the knot</p><p style="margin-bottom:12px">Hai <b id="toName">Kamu</b>! Kamu diundang!</p></div>
+<!-- BINGKAI FOTO - EMOJI UDAH DIHAPUS, BERSIH! -->
 <div class="photo-wrap a-fade" style="opacity:1">
-<span class="st" style="left:-4px;top:-10px">🦋</span><span class="st" style="right:-4px;top:-10px">🦋</span><span class="st" style="left:-6px;bottom:20px">🌼</span><span class="st" style="right:-6px;bottom:20px">💚</span>
 <div class="slideshow" id="slideshow">
 <img src="https://invi.id/wp-content/uploads/user/1159/207670/1001455607-89969.webp" class="active">
 <img src="https://assets.satumomen.com/images/galleries/600297-gallery-eyV80eGX0d.jpg">
@@ -170,9 +167,9 @@ input,select,textarea{width:100%;border:2px solid #2F5D43;border-radius:12px;pad
 </div>
 </div>
 
-<div id="quote" class="section a-left" style="text-align:center;border-radius:80px 80px 20px 20px"><h3>Quote 💌</h3><p style="line-height:1.7">"Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang."</p><b style="display:block;margin-top:12px">Q.S. Ar-Rum: 21</b></div>
+<div id="quote" class="section a-left" style="text-align:center;border-radius:80px 80px 20px 20px"><h3>Quote</h3><p style="line-height:1.7">"Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang."</p><b style="display:block;margin-top:12px">Q.S. Ar-Rum: 21</b></div>
 
-<div id="mempelai"><div class="sec-title a-down">Mempelai <span class="float">💍</span></div>
+<div id="mempelai"><div class="sec-title a-down">Mempelai</div>
 <div class="couple-wrap a-zoom">
 <img class="couple-photo" src="https://reflectionphotography.co.id/wp-content/uploads/2024/08/tema-pre-wedding-indoor.jpg">
 <div class="couple-card">
@@ -194,16 +191,16 @@ input,select,textarea{width:100%;border:2px solid #2F5D43;border-radius:12px;pad
 <span class="pill">@rizky.pratama</span>
 </div>
 </div>
-<div class="section a-blur"><h3>💘 Our Love Story</h3>
-<div class="story-item"><img src="https://assets.satumomen.com/images/galleries/600297-gallery-eyV80eGX0d.jpg"><div><b>2022 • First Meet 🙈</b><br><span style="font-size:13px">Ketemu gak sengaja, sok cool sok cuek padahal salting.</span></div></div>
-<div class="story-item"><img src="https://dl.kaskus.id/akcdn.detik.net.id/community/media/visual/2018/11/04/99a483ce-c8c4-4dea-af07-fca14edf0e6d.jpeg?w=770&q=90"><div><b>2023 • Jadian 💬</b><br><span style="font-size:13px">Ditembak jam 00.00, dibales "HAHA IYA" tapi beneran IYA.</span></div></div>
-<div class="story-item"><img src="https://reflectionphotography.co.id/wp-content/uploads/2024/08/tema-pre-wedding-indoor.jpg"><div><b>2024 • LDR 🥹</b><br><span style="font-size:13px">Sempat LDR & berantem, tapi balik lagi karena jodoh.</span></div></div>
-<div class="story-item"><img src="https://ulemanti.id/wp-content/uploads/2026/08/IMG_3857-280kb.jpg"><div><b>2025 • Lamaran 💍</b><br><span style="font-size:13px">Rizky gemeteran ngomong "Will you marry me?" Aisyah nangis bilang IYA!</span></div></div>
-<div class="story-item"><img src="https://invi.id/wp-content/uploads/user/1159/207670/1001455607-89969.webp"><div><b>2026 • Married! 💚</b><br><span style="font-size:13px">Dan sekarang kita nikah! Makasih udah jadi bagian dari cerita kita.</span></div></div>
+<div class="section a-blur"><h3>Our Love Story</h3>
+<div class="story-item"><img src="https://assets.satumomen.com/images/galleries/600297-gallery-eyV80eGX0d.jpg"><div><b>2022 • First Meet</b><br><span style="font-size:13px">Ketemu gak sengaja, sok cool sok cuek padahal salting.</span></div></div>
+<div class="story-item"><img src="https://dl.kaskus.id/akcdn.detik.net.id/community/media/visual/2018/11/04/99a483ce-c8c4-4dea-af07-fca14edf0e6d.jpeg?w=770&q=90"><div><b>2023 • Jadian</b><br><span style="font-size:13px">Ditembak jam 00.00, dibales "HAHA IYA" tapi beneran IYA.</span></div></div>
+<div class="story-item"><img src="https://reflectionphotography.co.id/wp-content/uploads/2024/08/tema-pre-wedding-indoor.jpg"><div><b>2024 • LDR</b><br><span style="font-size:13px">Sempat LDR & berantem, tapi balik lagi karena jodoh.</span></div></div>
+<div class="story-item"><img src="https://ulemanti.id/wp-content/uploads/2026/08/IMG_3857-280kb.jpg"><div><b>2025 • Lamaran</b><br><span style="font-size:13px">Rizky gemeteran ngomong "Will you marry me?" Aisyah nangis bilang IYA!</span></div></div>
+<div class="story-item"><img src="https://invi.id/wp-content/uploads/user/1159/207670/1001455607-89969.webp"><div><b>2026 • Married!</b><br><span style="font-size:13px">Dan sekarang kita nikah! Makasih udah jadi bagian dari cerita kita.</span></div></div>
 </div>
 </div>
 
-<div id="akad"><div class="sec-title a-left">Akad Nikah <span class="float">💒</span></div>
+<div id="akad"><div class="sec-title a-left">Akad Nikah</div>
 <div class="date-box a-up"><b>SELASA, 15 DESEMBER 2026 • 09.00 - 11.00 WIB</b><p>GEDUNG SERBAGUNA MAHKOTA, JAKARTA SELATAN</p></div>
 <div class="flex">
 <div class="qr a-left"><img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://maps.google.com/?q=Gedung+Serbaguna+Mahkota+Jakarta+Selatan"><p style="font-size:10px;margin-top:6px">SCAN FOR<br>LOCATION</p></div>
@@ -211,13 +208,12 @@ input,select,textarea{width:100%;border:2px solid #2F5D43;border-radius:12px;pad
 </div>
 </div>
 
-<div id="resepsi"><div class="sec-title a-right">Resepsi <span class="float">🎉</span></div>
-<div class="date-box a-fade"><b>SELASA, 15 DESEMBER 2026 • 11.00 - 13.00 WIB</b><p>GEDUNG SERBAGUNA MAHKOTA, JAKARTA SELATAN</p><a class="btn" href="https://maps.google.com/?q=Gedung+Serbaguna+Mahkota+Jakarta+Selatan" target="_blank">📍 Buka Maps</a></div>
-<!-- WEDDING GIFT - KLIK BUAT BUKA POPUP -->
-<div class="section a-down" style="text-align:center"><h3 style="text-align:center">💝 Wedding Gift</h3><p style="text-align:center;font-size:14px;line-height:1.6">Kehadiran kamu udah hadiah terindah buat kita.<br>Tapi kalo mau kasih tanda sayang, boleh banget lewat sini 💚</p><button class="btn" onclick="openGift()">🎁 Buka Wedding Gift</button></div>
+<div id="resepsi"><div class="sec-title a-right">Resepsi</div>
+<div class="date-box a-fade"><b>SELASA, 15 DESEMBER 2026 • 11.00 - 13.00 WIB</b><p>GEDUNG SERBAGUNA MAHKOTA, JAKARTA SELATAN</p><a class="btn" href="https://maps.google.com/?q=Gedung+Serbaguna+Mahkota+Jakarta+Selatan" target="_blank">Buka Maps</a></div>
+<div class="section a-down" style="text-align:center"><h3 style="text-align:center">Wedding Gift</h3><p style="text-align:center;font-size:14px;line-height:1.6">Kehadiran kamu udah hadiah terindah buat kita.<br>Tapi kalo mau kasih tanda sayang, boleh banget lewat sini</p><button class="btn" onclick="openGift()">Buka Wedding Gift</button></div>
 </div>
 
-<div id="galeri"><div class="sec-title a-up">Our Moments <span class="float">📸</span></div><p style="font-size:13px;opacity:.7;margin-bottom:10px">Tap foto buat zoom 💚</p><div style="padding:0 16px" class="a-rotate"><div class="gallery">
+<div id="galeri"><div class="sec-title a-up">Our Moments</div><p style="font-size:13px;opacity:.7;margin-bottom:10px">Tap foto buat zoom</p><div style="padding:0 16px" class="a-rotate"><div class="gallery">
 <img src="https://invi.id/wp-content/uploads/user/1159/207670/1001455607-89969.webp">
 <img src="https://dwpinsider.com/wp-content/uploads/2024/07/Indonesia.png">
 <img src="https://weddingmarket.com/storage/images/artikelideacontent/new/6b96b594ebe9704c297a28c5ceb4218c7360289c.webp">
@@ -228,49 +224,48 @@ input,select,textarea{width:100%;border:2px solid #2F5D43;border-radius:12px;pad
 <img src="https://ulemanti.id/wp-content/uploads/2026/08/IMG_3857-280kb.jpg">
 </div></div></div>
 
-<div id="rsvp"><div class="sec-title a-down">RSVP <span class="float">💌</span></div>
+<div id="rsvp"><div class="sec-title a-down">RSVP</div>
 <div class="section a-up" style="background:#2F5D43;color:#FFF8E7">
-<h3 style="text-align:center">Berikan Ucapan & Doa Restu 💚</h3>
+<h3 style="text-align:center">Berikan Ucapan & Doa Restu</h3>
 <div class="rsvp-count"><div class="hadir-box"><b id="hadirCount">9</b><span>Hadir</span></div><div class="tidak-box"><b id="tidakCount">1</b><span>Tidak Hadir</span></div></div>
-<p style="font-size:12px;text-align:center;opacity:.8;margin-bottom:12px">Mohon maaf! Khusus untuk tamu undangan 🙏</p>
+<p style="font-size:12px;text-align:center;opacity:.8;margin-bottom:12px">Mohon maaf! Khusus untuk tamu undangan</p>
 <input id="nama" placeholder="Nama">
 <textarea id="ucapan" rows="3" placeholder="Ucapan"></textarea>
-<select id="hadir"><option value="hadir">✅ Hadir - Konfirmasi Kehadiran</option><option value="ragu">🤔 InsyaAllah Hadir</option><option value="tidak">❌ Maaf, Tidak Bisa Hadir</option></select>
+<select id="hadir"><option value="hadir">Hadir - Konfirmasi Kehadiran</option><option value="ragu">InsyaAllah Hadir</option><option value="tidak">Maaf, Tidak Bisa Hadir</option></select>
 <button onclick="kirimRSVP()" style="width:100%;background:#FFF8E7;color:#2F5D43;border:none;padding:14px;border-radius:100px;font-weight:700">Kirim</button>
 </div>
 </div>
 
-<div id="wishes"><div class="sec-title a-left">Wishes 💌</div>
-<div class="section a-blur" style="background:#FFF8E7"><h3>💬 <span id="wishCount">10</span> Ucapan Masuk</h3><div id="wishList">
-<div class="wish"><b>🌼 Rani 💚</b><span class="badge badge-hadir">✅ Hadir</span><small> • Baru aja</small><p>Happy wedding Aisyah & Rizky! Samawa ya, langgeng sampe kakek nenek! 🥹💚</p></div>
-<div class="wish"><b>🦋 Dita</b><span class="badge badge-hadir">✅ Hadir</span><small> • Baru aja</small><p>Finallyyy! Dari jaman LDR sampe nikah, ikut terharu banget. Selamat yaa!</p></div>
-<div class="wish"><b>💒 Fajar</b><span class="badge badge-tidak">❌ Tidak Hadir</span><small> • Baru aja</small><p>Selamat Rizky! Maaf gabisa dateng, doa terbaik buat kalian! 🎉</p></div>
+<div id="wishes"><div class="sec-title a-left">Wishes</div>
+<div class="section a-blur" style="background:#FFF8E7"><h3><span id="wishCount">10</span> Ucapan Masuk</h3><div id="wishList">
+<div class="wish"><b>Rani</b><span class="badge badge-hadir">Hadir</span><small> • Baru aja</small><p>Happy wedding Aisyah & Rizky! Samawa ya, langgeng sampe kakek nenek!</p></div>
+<div class="wish"><b>Dita</b><span class="badge badge-hadir">Hadir</span><small> • Baru aja</small><p>Finallyyy! Dari jaman LDR sampe nikah, ikut terharu banget. Selamat yaa!</p></div>
+<div class="wish"><b>Fajar</b><span class="badge badge-tidak">Tidak Hadir</span><small> • Baru aja</small><p>Selamat Rizky! Maaf gabisa dateng, doa terbaik buat kalian!</p></div>
 </div></div>
 </div>
 
-<!-- POPUP WEDDING GIFT -->
 <div class="modal" id="giftModal" onclick="if(event.target===this) closeGift()">
 <div class="modal-box">
-<div style="text-align:center"><span style="font-size:36px">💝</span><h3 style="font-family:'DM Serif Display';font-size:26px;margin:8px 0">Wedding Gift</h3><p style="font-size:13px;line-height:1.6;color:#555">Makasih banyak atas doa & hadiahnya!<br>Semoga dibalas berlipat ganda ya 💚</p></div>
-<div class="gift-card"><span style="font-size:24px">👰‍♀️</span><br><b>Rekening Mempelai Wanita</b><p>BCA<br><b style="font-size:20px">123 456 7890</b><br>a.n Aisyah Putri</p><button class="copy-btn" onclick="copyGift('1234567890','Rek Aisyah')">📋 Salin No. Rek Aisyah</button></div>
-<div class="gift-card"><span style="font-size:24px">🤵‍♂️</span><br><b>Rekening Mempelai Pria</b><p>BCA<br><b style="font-size:20px">987 654 3210</b><br>a.n Rizky Pratama</p><button class="copy-btn" onclick="copyGift('9876543210','Rek Rizky')">📋 Salin No. Rek Rizky</button></div>
-<div class="gift-card"><span style="font-size:24px">🏠</span><br><b>Kirim Hadiah Fisik</b><p>Jl. Melati No. 12, RT 03 / RW 05<br>Kebayoran Baru, Jakarta Selatan<br>12120</p><button class="copy-btn" onclick="copyGift('Jl. Melati No. 12, RT 03 / RW 05, Kebayoran Baru, Jakarta Selatan 12120','Alamat')">📋 Salin Alamat</button></div>
-<button onclick="closeGift()" style="width:100%;background:#FFF8E7;color:#2F5D43;border:2px solid #2F5D43;padding:13px;border-radius:100px;font-weight:700;cursor:pointer">✖️ Tutup</button>
+<div style="text-align:center"><h3 style="font-family:'DM Serif Display';font-size:26px;margin:8px 0">Wedding Gift</h3><p style="font-size:13px;line-height:1.6;color:#555">Makasih banyak atas doa & hadiahnya!<br>Semoga dibalas berlipat ganda ya</p></div>
+<div class="gift-card"><b>Rekening Mempelai Wanita</b><p>BCA<br><b style="font-size:20px">123 456 7890</b><br>a.n Aisyah Putri</p><button class="copy-btn" onclick="copyGift('1234567890','Rek Aisyah')">Salin No. Rek Aisyah</button></div>
+<div class="gift-card"><b>Rekening Mempelai Pria</b><p>BCA<br><b style="font-size:20px">987 654 3210</b><br>a.n Rizky Pratama</p><button class="copy-btn" onclick="copyGift('9876543210','Rek Rizky')">Salin No. Rek Rizky</button></div>
+<div class="gift-card"><b>Kirim Hadiah Fisik</b><p>Jl. Melati No. 12, RT 03 / RW 05<br>Kebayoran Baru, Jakarta Selatan<br>12120</p><button class="copy-btn" onclick="copyGift('Jl. Melati No. 12, RT 03 / RW 05, Kebayoran Baru, Jakarta Selatan 12120','Alamat')">Salin Alamat</button></div>
+<button onclick="closeGift()" style="width:100%;background:#FFF8E7;color:#2F5D43;border:2px solid #2F5D43;padding:13px;border-radius:100px;font-weight:700;cursor:pointer">Tutup</button>
 </div>
 </div>
 
 <div class="checker"></div>
-<div class="footer">🌼 ✌️ DRESS CODE: CASUAL • PASTEL • COMFY ☁️ 💚<br><br><b>Aisyah & Rizky</b> • 15 Desember 2026</div>
+<div class="footer">DRESS CODE: CASUAL • PASTEL • COMFY<br><br><b>Aisyah & Rizky</b> • 15 Desember 2026</div>
 
 <nav class="nav">
-<a href="#opening"><b>🏠</b><span>Opening</span></a>
-<a href="#quote"><b>📖</b><span>Quote</span></a>
-<a href="#mempelai"><b>💍</b><span>Mempelai</span></a>
-<a href="#akad"><b>💒</b><span>Akad</span></a>
-<a href="#resepsi"><b>🎉</b><span>Resepsi</span></a>
-<a href="#galeri"><b>📸</b><span>Galeri</span></a>
-<a href="#rsvp"><b>✅</b><span>RSVP</span></a>
-<a href="#wishes"><b>💬</b><span>Wishes</span></a>
+<a href="#opening"><b>Opening</b><span>Opening</span></a>
+<a href="#quote"><b>Quote</b><span>Quote</span></a>
+<a href="#mempelai"><b>Mempelai</b><span>Mempelai</span></a>
+<a href="#akad"><b>Akad</b><span>Akad</span></a>
+<a href="#resepsi"><b>Resepsi</b><span>Resepsi</span></a>
+<a href="#galeri"><b>Galeri</b><span>Galeri</span></a>
+<a href="#rsvp"><b>RSVP</b><span>RSVP</span></a>
+<a href="#wishes"><b>Wishes</b><span>Wishes</span></a>
 </nav>
 
 <script>
@@ -292,12 +287,12 @@ function bukaUndangan(){
   document.body.classList.remove('locked');
   window.scrollTo(0,0);
   const a=document.getElementById('lagu');a.play().catch(()=>{});
-  document.getElementById('musicBtn').innerText='⏸️';playing=true;
+  document.getElementById('musicBtn').innerText='Pause';playing=true;
   setTimeout(startObserver,500);
 }
 function openGift(){document.getElementById('giftModal').classList.add('open')}
 function closeGift(){document.getElementById('giftModal').classList.remove('open')}
-function copyGift(teks,nama){navigator.clipboard.writeText(teks).then(()=>alert(nama+' udah ke-copy! 💚')).catch(()=>alert(teks))}
+function copyGift(teks,nama){navigator.clipboard.writeText(teks).then(()=>alert(nama+' udah ke-copy!')).catch(()=>alert(teks))}
 let curSlide=0;const slides=document.querySelectorAll('#slideshow img');const dots=document.querySelectorAll('#dots span');
 function goSlide(n){curSlide=n;slides.forEach((im,i)=>im.classList.toggle('active',i===n));dots.forEach((d,i)=>d.classList.toggle('active',i===n))}
 function nextSlide(){goSlide((curSlide+1)%slides.length)}
@@ -306,13 +301,13 @@ setInterval(nextSlide,6000);
 let tx=0;const ss=document.getElementById('slideshow');ss.addEventListener('touchstart',e=>tx=e.touches[0].clientX);ss.addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-tx;if(dx<-50)nextSlide();if(dx>50)prevSlide()});
 let hadirN=9, tidakN=1;
 function kirimRSVP(){let n=document.getElementById('nama').value.trim()||'Tamu';let u=document.getElementById('ucapan').value.trim();let s=document.getElementById('hadir').value;if(!u){alert('Isi ucapan dulu ya!');return}
-let label='✅ Hadir',cls='badge-hadir';if(s==='tidak'){tidakN++;document.getElementById('tidakCount').innerText=tidakN;label='❌ Tidak Hadir';cls='badge-tidak'}else if(s==='ragu'){label='🤔 InsyaAllah';cls='badge-ragu'}else{hadirN++;document.getElementById('hadirCount').innerText=hadirN}
-addWish(n,u,label,cls);alert('Makasih '+n+'! Udah ke kirim 💚');document.getElementById('nama').value='';document.getElementById('ucapan').value='';document.getElementById('wishes').scrollIntoView({behavior:'smooth'})}
-function addWish(n,t,label,cls){let list=document.getElementById('wishList');let d=document.createElement('div');d.className='wish';d.innerHTML='<b>💚 '+n+'</b>'+(label?'<span class="badge '+cls+'">'+label+'</span>':'')+'<small> • Baru aja</small><p>'+t.replace(/</g,'&lt;')+'</p>';list.prepend(d);let c=document.getElementById('wishCount');c.innerText=parseInt(c.innerText)+1}
+let label='Hadir',cls='badge-hadir';if(s==='tidak'){tidakN++;document.getElementById('tidakCount').innerText=tidakN;label='Tidak Hadir';cls='badge-tidak'}else if(s==='ragu'){label='InsyaAllah';cls='badge-ragu'}else{hadirN++;document.getElementById('hadirCount').innerText=hadirN}
+addWish(n,u,label,cls);alert('Makasih '+n+'! Udah ke kirim');document.getElementById('nama').value='';document.getElementById('ucapan').value='';document.getElementById('wishes').scrollIntoView({behavior:'smooth'})}
+function addWish(n,t,label,cls){let list=document.getElementById('wishList');let d=document.createElement('div');d.className='wish';d.innerHTML='<b>'+n+'</b>'+(label?'<span class="badge '+cls+'">'+label+'</span>':'')+'<small> • Baru aja</small><p>'+t.replace(/</g,'&lt;')+'</p>';list.prepend(d);let c=document.getElementById('wishCount');c.innerText=parseInt(c.innerText)+1}
 const p=new URLSearchParams(location.search);if(p.get('to')){let n=p.get('to');document.getElementById('toName').innerText=n;document.getElementById('toNameCover').innerText=n;document.getElementById('nama').value=n}
 const t=new Date('2026-12-15T09:00:00+07:00').getTime();
 setInterval(()=>{let d=t-Date.now();if(d<0)d=0;document.getElementById('d').innerText=String(Math.floor(d/86400000)).padStart(2,'0');document.getElementById('h').innerText=String(Math.floor(d%86400000/3600000)).padStart(2,'0');document.getElementById('m').innerText=String(Math.floor(d%3600000/60000)).padStart(2,'0');document.getElementById('s').innerText=String(Math.floor(d%60000/1000)).padStart(2,'0')},1000);
-function toggleMusic(){const a=document.getElementById('lagu');if(!playing){a.play();document.getElementById('musicBtn').innerText='⏸️';playing=true}else{a.pause();document.getElementById('musicBtn').innerText='🎵';playing=false}}
+function toggleMusic(){const a=document.getElementById('lagu');if(!playing){a.play();document.getElementById('musicBtn').innerText='Pause';playing=true}else{a.pause();document.getElementById('musicBtn').innerText='Music';playing=false}}
 </script>
 </body>
 </html>
