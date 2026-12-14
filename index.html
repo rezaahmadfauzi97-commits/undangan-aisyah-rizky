@@ -26,7 +26,7 @@ h1 span{display:block}
 .st{position:absolute;font-size:28px;z-index:3;animation:wiggle 2s ease-in-out infinite}
 @keyframes wiggle{0%,100%{transform:rotate(-8deg) translateY(0)}50%{transform:rotate(8deg) translateY(-6px)}}
 .slideshow{position:relative;width:100%;height:360px;overflow:hidden;border:3px solid #2F5D43;border-radius:42px;background:#ddd}
-.slideshow img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.5s ease,transform 5s ease}
+.slideshow img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 2.5s ease,transform 6s ease}
 .slideshow img.active{opacity:1;transform:scale(1.06)}
 .dots{display:flex;justify-content:center;gap:6px;margin-top:10px}
 .dots span{width:8px;height:8px;border-radius:100px;background:#D6E2D0;border:1.5px solid #2F5D43;transition:all .3s;cursor:pointer}
@@ -57,19 +57,21 @@ input,select,textarea{width:100%;border:2px solid #2F5D43;border-radius:12px;pad
 .gallery img:active{transform:scale(1.05)}
 .footer{padding:18px;font-size:12px;opacity:.8}
 .sec-title{font-family:'DM Serif Display';font-size:32px;margin:26px 0 4px}
-/* ANIMASI UDAH DILAMBATIN - JANGAN TERLALU CEPET */
-.reveal{opacity:0;transform:translateY(35px) scale(.97);transition:all 1.8s cubic-bezier(.2,.8,.2,1)}
-.reveal.show{opacity:1;transform:translateY(0) scale(1)}
-.reveal-left{opacity:0;transform:translateX(-40px);transition:all 1.8s ease}
+/* ANIMASI SELAMBAT VIDEO BOWIE - FADE PELAN BANGET */
+.reveal{opacity:0;transform:translateY(80px);transition:opacity 3.5s ease,transform 3.5s cubic-bezier(.2,.8,.2,1)}
+.reveal.show{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-60px);transition:opacity 3.5s ease,transform 3.5s ease}
 .reveal-left.show{opacity:1;transform:translateX(0)}
-.reveal-right{opacity:0;transform:translateX(40px);transition:all 1.8s ease}
+.reveal-right{opacity:0;transform:translateX(60px);transition:opacity 3.5s ease,transform 3.5s ease}
 .reveal-right.show{opacity:1;transform:translateX(0)}
-.reveal-up{opacity:0 !important;transform:translateY(60px) scale(.96) !important;transition:all 2.2s cubic-bezier(.2,.8,.2,1)}
-.reveal-up.show{opacity:1 !important;transform:translateY(0) scale(1) !important}
-.couple-name{opacity:0;transform:translateY(20px);transition:all 1.5s ease .6s}
+.reveal-up{opacity:0 !important;transform:translateY(100px) !important;transition:opacity 4s ease,transform 4s cubic-bezier(.2,.8,.2,1) !important}
+.reveal-up.show{opacity:1 !important;transform:translateY(0) !important}
+.couple-name{opacity:0;transform:translateY(30px);transition:all 3s ease 1s}
 .reveal-up.show .couple-name{opacity:1;transform:translateY(0)}
-.couple-card{opacity:0;transform:translateY(30px);transition:all 1.5s ease .4s}
+.couple-card{opacity:0;transform:translateY(40px);transition:all 3s ease .8s}
 .reveal-up.show .couple-card{opacity:1;transform:translateY(0)}
+.couple-photo{opacity:0;transform:scale(1.08);transition:all 4s ease}
+.reveal-up.show .couple-photo{opacity:1;transform:scale(1)}
 .couple-wrap{margin:0 16px}
 .couple-photo{width:100%;height:380px;object-fit:cover;border-radius:22px 22px 0 0;border:2px solid #2F5D43;border-bottom:none;display:block}
 .couple-card{background:#fff;border:2px solid #2F5D43;border-radius:20px;padding:22px 16px 18px;margin:-38px 16px 0;position:relative;z-index:2;text-align:center;box-shadow:0 10px 25px rgba(47,93,67,.15)}
@@ -248,7 +250,7 @@ function startObserver(){
     es.forEach(e=>{
       if(e.isIntersecting){e.target.classList.add('show');obs.unobserve(e.target)}
     })
-  },{threshold:.25,rootMargin:'0px 0px -30px 0px'});
+  },{threshold:.15,rootMargin:'0px 0px -10px 0px'});
   document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.reveal-up').forEach(e=>{
     if(!e.classList.contains('show')) obs.observe(e)
   });
@@ -265,7 +267,7 @@ let curSlide=0;const slides=document.querySelectorAll('#slideshow img');const do
 function goSlide(n){curSlide=n;slides.forEach((im,i)=>im.classList.toggle('active',i===n));dots.forEach((d,i)=>d.classList.toggle('active',i===n))}
 function nextSlide(){goSlide((curSlide+1)%slides.length)}
 function prevSlide(){goSlide((curSlide-1+slides.length)%slides.length)}
-setInterval(nextSlide,3500);
+setInterval(nextSlide,6000);
 let tx=0;const ss=document.getElementById('slideshow');ss.addEventListener('touchstart',e=>tx=e.touches[0].clientX);ss.addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-tx;if(dx<-50)nextSlide();if(dx>50)prevSlide()});
 let hadirN=9, tidakN=1;
 function kirimRSVP(){let n=document.getElementById('nama').value.trim()||'Tamu';let u=document.getElementById('ucapan').value.trim();let s=document.getElementById('hadir').value;if(!u){alert('Isi ucapan dulu ya!');return}
