@@ -10,7 +10,7 @@
 <meta property="og:image:secure_url" content="https://invi.id/wp-content/uploads/user/1159/207670/1001455607-89969.webp">
 <meta property="og:image:type" content="image/webp">
 <meta property="og:type" content="website">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Space+Grotesk:wght@400;500;700&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -57,12 +57,23 @@ input,select,textarea{width:100%;border:2px solid #2F5D43;border-radius:12px;pad
 .gallery img:active{transform:scale(1.05)}
 .footer{padding:18px;font-size:12px;opacity:.8}
 .sec-title{font-family:'DM Serif Display';font-size:32px;margin:26px 0 4px}
+/* MODEL LUXURY KAYA DI VIDEO - NAMA MUNCUL PAS SCROLL */
 .reveal{opacity:0;transform:translateY(35px) scale(.97);transition:all .7s cubic-bezier(.2,.8,.2,1)}
 .reveal.show{opacity:1;transform:translateY(0) scale(1)}
 .reveal-left{opacity:0;transform:translateX(-40px);transition:all .7s ease}
 .reveal-left.show{opacity:1;transform:translateX(0)}
 .reveal-right{opacity:0;transform:translateX(40px);transition:all .7s ease}
 .reveal-right.show{opacity:1;transform:translateX(0)}
+.reveal-up{opacity:0;transform:translateY(50px);transition:all .9s cubic-bezier(.2,.8,.2,1)}
+.reveal-up.show{opacity:1;transform:translateY(0)}
+.couple-wrap{margin:0 16px}
+.couple-photo{width:100%;height:380px;object-fit:cover;border-radius:22px 22px 0 0;border:2px solid #2F5D43;border-bottom:none;display:block}
+.couple-card{background:#fff;border:2px solid #2F5D43;border-radius:20px;padding:22px 16px 18px;margin:-38px 16px 0;position:relative;z-index:2;text-align:center;box-shadow:0 10px 25px rgba(47,93,67,.15)}
+.couple-card .small{font-size:11px;letter-spacing:2px;font-weight:700;color:#7A9B84}
+.couple-name{font-family:'Great Vibes',cursive;font-size:52px;line-height:1;color:#2F5D43;margin:6px 0 2px}
+.couple-full{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;color:#2F5D43}
+.couple-parents{font-size:13px;line-height:1.6;margin-top:10px;color:#555}
+.couple-amp{font-family:'Cormorant Garamond',serif;font-size:64px;line-height:1;margin:18px 0;color:#2F5D43;text-align:center}
 .float{animation:floaty 3s ease-in-out infinite}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 .spin-slow{animation:spin 8s linear infinite;display:inline-block}
@@ -138,9 +149,35 @@ input,select,textarea{width:100%;border:2px solid #2F5D43;border-radius:12px;pad
 
 <div id="quote" class="section reveal" style="text-align:center;border-radius:80px 80px 20px 20px"><h3>Quote 💌</h3><p style="line-height:1.7">"Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang."</p><b style="display:block;margin-top:12px">Q.S. Ar-Rum: 21</b></div>
 
+<!-- MEMPELAI - MODEL LUXURY KAYA DI VIDEO -->
 <div id="mempelai"><div class="sec-title reveal">Mempelai <span class="float">💍</span></div>
-<div class="section reveal-left" style="text-align:center"><img src="https://reflectionphotography.co.id/wp-content/uploads/2024/08/tema-pre-wedding-indoor.jpg" style="width:110px;height:110px;object-fit:cover;border-radius:100px;border:2px solid #2F5D43"><h3 style="margin-top:8px">Aisyah Putri</h3><p style="font-size:14px">Putri Kedua dari<br>Bapak H. Ahmad & Ibu Hj. Siti</p><span class="pill">@aisyah.putri</span></div>
-<div class="section reveal-right" style="text-align:center"><img src="https://ulemanti.id/wp-content/uploads/2026/08/IMG_3857-280kb.jpg" style="width:110px;height:110px;object-fit:cover;border-radius:100px;border:2px solid #2F5D43"><h3 style="margin-top:8px">Rizky Pratama</h3><p style="font-size:14px">Putra Pertama dari<br>Bapak H. Budi & Ibu Hj. Rina</p><span class="pill">@rizky.pratama</span></div>
+
+<!-- AISYAH -->
+<div class="couple-wrap reveal-up">
+<img class="couple-photo" src="https://reflectionphotography.co.id/wp-content/uploads/2024/08/tema-pre-wedding-indoor.jpg">
+<div class="couple-card">
+<p class="small">THE BRIDE</p>
+<div class="couple-name">Aisyah</div>
+<div class="couple-full">Aisyah Putri, S.Pd.</div>
+<p class="couple-parents">Putri Kedua dari<br><b>Bapak H. Ahmad & Ibu Hj. Siti</b></p>
+<span class="pill">@aisyah.putri</span>
+</div>
+</div>
+
+<div class="couple-amp reveal">&</div>
+
+<!-- RIZKY -->
+<div class="couple-wrap reveal-up">
+<img class="couple-photo" src="https://ulemanti.id/wp-content/uploads/2026/08/IMG_3857-280kb.jpg">
+<div class="couple-card">
+<p class="small">THE GROOM</p>
+<div class="couple-name">Rizky</div>
+<div class="couple-full">Rizky Pratama, S.T.</div>
+<p class="couple-parents">Putra Pertama dari<br><b>Bapak H. Budi & Ibu Hj. Rina</b></p>
+<span class="pill">@rizky.pratama</span>
+</div>
+</div>
+
 <div class="section reveal"><h3>💘 Our Love Story</h3>
 <div class="story-item"><img src="https://assets.satumomen.com/images/galleries/600297-gallery-eyV80eGX0d.jpg"><div><b>2022 • First Meet 🙈</b><br><span style="font-size:13px">Ketemu gak sengaja, sok cool sok cuek padahal salting.</span></div></div>
 <div class="story-item"><img src="https://dl.kaskus.id/akcdn.detik.net.id/community/media/visual/2018/11/04/99a483ce-c8c4-4dea-af07-fca14edf0e6d.jpeg?w=770&q=90"><div><b>2023 • Jadian 💬</b><br><span style="font-size:13px">Ditembak jam 00.00, dibales "HAHA IYA" tapi beneran IYA.</span></div></div>
@@ -155,13 +192,11 @@ input,select,textarea{width:100%;border:2px solid #2F5D43;border-radius:12px;pad
 <div class="flex reveal"><div class="qr"><img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://maps.google.com/?q=Gedung+Serbaguna+Mahkota+Jakarta+Selatan"><p style="font-size:10px;margin-top:6px">SCAN FOR<br>LOCATION</p></div><div class="count"><small>COUNTDOWN TO OUR BIG DAY</small><div class="count-grid"><div><b id="d">00</b><span>DAYS</span></div><div><b id="h">00</b><span>H</span></div><div><b id="m">00</b><span>M</span></div><div><b id="s">00</b><span>S</span></div></div></div></div>
 </div>
 
-<!-- RESEPSI - DRESSCODE UDAH DIHAPUS -->
 <div id="resepsi"><div class="sec-title reveal">Resepsi <span class="float">🎉</span></div>
 <div class="date-box reveal"><b>SELASA, 15 DESEMBER 2026 • 11.00 - 13.00 WIB</b><p>GEDUNG SERBAGUNA MAHKOTA, JAKARTA SELATAN</p><a class="btn" href="https://maps.google.com/?q=Gedung+Serbaguna+Mahkota+Jakarta+Selatan" target="_blank">📍 Buka Maps</a></div>
 <div class="section reveal" style="text-align:center"><h3>💸 Kirim Hadiah</h3><p>BCA - 123 456 7890<br>a.n Aisyah Putri</p><button class="btn" onclick="navigator.clipboard.writeText('1234567890');alert('Udah ke-copy!')">📋 Salin No. Rek</button></div>
 </div>
 
-<!-- GALERI - UDAH DITAMBAH JADI 8 FOTO -->
 <div id="galeri"><div class="sec-title reveal">Our Moments <span class="float">📸</span></div><p style="font-size:13px;opacity:.7;margin-bottom:10px">Tap foto buat zoom 💚</p><div style="padding:0 16px" class="reveal"><div class="gallery">
 <img src="https://invi.id/wp-content/uploads/user/1159/207670/1001455607-89969.webp">
 <img src="https://dwpinsider.com/wp-content/uploads/2024/07/Indonesia.png">
@@ -221,7 +256,7 @@ let label='✅ Hadir',cls='badge-hadir';if(s==='tidak'){tidakN++;document.getEle
 addWish(n,u,label,cls);alert('Makasih '+n+'! Udah ke kirim 💚');document.getElementById('nama').value='';document.getElementById('ucapan').value='';document.getElementById('wishes').scrollIntoView({behavior:'smooth'})}
 function addWish(n,t,label,cls){let list=document.getElementById('wishList');let d=document.createElement('div');d.className='wish';d.innerHTML='<b>💚 '+n+'</b>'+(label?'<span class="badge '+cls+'">'+label+'</span>':'')+'<small> • Baru aja</small><p>'+t.replace(/</g,'&lt;')+'</p>';list.prepend(d);let c=document.getElementById('wishCount');c.innerText=parseInt(c.innerText)+1}
 const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')})},{threshold:.15});
-document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(e=>obs.observe(e));
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.reveal-up').forEach(e=>obs.observe(e));
 const p=new URLSearchParams(location.search);if(p.get('to')){let n=p.get('to');document.getElementById('toName').innerText=n;document.getElementById('toNameCover').innerText=n;document.getElementById('nama').value=n}
 const t=new Date('2026-12-15T09:00:00+07:00').getTime();
 setInterval(()=>{let d=t-Date.now();if(d<0)d=0;document.getElementById('d').innerText=String(Math.floor(d/86400000)).padStart(2,'0');document.getElementById('h').innerText=String(Math.floor(d%86400000/3600000)).padStart(2,'0');document.getElementById('m').innerText=String(Math.floor(d%3600000/60000)).padStart(2,'0');document.getElementById('s').innerText=String(Math.floor(d%60000/1000)).padStart(2,'0')},1000);
