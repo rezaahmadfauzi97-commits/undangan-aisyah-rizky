@@ -133,19 +133,19 @@ body.opened .open-anim{opacity:1;transform:translateY(0)}
 .music{position:fixed;right:14px;bottom:84px;z-index:998;width:48px;height:48px;border-radius:100px;background:#2F5D43;color:#fff;border:2px solid #FFF8E7;font-size:20px;cursor:pointer;animation:floaty 2.5s ease-in-out infinite}
 #cover{position:fixed;inset:0;z-index:1000;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:54px 20px 60px;transition:transform .8s ease,opacity .8s ease;background:#FFF8E7}
 #cover.hide{transform:translateY(-100%);opacity:0;pointer-events:none}
-.cover-bg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28;animation:kenburns 18s ease-in-out infinite alternate}
+.cover-bg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45;animation:kenburns 18s ease-in-out infinite alternate}
 @keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.12)}}
-.cover-overlay{position:fixed;inset:0;background:linear-gradient(to bottom,rgba(255,248,231,.75) 0%,rgba(255,248,231,.55) 50%,rgba(255,248,231,.85) 100%)}
+.cover-overlay{position:fixed;inset:0;background:linear-gradient(to bottom,rgba(255,248,231,.68) 0%,rgba(255,248,231,.48) 50%,rgba(255,248,231,.78) 100%)}
 .cover-content{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-height:100%}
 .cover-anim{opacity:0;transform:translateY(50px);animation:coverUp 4s cubic-bezier(.2,.8,.2,1) forwards}
 .cover-anim.c1{animation-delay:.3s}.cover-anim.c2{animation-delay:.8s}.cover-anim.c3{animation-delay:1.3s}.cover-anim.c4{animation-delay:1.8s}.cover-anim.c5{animation-delay:2.3s}.cover-anim.c6{animation-delay:2.8s}
 @keyframes coverUp{to{opacity:1;transform:translateY(0)}}
 .cover-checker{position:fixed;top:0;left:0;right:0;height:42px;background:repeating-conic-gradient(#5F8A6E 0% 25%,#FFF8E7 0% 50%) 50% / 42px 42px;border-bottom:2px solid #2F5D43;animation:slideCheck 3s linear infinite;z-index:3}
 .cover-checker.b{top:auto;bottom:0;border-bottom:none;border-top:2px solid #2F5D43}
-/* JUDUL COVER - POLOS IJO TUA AJA, GAK PAKE BAYANGAN PUTIH, BIAR ESTETIK */
-.cover-title{font-family:'DM Serif Display',serif;font-size:56px;line-height:.9;color:#2F5D43;margin:10px 0 0}
-.cover-title span{display:block}
-.cover-photo{width:145px;height:145px;object-fit:cover;border:3px solid #2F5D43;border-radius:100px;box-shadow:5px 5px 0 #2F5D43;margin:12px 0}
+/* JUDUL COVER FIX - GAK NUMPUK LAGI */
+.cover-title{font-family:'DM Serif Display',serif;font-size:50px;line-height:1.15;font-weight:400;color:#2F5D43;margin:12px 0 0;letter-spacing:.5px}
+.cover-title span{display:block;margin-top:4px}
+.cover-photo{width:145px;height:145px;object-fit:cover;border:3px solid #2F5D43;border-radius:100px;box-shadow:5px 5px 0 #2F5D43;margin:14px 0}
 .cover-date{font-size:14px;font-weight:700;color:#2F5D43}
 .cover-btn{background:#2F5D43;color:#fff;border:2px solid #fff;border-radius:100px;padding:17px 36px;font-family:inherit;font-weight:700;font-size:17px;cursor:pointer;box-shadow:0 8px 0 #1e3d2c,0 10px 25px rgba(0,0,0,.25);margin-top:16px;position:relative;z-index:5}
 .cover-btn:active{transform:scale(.94)}
@@ -169,7 +169,6 @@ body.opened .open-anim{opacity:1;transform:translateY(0)}
 <p style="font-size:12px;letter-spacing:1px">KEPADA YTH.<br>BAPAK / IBU / SAUDARA/I</p>
 <b style="font-size:22px" id="toNameCover">Tamu Undangan</b>
 </div>
-<!-- TOMBOL - ANIMASI DI WRAPPER, BUKAN DI TOMBOL, BIAR GAK KE TIMPA! -->
 <div class="cover-anim c6" style="margin-top:16px">
 <button class="cover-btn" onclick="bukaUndangan()">💌 Buka Undangan</button>
 <p style="font-size:11px;margin-top:12px;opacity:.8;color:#2F5D43">Tap tombol di atas untuk membuka undangan</p>
