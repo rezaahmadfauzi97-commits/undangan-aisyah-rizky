@@ -131,11 +131,20 @@ body.opened .open-anim{opacity:1;transform:translateY(0)}
 .nav a b{display:block;font-size:18px}
 .nav a:active{background:#2F5D43;color:#FFF8E7}
 .music{position:fixed;right:14px;bottom:84px;z-index:998;width:48px;height:48px;border-radius:100px;background:#2F5D43;color:#fff;border:2px solid #FFF8E7;font-size:20px;cursor:pointer;animation:floaty 2.5s ease-in-out infinite}
-#cover{position:fixed;inset:0;z-index:1000;background:#FFF8E7;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;transition:transform .6s ease,opacity .6s ease;overflow:hidden}
+/* COVER DEPAN KAYA VIDEO BOWIE - FOTO FULL + FADE PELAN */
+#cover{position:fixed;inset:0;z-index:1000;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;transition:transform .8s ease,opacity .8s ease;background:#FFF8E7}
 #cover.hide{transform:translateY(-100%);opacity:0;pointer-events:none}
-.cover-checker{position:absolute;top:0;left:0;right:0;height:42px;background:repeating-conic-gradient(#5F8A6E 0% 25%,#FFF8E7 0% 50%) 50% / 42px 42px;border-bottom:2px solid #2F5D43;animation:slideCheck 3s linear infinite}
+.cover-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kenburns 18s ease-in-out infinite alternate}
+@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.15)}}
+.cover-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(255,248,231,.85) 0%,rgba(255,248,231,.45) 35%,rgba(47,93,67,.25) 65%,rgba(255,248,231,.9) 100%);animation:overlayFade 4s ease}
+@keyframes overlayFade{from{opacity:0}to{opacity:1}}
+.cover-content{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%}
+.cover-anim{opacity:0;transform:translateY(50px);animation:coverUp 4s cubic-bezier(.2,.8,.2,1) forwards}
+.cover-anim.c1{animation-delay:.3s}.cover-anim.c2{animation-delay:.8s}.cover-anim.c3{animation-delay:1.3s}.cover-anim.c4{animation-delay:1.8s}.cover-anim.c5{animation-delay:2.3s}.cover-anim.c6{animation-delay:2.8s}
+@keyframes coverUp{to{opacity:1;transform:translateY(0)}}
+.cover-checker{position:absolute;top:0;left:0;right:0;height:42px;background:repeating-conic-gradient(#5F8A6E 0% 25%,#FFF8E7 0% 50%) 50% / 42px 42px;border-bottom:2px solid #2F5D43;animation:slideCheck 3s linear infinite;z-index:3}
 .cover-checker.b{top:auto;bottom:0;border-bottom:none;border-top:2px solid #2F5D43}
-.cover-photo{width:230px;height:230px;object-fit:cover;border:3px solid #2F5D43;border-radius:100px;box-shadow:6px 6px 0 #2F5D43;margin:14px 0;animation:floaty 3s ease-in-out infinite}
+.cover-photo{width:200px;height:200px;object-fit:cover;border:3px solid #2F5D43;border-radius:100px;box-shadow:6px 6px 0 #2F5D43;margin:14px 0;animation:floaty 3s ease-in-out infinite}
 .cover-btn{background:#2F5D43;color:#fff;border:none;padding:16px 34px;border-radius:100px;font-family:inherit;font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 6px 0 #1e3d2c;margin-top:18px;animation:pulse 1.6s infinite}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
 .cover-btn:active{transform:scale(.94)}
@@ -145,19 +154,24 @@ body.opened .open-anim{opacity:1;transform:translateY(0)}
 <button class="music" id="musicBtn" onclick="toggleMusic()">🎵</button>
 <audio id="lagu" loop src="https://www.bensound.com/bensound-music/bensound-tenderness.mp3"></audio>
 
+<!-- COVER DEPAN - KAYA VIDEO BOWIE -->
 <div id="cover">
+<img class="cover-bg" src="https://invi.id/wp-content/uploads/user/1159/207670/1001455607-89969.webp">
+<div class="cover-overlay"></div>
 <div class="cover-checker"></div><div class="cover-checker b"></div>
-<span style="font-size:22px"><span class="spin-slow">✦</span> <span class="spin-slow">✦</span></span>
-<p style="letter-spacing:3px;font-weight:700;font-size:12px;margin-top:10px">✦ THE WEDDING OF ✦</p>
-<h1 style="font-size:64px">Aisyah<br><span>& Rizky</span></h1>
-<img class="cover-photo" src="https://invi.id/wp-content/uploads/user/1159/207670/1001455607-89969.webp">
-<p style="font-size:14px">Selasa, 15 Desember 2026<br>Jakarta Selatan</p>
-<div style="margin-top:18px;background:#fff;border:2px solid #2F5D43;border-radius:16px;padding:14px 22px">
+<div class="cover-content">
+<span class="cover-anim c1" style="font-size:22px"><span class="spin-slow">✦</span> <span class="spin-slow">✦</span></span>
+<p class="cover-anim c2" style="letter-spacing:3px;font-weight:700;font-size:12px;margin-top:10px">✦ THE WEDDING OF ✦</p>
+<h1 class="cover-anim c3" style="font-size:64px">Aisyah<br><span>& Rizky</span></h1>
+<img class="cover-photo cover-anim c4" src="https://invi.id/wp-content/uploads/user/1159/207670/1001455607-89969.webp">
+<p class="cover-anim c5" style="font-size:14px">Selasa, 15 Desember 2026<br>Jakarta Selatan</p>
+<div class="cover-anim c5" style="margin-top:18px;background:#fff;border:2px solid #2F5D43;border-radius:16px;padding:14px 22px">
 <p style="font-size:12px;letter-spacing:1px">KEPADA YTH.<br>BAPAK / IBU / SAUDARA/I</p>
 <b style="font-size:22px" id="toNameCover">Tamu Undangan</b>
 </div>
-<button class="cover-btn" onclick="bukaUndangan()">💌 Buka Undangan</button>
-<p style="font-size:11px;margin-top:12px;opacity:.7">Tap tombol di atas untuk membuka undangan</p>
+<button class="cover-btn cover-anim c6" onclick="bukaUndangan()">💌 Buka Undangan</button>
+<p class="cover-anim c6" style="font-size:11px;margin-top:12px;opacity:.7">Tap tombol di atas untuk membuka undangan</p>
+</div>
 </div>
 
 <div id="opening">
@@ -214,7 +228,6 @@ body.opened .open-anim{opacity:1;transform:translateY(0)}
 </div>
 </div>
 
-<!-- 1 KOTAK GEDE - CUMA AKAD + RESEPSI, WEDDING GIFT UDAH MISAH -->
 <div id="akad">
 <div class="big-box a-zoom">
 <div class="inner">
@@ -233,7 +246,6 @@ body.opened .open-anim{opacity:1;transform:translateY(0)}
 </div>
 </div>
 
-<!-- WEDDING GIFT - MISAH, DI LUAR KOTAK GEDE -->
 <div class="section a-down" style="text-align:center"><h3 style="text-align:center">💝 Wedding Gift</h3><p style="text-align:center;font-size:14px;line-height:1.6">Kehadiran kamu udah hadiah terindah buat kita.<br>Tapi kalo mau kasih tanda sayang, boleh banget lewat sini 💚</p><button class="btn" onclick="openGift()">🎁 Buka Wedding Gift</button></div>
 
 <div id="galeri"><div class="sec-title a-up">Our Moments 📸</div><p style="font-size:13px;opacity:.7;margin-bottom:10px">Tap foto buat zoom 💚</p><div style="padding:0 16px" class="a-rotate"><div class="gallery">
