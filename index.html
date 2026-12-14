@@ -18,14 +18,17 @@
 html{scroll-behavior:smooth}
 body{font-family:'Space Grotesk',sans-serif;background:#FFF8E7;color:#2F5D43;text-align:center;overflow-x:hidden;padding-bottom:75px}
 body.locked{overflow:hidden}
-.checker{height:42px;background:repeating-conic-gradient(#5F8A6E 0% 25%,#FFF8E7 0% 50%) 50% / 42px 42px;border-top:2px solid #2F5D43;border-bottom:2px solid #2F5D43}
+.checker{height:42px;background:repeating-conic-gradient(#5F8A6E 0% 25%,#FFF8E7 0% 50%) 50% / 42px 42px;border-top:2px solid #2F5D43;border-bottom:2px solid #2F5D43;animation:slideCheck 3s linear infinite}
+@keyframes slideCheck{from{background-position:0 0}to{background-position:42px 0}}
 .top{padding:18px 12px 4px;font-weight:700;letter-spacing:2px;font-size:13px}
 h1{font-family:'DM Serif Display',serif;font-size:78px;line-height:.85;margin:10px 0 0;color:#FFF8E7;-webkit-text-stroke:3px #2F5D43;text-shadow:4px 4px 0 #2F5D43}
 h1 span{display:block}
 .sub{font-size:18px;margin:8px 0 18px;font-weight:500}
 .photo-wrap{position:relative;margin:0 20px}
-.photo-wrap img{width:100%;height:360px;object-fit:cover;border:3px solid #2F5D43;border-radius:42px;display:block}
-.st{position:absolute;font-size:28px;z-index:2}
+.photo-wrap img{width:100%;height:360px;object-fit:cover;border:3px solid #2F5D43;border-radius:42px;display:block;animation:zoomSlow 6s ease-in-out infinite alternate}
+@keyframes zoomSlow{from{transform:scale(1)}to{transform:scale(1.05)}}
+.st{position:absolute;font-size:28px;z-index:2;animation:wiggle 2s ease-in-out infinite}
+@keyframes wiggle{0%,100%{transform:rotate(-8deg) translateY(0)}50%{transform:rotate(8deg) translateY(-6px)}}
 .date-box{margin:18px 16px;border:2px solid #2F5D43;border-radius:16px;padding:16px;background:#FFF8E7}
 .date-box b{font-size:19px;letter-spacing:.5px}
 .date-box p{font-size:13px;letter-spacing:1px;margin-top:8px}
@@ -38,41 +41,57 @@ h1 span{display:block}
 .count-grid div{background:#FFF8E7;color:#2F5D43;border-radius:10px;padding:8px 0}
 .count-grid b{font-size:22px;display:block}.count-grid span{font-size:10px}
 .rsvp{margin:16px;background:#FFF8E7;border:2px solid #2F5D43;border-radius:14px;padding:14px;font-weight:700}
-.btn{display:inline-block;background:#2F5D43;color:#fff;padding:12px 22px;border-radius:100px;text-decoration:none;font-weight:700;margin-top:10px;border:none;cursor:pointer}
+.btn{display:inline-block;background:#2F5D43;color:#fff;padding:12px 22px;border-radius:100px;text-decoration:none;font-weight:700;margin-top:10px;border:none;cursor:pointer;transition:transform .2s}
+.btn:active{transform:scale(.94)}
 .section{margin:16px;border:2px solid #2F5D43;border-radius:20px;padding:18px;background:#fff;text-align:left;scroll-margin-top:20px}
 .section h3{font-family:'DM Serif Display';font-size:24px;margin-bottom:10px}
-.pill{display:inline-block;border:1.5px solid #2F5D43;border-radius:100px;padding:5px 12px;font-size:12px;font-weight:700;margin:2px}
+.pill{display:inline-block;border:1.5px solid #2F5D43;border-radius:100px;padding:5px 12px;font-size:12px;font-weight:700;margin:2px;transition:transform .2s}
+.pill:active{transform:scale(1.15) rotate(-3deg)}
 input,select,textarea{width:100%;border:2px solid #2F5D43;border-radius:12px;padding:12px;margin-bottom:10px;font-family:inherit;background:#FFF8E7}
 .gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .gallery img{width:100%;height:160px;object-fit:cover;border-radius:14px;border:2px solid #2F5D43}
 .footer{padding:18px;font-size:12px;opacity:.8}
 .sec-title{font-family:'DM Serif Display';font-size:32px;margin:26px 0 4px}
+/* MOTION - REVEAL PAS SCROLL */
+.reveal{opacity:0;transform:translateY(35px) scale(.97);transition:all .7s cubic-bezier(.2,.8,.2,1)}
+.reveal.show{opacity:1;transform:translateY(0) scale(1)}
+.reveal-left{opacity:0;transform:translateX(-40px);transition:all .7s ease}
+.reveal-left.show{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(40px);transition:all .7s ease}
+.reveal-right.show{opacity:1;transform:translateX(0)}
+.float{animation:floaty 3s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.spin-slow{animation:spin 8s linear infinite;display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+.shimmer{background:linear-gradient(90deg,#2F5D43,#7A9B84,#2F5D43);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 3s linear infinite}
+@keyframes shimmer{to{background-position:200% center}}
 .nav{position:fixed;bottom:0;left:0;right:0;background:#FFF8E7;border-top:2px solid #2F5D43;display:flex;z-index:999;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .nav::-webkit-scrollbar{display:none}
-.nav a{flex:1;min-width:70px;text-decoration:none;color:#2F5D43;padding:8px 4px 7px;font-size:11px;white-space:nowrap;display:block;text-align:center}
+.nav a{flex:1;min-width:70px;text-decoration:none;color:#2F5D43;padding:8px 4px 7px;font-size:11px;white-space:nowrap;display:block;text-align:center;transition:background .2s}
 .nav a b{display:block;font-size:18px}
-.nav a:active,.nav a.active{background:#2F5D43;color:#FFF8E7}
-.music{position:fixed;right:14px;bottom:84px;z-index:998;width:48px;height:48px;border-radius:100px;background:#2F5D43;color:#fff;border:2px solid #FFF8E7;font-size:20px;cursor:pointer}
-/* --- COVER --- */
+.nav a:active{background:#2F5D43;color:#FFF8E7}
+.music{position:fixed;right:14px;bottom:84px;z-index:998;width:48px;height:48px;border-radius:100px;background:#2F5D43;color:#fff;border:2px solid #FFF8E7;font-size:20px;cursor:pointer;animation:floaty 2.5s ease-in-out infinite}
 #cover{position:fixed;inset:0;z-index:1000;background:#FFF8E7;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;transition:transform .6s ease,opacity .6s ease;overflow:hidden}
 #cover.hide{transform:translateY(-100%);opacity:0;pointer-events:none}
-.cover-checker{position:absolute;top:0;left:0;right:0;height:42px;background:repeating-conic-gradient(#5F8A6E 0% 25%,#FFF8E7 0% 50%) 50% / 42px 42px;border-bottom:2px solid #2F5D43}
+.cover-checker{position:absolute;top:0;left:0;right:0;height:42px;background:repeating-conic-gradient(#5F8A6E 0% 25%,#FFF8E7 0% 50%) 50% / 42px 42px;border-bottom:2px solid #2F5D43;animation:slideCheck 3s linear infinite}
 .cover-checker.b{top:auto;bottom:0;border-bottom:none;border-top:2px solid #2F5D43}
-.cover-photo{width:230px;height:230px;object-fit:cover;border:3px solid #2F5D43;border-radius:100px;box-shadow:6px 6px 0 #2F5D43;margin:14px 0}
+.cover-photo{width:230px;height:230px;object-fit:cover;border:3px solid #2F5D43;border-radius:100px;box-shadow:6px 6px 0 #2F5D43;margin:14px 0;animation:floaty 3s ease-in-out infinite}
 .cover-btn{background:#2F5D43;color:#fff;border:none;padding:16px 34px;border-radius:100px;font-family:inherit;font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 6px 0 #1e3d2c;margin-top:18px;animation:pulse 1.6s infinite}
-@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
-.cover-btn:active{transform:scale(.96);box-shadow:0 2px 0 #1e3d2c}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.cover-btn:active{transform:scale(.94)}
+.hearts{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.hearts span{position:absolute;bottom:-30px;animation:naik linear infinite;opacity:.7}
+@keyframes naik{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
 </style>
 </head>
 <body class="locked">
+<div class="hearts" id="hearts"></div>
 <button class="music" id="musicBtn" onclick="toggleMusic()">🎵</button>
 <audio id="lagu" loop src="https://www.bensound.com/bensound-music/bensound-tenderness.mp3"></audio>
 
-<!-- COVER DEPAN -->
 <div id="cover">
-<div class="cover-checker"></div>
-<div class="cover-checker b"></div>
-<span style="font-size:22px">🦋 🌼 🦋</span>
+<div class="cover-checker"></div><div class="cover-checker b"></div>
+<span style="font-size:22px"><span class="spin-slow">✦</span> 🌼 <span class="spin-slow">✦</span></span>
 <p style="letter-spacing:3px;font-weight:700;font-size:12px;margin-top:10px">✦ THE WEDDING OF ✦</p>
 <h1 style="font-size:64px">Aisyah<br><span>& Rizky</span></h1>
 <img class="cover-photo" src="https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80">
@@ -88,37 +107,37 @@ input,select,textarea{width:100%;border:2px solid #2F5D43;border-radius:12px;pad
 <div id="opening">
 <div class="top">✦ WE'RE GETTING MARRIED! ✦</div>
 <div class="checker"></div>
-<div style="position:relative"><span class="st" style="left:16px;top:10px">✦</span><span class="st" style="right:16px;top:10px">✦</span><h1>Aisyah<span>& Rizky</span></h1><p class="sub">are tying the knot 🌸</p><p style="margin-bottom:12px">Hai <b id="toName">Kamu</b>! 🫶 Kamu diundang!</p></div>
-<div class="photo-wrap"><span class="st" style="left:-4px;top:-10px">🦋</span><span class="st" style="right:-4px;top:-10px">🦋</span><span class="st" style="left:-6px;bottom:20px">🌼</span><span class="st" style="right:-6px;bottom:20px">💚</span><img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=900&q=80"></div>
-<div class="date-box"><b>SELASA, 15 DESEMBER 2026 • 09.00 WIB</b><p>GEDUNG SERBAGUNA MAHKOTA, JAKARTA SELATAN</p><a class="btn" href="https://maps.google.com/?q=Gedung+Serbaguna+Mahkota+Jakarta+Selatan" target="_blank">📍 Buka Maps</a></div>
+<div style="position:relative"><span class="st" style="left:16px;top:10px">✦</span><span class="st" style="right:16px;top:10px">✦</span><h1 class="shimmer" style="-webkit-text-stroke:0;text-shadow:none">Aisyah<span>& Rizky</span></h1><p class="sub">are tying the knot 🌸</p><p style="margin-bottom:12px">Hai <b id="toName">Kamu</b>! 🫶 Kamu diundang!</p></div>
+<div class="photo-wrap reveal show"><span class="st" style="left:-4px;top:-10px">🦋</span><span class="st" style="right:-4px;top:-10px">🦋</span><span class="st" style="left:-6px;bottom:20px">🌼</span><span class="st" style="right:-6px;bottom:20px">💚</span><img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=900&q=80"></div>
+<div class="date-box reveal"><b>SELASA, 15 DESEMBER 2026 • 09.00 WIB</b><p>GEDUNG SERBAGUNA MAHKOTA, JAKARTA SELATAN</p><a class="btn" href="https://maps.google.com/?q=Gedung+Serbaguna+Mahkota+Jakarta+Selatan" target="_blank">📍 Buka Maps</a></div>
 </div>
 
-<div id="salam" class="section" style="text-align:center"><h3>Assalamu'alaikum Wr. Wb. 💚</h3><p style="line-height:1.7">Tanpa mengurangi rasa hormat, kami bermaksud mengundang Bapak / Ibu / Saudara/i pada acara resepsi pernikahan kami.</p><p style="line-height:1.7;margin-top:10px">Kehadiran kalian adalah hadiah paling berharga buat kita! Plis dateng ya 🙏</p><p style="margin-top:12px">Kepada Yth.<br><b style="font-size:20px" id="toName2">Tamu Undangan</b></p></div>
+<div id="salam" class="section reveal" style="text-align:center"><h3>Assalamu'alaikum Wr. Wb. 💚</h3><p style="line-height:1.7">Tanpa mengurangi rasa hormat, kami bermaksud mengundang Bapak / Ibu / Saudara/i pada acara resepsi pernikahan kami.</p><p style="line-height:1.7;margin-top:10px">Kehadiran kalian adalah hadiah paling berharga buat kita! Plis dateng ya 🙏</p><p style="margin-top:12px">Kepada Yth.<br><b style="font-size:20px" id="toName2">Tamu Undangan</b></p></div>
 
-<div id="quote" class="section" style="text-align:center;border-radius:80px 80px 20px 20px"><h3>Quote 💌</h3><p style="line-height:1.7">"Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang."</p><b style="display:block;margin-top:12px">Q.S. Ar-Rum: 21</b></div>
+<div id="quote" class="section reveal" style="text-align:center;border-radius:80px 80px 20px 20px"><h3>Quote 💌</h3><p style="line-height:1.7">"Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang."</p><b style="display:block;margin-top:12px">Q.S. Ar-Rum: 21</b></div>
 
-<div id="mempelai"><div class="sec-title">Mempelai 💍</div>
-<div class="section" style="text-align:center"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&q=80" style="width:110px;height:110px;object-fit:cover;border-radius:100px;border:2px solid #2F5D43"><h3 style="margin-top:8px">Aisyah Putri</h3><p style="font-size:14px">Putri Kedua dari<br>Bapak H. Ahmad & Ibu Hj. Siti</p><span class="pill">@aisyah.putri</span></div>
-<div class="section" style="text-align:center"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80" style="width:110px;height:110px;object-fit:cover;border-radius:100px;border:2px solid #2F5D43"><h3 style="margin-top:8px">Rizky Pratama</h3><p style="font-size:14px">Putra Pertama dari<br>Bapak H. Budi & Ibu Hj. Rina</p><span class="pill">@rizky.pratama</span></div>
-<div class="section"><h3>💘 Our Love Story</h3><p><b>2022 • First Meet 🙈</b><br>Ketemu gak sengaja, sok cool sok cuek padahal salting.</p><br><p><b>2023 • Jadian 💬</b><br>Ditembak jam 00.00, dibales "HAHA IYA" tapi beneran IYA.</p><br><p><b>2024 • LDR 🥹</b><br>Sempat LDR & berantem, tapi balik lagi karena jodoh.</p><br><p><b>2025 • Lamaran 💍</b><br>Rizky gemeteran ngomong "Will you marry me?" Aisyah nangis bilang IYA!</p><br><p><b>2026 • Married! 💚</b><br>Dan sekarang kita nikah!</p></div>
+<div id="mempelai"><div class="sec-title reveal">Mempelai <span class="float">💍</span></div>
+<div class="section reveal-left" style="text-align:center"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&q=80" style="width:110px;height:110px;object-fit:cover;border-radius:100px;border:2px solid #2F5D43"><h3 style="margin-top:8px">Aisyah Putri</h3><p style="font-size:14px">Putri Kedua dari<br>Bapak H. Ahmad & Ibu Hj. Siti</p><span class="pill">@aisyah.putri</span></div>
+<div class="section reveal-right" style="text-align:center"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80" style="width:110px;height:110px;object-fit:cover;border-radius:100px;border:2px solid #2F5D43"><h3 style="margin-top:8px">Rizky Pratama</h3><p style="font-size:14px">Putra Pertama dari<br>Bapak H. Budi & Ibu Hj. Rina</p><span class="pill">@rizky.pratama</span></div>
+<div class="section reveal"><h3>💘 Our Love Story</h3><p><b>2022 • First Meet 🙈</b><br>Ketemu gak sengaja, sok cool sok cuek padahal salting.</p><br><p><b>2023 • Jadian 💬</b><br>Ditembak jam 00.00, dibales "HAHA IYA" tapi beneran IYA.</p><br><p><b>2024 • LDR 🥹</b><br>Sempat LDR & berantem, tapi balik lagi karena jodoh.</p><br><p><b>2025 • Lamaran 💍</b><br>Rizky gemeteran ngomong "Will you marry me?" Aisyah nangis bilang IYA!</p><br><p><b>2026 • Married! 💚</b><br>Dan sekarang kita nikah!</p></div>
 </div>
 
-<div id="akad"><div class="sec-title">Akad Nikah 💒</div>
-<div class="date-box"><b>SELASA, 15 DESEMBER 2026 • 09.00 - 11.00 WIB</b><p>GEDUNG SERBAGUNA MAHKOTA, JAKARTA SELATAN</p></div>
-<div class="flex"><div class="qr"><img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://maps.google.com/?q=Gedung+Serbaguna+Mahkota+Jakarta+Selatan"><p style="font-size:10px;margin-top:6px">SCAN FOR<br>LOCATION</p></div><div class="count"><small>COUNTDOWN TO OUR BIG DAY</small><div class="count-grid"><div><b id="d">00</b><span>DAYS</span></div><div><b id="h">00</b><span>H</span></div><div><b id="m">00</b><span>M</span></div><div><b id="s">00</b><span>S</span></div></div></div></div>
+<div id="akad"><div class="sec-title reveal">Akad Nikah <span class="float">💒</span></div>
+<div class="date-box reveal"><b>SELASA, 15 DESEMBER 2026 • 09.00 - 11.00 WIB</b><p>GEDUNG SERBAGUNA MAHKOTA, JAKARTA SELATAN</p></div>
+<div class="flex reveal"><div class="qr"><img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://maps.google.com/?q=Gedung+Serbaguna+Mahkota+Jakarta+Selatan"><p style="font-size:10px;margin-top:6px">SCAN FOR<br>LOCATION</p></div><div class="count"><small>COUNTDOWN TO OUR BIG DAY</small><div class="count-grid"><div><b id="d">00</b><span>DAYS</span></div><div><b id="h">00</b><span>H</span></div><div><b id="m">00</b><span>M</span></div><div><b id="s">00</b><span>S</span></div></div></div></div>
 </div>
 
-<div id="resepsi"><div class="sec-title">Resepsi 🎉</div>
-<div class="date-box"><b>SELASA, 15 DESEMBER 2026 • 11.00 - 13.00 WIB</b><p>GEDUNG SERBAGUNA MAHKOTA, JAKARTA SELATAN</p></div>
-<div class="section"><h3>👗 Dresscode</h3><span class="pill">Sage Green</span><span class="pill">Pastel Pink</span><span class="pill">Cream</span><span class="pill">Lilac</span><p style="margin-top:10px;font-size:14px">Casual • Pastel • Comfy. Jangan pake putih ya, itu jatah pengantin 😜</p></div>
-<div class="section" style="text-align:center"><h3>💸 Kirim Hadiah</h3><p>BCA - 123 456 7890<br>a.n Aisyah Putri</p><button class="btn" onclick="navigator.clipboard.writeText('1234567890');alert('Udah ke-copy!')">📋 Salin No. Rek</button></div>
+<div id="resepsi"><div class="sec-title reveal">Resepsi <span class="float">🎉</span></div>
+<div class="date-box reveal"><b>SELASA, 15 DESEMBER 2026 • 11.00 - 13.00 WIB</b><p>GEDUNG SERBAGUNA MAHKOTA, JAKARTA SELATAN</p></div>
+<div class="section reveal"><h3>👗 Dresscode</h3><span class="pill">Sage Green</span><span class="pill">Pastel Pink</span><span class="pill">Cream</span><span class="pill">Lilac</span><p style="margin-top:10px;font-size:14px">Casual • Pastel • Comfy. Jangan pake putih ya, itu jatah pengantin 😜</p></div>
+<div class="section reveal" style="text-align:center"><h3>💸 Kirim Hadiah</h3><p>BCA - 123 456 7890<br>a.n Aisyah Putri</p><button class="btn" onclick="navigator.clipboard.writeText('1234567890');alert('Udah ke-copy!')">📋 Salin No. Rek</button></div>
 </div>
 
-<div id="galeri"><div class="sec-title">Our Moments 📸</div><div style="padding:0 16px"><div class="gallery"><img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&q=80"><img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=600&q=80"><img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=600&q=80"><img src="https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?w=600&q=80"></div></div></div>
+<div id="galeri"><div class="sec-title reveal">Our Moments <span class="float">📸</span></div><div style="padding:0 16px" class="reveal"><div class="gallery"><img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&q=80"><img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=600&q=80"><img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=600&q=80"><img src="https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?w=600&q=80"></div></div></div>
 
-<div id="rsvp"><div class="sec-title">RSVP 💌</div>
-<div class="rsvp">💚 RSVP NOW</div>
-<div class="section" style="background:#2F5D43;color:#FFF8E7"><h3>💌 RSVP</h3><input id="nama" placeholder="Nama kamu..."><select><option>Hadir dong! 🎉</option><option>InsyaAllah hadir</option><option>Maaf gabisa 😭</option></select><textarea rows="3" placeholder="Ucapan buat kita..."></textarea><button onclick="alert('Makasih! RSVP ke kirim 💚')" style="width:100%;background:#FFF8E7;color:#2F5D43;border:none;padding:14px;border-radius:100px;font-weight:700">Kirim RSVP 💚</button></div>
+<div id="rsvp"><div class="sec-title reveal">RSVP <span class="float">💌</span></div>
+<div class="rsvp reveal">💚 RSVP NOW</div>
+<div class="section reveal" style="background:#2F5D43;color:#FFF8E7"><h3>💌 RSVP</h3><input id="nama" placeholder="Nama kamu..."><select><option>Hadir dong! 🎉</option><option>InsyaAllah hadir</option><option>Maaf gabisa 😭</option></select><textarea rows="3" placeholder="Ucapan buat kita..."></textarea><button onclick="alert('Makasih! RSVP ke kirim 💚')" style="width:100%;background:#FFF8E7;color:#2F5D43;border:none;padding:14px;border-radius:100px;font-weight:700">Kirim RSVP 💚</button></div>
 </div>
 
 <div class="checker"></div>
@@ -136,7 +155,12 @@ input,select,textarea{width:100%;border:2px solid #2F5D43;border-radius:12px;pad
 </nav>
 
 <script>
-function bukaUndangan(){document.getElementById('cover').classList.add('hide');document.body.classList.remove('locked');window.scrollTo(0,0);const a=document.getElementById('lagu');a.play().catch(()=>{});document.getElementById('musicBtn').innerText='⏸️';playing=true}
+function bukaUndangan(){document.getElementById('cover').classList.add('hide');document.body.classList.remove('locked');window.scrollTo(0,0);const a=document.getElementById('lagu');a.play().catch(()=>{});document.getElementById('musicBtn').innerText='⏸️';playing=true;setTimeout(()=>{document.querySelectorAll('.reveal').forEach(e=>{if(e.getBoundingClientRect().top<innerHeight)e.classList.add('show')})},300)}
+// HATI MELAYANG
+const em=['💚','🌼','🦋','✦','💌','🌸'];const h=document.getElementById('hearts');for(let i=0;i<14;i++){let s=document.createElement('span');s.innerText=em[i%em.length];s.style.left=Math.random()*100+'%';s.style.fontSize=(14+Math.random()*18)+'px';s.style.animationDuration=(5+Math.random()*6)+'s';s.style.animationDelay=(Math.random()*6)+'s';h.appendChild(s)}
+// REVEAL PAS SCROLL
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')})},{threshold:.15});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(e=>obs.observe(e));
 const p=new URLSearchParams(location.search);if(p.get('to')){let n=p.get('to');document.getElementById('toName').innerText=n;document.getElementById('toName2').innerText=n;document.getElementById('toNameCover').innerText=n}
 const t=new Date('2026-12-15T09:00:00+07:00').getTime();
 setInterval(()=>{let d=t-Date.now();if(d<0)d=0;document.getElementById('d').innerText=String(Math.floor(d/86400000)).padStart(2,'0');document.getElementById('h').innerText=String(Math.floor(d%86400000/3600000)).padStart(2,'0');document.getElementById('m').innerText=String(Math.floor(d%3600000/60000)).padStart(2,'0');document.getElementById('s').innerText=String(Math.floor(d%60000/1000)).padStart(2,'0')},1000);
