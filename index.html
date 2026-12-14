@@ -17,6 +17,7 @@
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{font-family:'Space Grotesk',sans-serif;background:#FFF8E7;color:#2F5D43;text-align:center;overflow-x:hidden;padding-bottom:75px}
+body.locked{overflow:hidden}
 .checker{height:42px;background:repeating-conic-gradient(#5F8A6E 0% 25%,#FFF8E7 0% 50%) 50% / 42px 42px;border-top:2px solid #2F5D43;border-bottom:2px solid #2F5D43}
 .top{padding:18px 12px 4px;font-weight:700;letter-spacing:2px;font-size:13px}
 h1{font-family:'DM Serif Display',serif;font-size:78px;line-height:.85;margin:10px 0 0;color:#FFF8E7;-webkit-text-stroke:3px #2F5D43;text-shadow:4px 4px 0 #2F5D43}
@@ -46,18 +47,43 @@ input,select,textarea{width:100%;border:2px solid #2F5D43;border-radius:12px;pad
 .gallery img{width:100%;height:160px;object-fit:cover;border-radius:14px;border:2px solid #2F5D43}
 .footer{padding:18px;font-size:12px;opacity:.8}
 .sec-title{font-family:'DM Serif Display';font-size:32px;margin:26px 0 4px}
-/* TOOLBAR FIX - PAKE A BIAR PASTI BISA DI KLIK */
 .nav{position:fixed;bottom:0;left:0;right:0;background:#FFF8E7;border-top:2px solid #2F5D43;display:flex;z-index:999;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .nav::-webkit-scrollbar{display:none}
 .nav a{flex:1;min-width:70px;text-decoration:none;color:#2F5D43;padding:8px 4px 7px;font-size:11px;white-space:nowrap;display:block;text-align:center}
 .nav a b{display:block;font-size:18px}
 .nav a:active,.nav a.active{background:#2F5D43;color:#FFF8E7}
 .music{position:fixed;right:14px;bottom:84px;z-index:998;width:48px;height:48px;border-radius:100px;background:#2F5D43;color:#fff;border:2px solid #FFF8E7;font-size:20px;cursor:pointer}
+/* --- COVER --- */
+#cover{position:fixed;inset:0;z-index:1000;background:#FFF8E7;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;transition:transform .6s ease,opacity .6s ease;overflow:hidden}
+#cover.hide{transform:translateY(-100%);opacity:0;pointer-events:none}
+.cover-checker{position:absolute;top:0;left:0;right:0;height:42px;background:repeating-conic-gradient(#5F8A6E 0% 25%,#FFF8E7 0% 50%) 50% / 42px 42px;border-bottom:2px solid #2F5D43}
+.cover-checker.b{top:auto;bottom:0;border-bottom:none;border-top:2px solid #2F5D43}
+.cover-photo{width:230px;height:230px;object-fit:cover;border:3px solid #2F5D43;border-radius:100px;box-shadow:6px 6px 0 #2F5D43;margin:14px 0}
+.cover-btn{background:#2F5D43;color:#fff;border:none;padding:16px 34px;border-radius:100px;font-family:inherit;font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 6px 0 #1e3d2c;margin-top:18px;animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.cover-btn:active{transform:scale(.96);box-shadow:0 2px 0 #1e3d2c}
 </style>
 </head>
-<body>
+<body class="locked">
 <button class="music" id="musicBtn" onclick="toggleMusic()">🎵</button>
 <audio id="lagu" loop src="https://www.bensound.com/bensound-music/bensound-tenderness.mp3"></audio>
+
+<!-- COVER DEPAN -->
+<div id="cover">
+<div class="cover-checker"></div>
+<div class="cover-checker b"></div>
+<span style="font-size:22px">🦋 🌼 🦋</span>
+<p style="letter-spacing:3px;font-weight:700;font-size:12px;margin-top:10px">✦ THE WEDDING OF ✦</p>
+<h1 style="font-size:64px">Aisyah<br><span>& Rizky</span></h1>
+<img class="cover-photo" src="https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80">
+<p style="font-size:14px">Selasa, 15 Desember 2026<br>Jakarta Selatan</p>
+<div style="margin-top:18px;background:#fff;border:2px solid #2F5D43;border-radius:16px;padding:14px 22px">
+<p style="font-size:12px;letter-spacing:1px">KEPADA YTH.<br>BAPAK / IBU / SAUDARA/I</p>
+<b style="font-size:22px" id="toNameCover">Tamu Undangan</b>
+</div>
+<button class="cover-btn" onclick="bukaUndangan()">💌 Buka Undangan</button>
+<p style="font-size:11px;margin-top:12px;opacity:.7">Tap tombol di atas untuk membuka undangan</p>
+</div>
 
 <div id="opening">
 <div class="top">✦ WE'RE GETTING MARRIED! ✦</div>
@@ -98,7 +124,6 @@ input,select,textarea{width:100%;border:2px solid #2F5D43;border-radius:12px;pad
 <div class="checker"></div>
 <div class="footer">🌼 ✌️ DRESS CODE: CASUAL • PASTEL • COMFY ☁️ 💚<br><br><b>Aisyah & Rizky</b> • 15 Desember 2026</div>
 
-<!-- TOOLBAR FIX - PAKE <a href="#..."> -->
 <nav class="nav">
 <a href="#opening"><b>🏠</b><span>Opening</span></a>
 <a href="#salam"><b>💌</b><span>Salam</span></a>
@@ -111,7 +136,8 @@ input,select,textarea{width:100%;border:2px solid #2F5D43;border-radius:12px;pad
 </nav>
 
 <script>
-const p=new URLSearchParams(location.search);if(p.get('to')){document.getElementById('toName').innerText=p.get('to');document.getElementById('toName2').innerText=p.get('to')}
+function bukaUndangan(){document.getElementById('cover').classList.add('hide');document.body.classList.remove('locked');window.scrollTo(0,0);const a=document.getElementById('lagu');a.play().catch(()=>{});document.getElementById('musicBtn').innerText='⏸️';playing=true}
+const p=new URLSearchParams(location.search);if(p.get('to')){let n=p.get('to');document.getElementById('toName').innerText=n;document.getElementById('toName2').innerText=n;document.getElementById('toNameCover').innerText=n}
 const t=new Date('2026-12-15T09:00:00+07:00').getTime();
 setInterval(()=>{let d=t-Date.now();if(d<0)d=0;document.getElementById('d').innerText=String(Math.floor(d/86400000)).padStart(2,'0');document.getElementById('h').innerText=String(Math.floor(d%86400000/3600000)).padStart(2,'0');document.getElementById('m').innerText=String(Math.floor(d%3600000/60000)).padStart(2,'0');document.getElementById('s').innerText=String(Math.floor(d%60000/1000)).padStart(2,'0')},1000);
 let playing=false;function toggleMusic(){const a=document.getElementById('lagu');if(!playing){a.play();document.getElementById('musicBtn').innerText='⏸️';playing=true}else{a.pause();document.getElementById('musicBtn').innerText='🎵';playing=false}}
