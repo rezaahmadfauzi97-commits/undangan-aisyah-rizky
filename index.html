@@ -142,17 +142,23 @@ body.opened .open-anim{opacity:1;transform:translateY(0)}
 @keyframes coverUp{to{opacity:1;transform:translateY(0)}}
 .cover-checker{position:fixed;top:0;left:0;right:0;height:42px;background:repeating-conic-gradient(#5F8A6E 0% 25%,#FFF8E7 0% 50%) 50% / 42px 42px;border-bottom:2px solid #2F5D43;animation:slideCheck 3s linear infinite;z-index:3}
 .cover-checker.b{top:auto;bottom:0;border-bottom:none;border-top:2px solid #2F5D43}
-/* JUDUL COVER - MATIIN STROKE + SHADOW BIAR GAK DOBEL, KASIH KOTAK PUTIH BIAR JELAS */
 .cover-title{font-family:'DM Serif Display',serif;font-size:46px;line-height:1.2;font-weight:400;color:#2F5D43;margin:12px 0 0;letter-spacing:.5px;-webkit-text-stroke:0 !important;text-shadow:none !important;background:rgba(255,248,231,.92);padding:14px 22px 16px;border:2px solid #2F5D43;border-radius:20px;box-shadow:4px 4px 0 #2F5D43}
 .cover-title span{display:block;margin-top:2px}
 .cover-photo{width:145px;height:145px;object-fit:cover;border:3px solid #2F5D43;border-radius:100px;box-shadow:5px 5px 0 #2F5D43;margin:14px 0}
 .cover-date{font-size:14px;font-weight:700;color:#2F5D43;background:rgba(255,248,231,.9);padding:6px 14px;border-radius:100px}
 .cover-btn{background:#2F5D43;color:#fff;border:2px solid #fff;border-radius:100px;padding:17px 36px;font-family:inherit;font-weight:700;font-size:17px;cursor:pointer;box-shadow:0 8px 0 #1e3d2c,0 10px 25px rgba(0,0,0,.25);margin-top:16px;position:relative;z-index:5}
 .cover-btn:active{transform:scale(.94)}
+/* WATERMARK - Made by undangandigital.id */
+.watermark-fixed{position:fixed;left:12px;bottom:84px;z-index:998;background:rgba(47,93,67,.92);color:#FFF8E7;font-size:11px;font-weight:700;letter-spacing:.5px;padding:7px 12px;border-radius:100px;border:1.5px solid #FFF8E7;box-shadow:0 4px 12px rgba(0,0,0,.18);opacity:.92}
+.watermark-fixed a{color:#FFF8E7;text-decoration:none}
+.watermark-footer{margin-top:12px;display:inline-block;background:#2F5D43;color:#FFF8E7;font-size:12px;font-weight:700;padding:8px 16px;border-radius:100px;letter-spacing:.5px}
+.watermark-footer a{color:#FFF8E7;text-decoration:none}
 </style>
 </head>
 <body class="locked">
 <button class="music" id="musicBtn" onclick="toggleMusic()">🎵</button>
+<!-- WATERMARK MELAYANG -->
+<div class="watermark-fixed">Made by <a href="https://shopee.co.id/undangandigital.id" target="_blank">undangandigital.id</a></div>
 <audio id="lagu" loop src="https://www.bensound.com/bensound-music/bensound-tenderness.mp3"></audio>
 
 <div id="cover">
@@ -292,7 +298,7 @@ body.opened .open-anim{opacity:1;transform:translateY(0)}
 </div>
 
 <div class="checker"></div>
-<div class="footer">🌼 ✌️ DRESS CODE: CASUAL • PASTEL • COMFY ☁️ 💚<br><br><b>Aisyah & Rizky</b> • 15 Desember 2026</div>
+<div class="footer">🌼 ✌️ DRESS CODE: CASUAL • PASTEL • COMFY ☁️ 💚<br><br><b>Aisyah & Rizky</b> • 15 Desember 2026<br><br><span class="watermark-footer">Made by <a href="https://shopee.co.id/undangandigital.id" target="_blank">undangandigital.id</a></span><br><br><span style="font-size:11px;opacity:.7">Mau undangan kaya gini? Chat undangandigital.id di Shopee!</span></div>
 
 <nav class="nav">
 <a href="#opening"><b>🏠</b><span>Opening</span></a>
