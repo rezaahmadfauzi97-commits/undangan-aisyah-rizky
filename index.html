@@ -25,10 +25,17 @@ h1{font-family:'DM Serif Display',serif;font-size:78px;line-height:.85;margin:10
 h1 span{display:block}
 .sub{font-size:18px;margin:8px 0 18px;font-weight:500}
 .photo-wrap{position:relative;margin:0 20px}
-.photo-wrap img{width:100%;height:360px;object-fit:cover;border:3px solid #2F5D43;border-radius:42px;display:block;animation:zoomSlow 6s ease-in-out infinite alternate}
-@keyframes zoomSlow{from{transform:scale(1)}to{transform:scale(1.05)}}
-.st{position:absolute;font-size:28px;z-index:2;animation:wiggle 2s ease-in-out infinite}
+.st{position:absolute;font-size:28px;z-index:3;animation:wiggle 2s ease-in-out infinite}
 @keyframes wiggle{0%,100%{transform:rotate(-8deg) translateY(0)}50%{transform:rotate(8deg) translateY(-6px)}}
+/* SLIDESHOW OPENING */
+.slideshow{position:relative;width:100%;height:360px;overflow:hidden;border:3px solid #2F5D43;border-radius:42px;background:#ddd}
+.slideshow img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease,transform 4s ease}
+.slideshow img.active{opacity:1;transform:scale(1.06)}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:10px}
+.dots span{width:8px;height:8px;border-radius:100px;background:#D6E2D0;border:1.5px solid #2F5D43;transition:all .3s;cursor:pointer}
+.dots span.active{width:22px;background:#2F5D43}
+.slide-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:4;width:36px;height:36px;border-radius:100px;border:2px solid #2F5D43;background:#FFF8E7;color:#2F5D43;font-size:16px;cursor:pointer}
+.slide-btn:active{transform:translateY(-50%) scale(.9)}
 .date-box{margin:18px 16px;border:2px solid #2F5D43;border-radius:16px;padding:16px;background:#FFF8E7}
 .date-box b{font-size:19px;letter-spacing:.5px}
 .date-box p{font-size:13px;letter-spacing:1px;margin-top:8px}
@@ -52,7 +59,6 @@ input,select,textarea{width:100%;border:2px solid #2F5D43;border-radius:12px;pad
 .gallery img{width:100%;height:160px;object-fit:cover;border-radius:14px;border:2px solid #2F5D43}
 .footer{padding:18px;font-size:12px;opacity:.8}
 .sec-title{font-family:'DM Serif Display';font-size:32px;margin:26px 0 4px}
-/* MOTION - REVEAL PAS SCROLL */
 .reveal{opacity:0;transform:translateY(35px) scale(.97);transition:all .7s cubic-bezier(.2,.8,.2,1)}
 .reveal.show{opacity:1;transform:translateY(0) scale(1)}
 .reveal-left{opacity:0;transform:translateX(-40px);transition:all .7s ease}
@@ -67,7 +73,7 @@ input,select,textarea{width:100%;border:2px solid #2F5D43;border-radius:12px;pad
 @keyframes shimmer{to{background-position:200% center}}
 .nav{position:fixed;bottom:0;left:0;right:0;background:#FFF8E7;border-top:2px solid #2F5D43;display:flex;z-index:999;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .nav::-webkit-scrollbar{display:none}
-.nav a{flex:1;min-width:70px;text-decoration:none;color:#2F5D43;padding:8px 4px 7px;font-size:11px;white-space:nowrap;display:block;text-align:center;transition:background .2s}
+.nav a{flex:1;min-width:70px;text-decoration:none;color:#2F5D43;padding:8px 4px 7px;font-size:11px;white-space:nowrap;display:block;text-align:center}
 .nav a b{display:block;font-size:18px}
 .nav a:active{background:#2F5D43;color:#FFF8E7}
 .music{position:fixed;right:14px;bottom:84px;z-index:998;width:48px;height:48px;border-radius:100px;background:#2F5D43;color:#fff;border:2px solid #FFF8E7;font-size:20px;cursor:pointer;animation:floaty 2.5s ease-in-out infinite}
@@ -79,13 +85,9 @@ input,select,textarea{width:100%;border:2px solid #2F5D43;border-radius:12px;pad
 .cover-btn{background:#2F5D43;color:#fff;border:none;padding:16px 34px;border-radius:100px;font-family:inherit;font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 6px 0 #1e3d2c;margin-top:18px;animation:pulse 1.6s infinite}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
 .cover-btn:active{transform:scale(.94)}
-.hearts{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
-.hearts span{position:absolute;bottom:-30px;animation:naik linear infinite;opacity:.7}
-@keyframes naik{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
 </style>
 </head>
 <body class="locked">
-<div class="hearts" id="hearts"></div>
 <button class="music" id="musicBtn" onclick="toggleMusic()">🎵</button>
 <audio id="lagu" loop src="https://www.bensound.com/bensound-music/bensound-tenderness.mp3"></audio>
 
@@ -108,7 +110,21 @@ input,select,textarea{width:100%;border:2px solid #2F5D43;border-radius:12px;pad
 <div class="top">✦ WE'RE GETTING MARRIED! ✦</div>
 <div class="checker"></div>
 <div style="position:relative"><span class="st" style="left:16px;top:10px">✦</span><span class="st" style="right:16px;top:10px">✦</span><h1 class="shimmer" style="-webkit-text-stroke:0;text-shadow:none">Aisyah<span>& Rizky</span></h1><p class="sub">are tying the knot 🌸</p><p style="margin-bottom:12px">Hai <b id="toName">Kamu</b>! 🫶 Kamu diundang!</p></div>
-<div class="photo-wrap reveal show"><span class="st" style="left:-4px;top:-10px">🦋</span><span class="st" style="right:-4px;top:-10px">🦋</span><span class="st" style="left:-6px;bottom:20px">🌼</span><span class="st" style="right:-6px;bottom:20px">💚</span><img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=900&q=80"></div>
+
+<!-- SLIDESHOW FOTO MEMPELAI - AUTO SLIDE -->
+<div class="photo-wrap reveal show">
+<span class="st" style="left:-4px;top:-10px">🦋</span><span class="st" style="right:-4px;top:-10px">🦋</span><span class="st" style="left:-6px;bottom:20px">🌼</span><span class="st" style="right:-6px;bottom:20px">💚</span>
+<div class="slideshow" id="slideshow">
+<img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=900&q=80" class="active">
+<img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=900&q=80">
+<img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=900&q=80">
+<img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=900&q=80">
+<button class="slide-btn" style="left:10px" onclick="prevSlide()">‹</button>
+<button class="slide-btn" style="right:10px" onclick="nextSlide()">›</button>
+</div>
+<div class="dots" id="dots"><span class="active" onclick="goSlide(0)"></span><span onclick="goSlide(1)"></span><span onclick="goSlide(2)"></span><span onclick="goSlide(3)"></span></div>
+</div>
+
 <div class="date-box reveal"><b>SELASA, 15 DESEMBER 2026 • 09.00 WIB</b><p>GEDUNG SERBAGUNA MAHKOTA, JAKARTA SELATAN</p><a class="btn" href="https://maps.google.com/?q=Gedung+Serbaguna+Mahkota+Jakarta+Selatan" target="_blank">📍 Buka Maps</a></div>
 </div>
 
@@ -155,10 +171,14 @@ input,select,textarea{width:100%;border:2px solid #2F5D43;border-radius:12px;pad
 </nav>
 
 <script>
-function bukaUndangan(){document.getElementById('cover').classList.add('hide');document.body.classList.remove('locked');window.scrollTo(0,0);const a=document.getElementById('lagu');a.play().catch(()=>{});document.getElementById('musicBtn').innerText='⏸️';playing=true;setTimeout(()=>{document.querySelectorAll('.reveal').forEach(e=>{if(e.getBoundingClientRect().top<innerHeight)e.classList.add('show')})},300)}
-// HATI MELAYANG
-const em=['💚','🌼','🦋','✦','💌','🌸'];const h=document.getElementById('hearts');for(let i=0;i<14;i++){let s=document.createElement('span');s.innerText=em[i%em.length];s.style.left=Math.random()*100+'%';s.style.fontSize=(14+Math.random()*18)+'px';s.style.animationDuration=(5+Math.random()*6)+'s';s.style.animationDelay=(Math.random()*6)+'s';h.appendChild(s)}
-// REVEAL PAS SCROLL
+function bukaUndangan(){document.getElementById('cover').classList.add('hide');document.body.classList.remove('locked');window.scrollTo(0,0);const a=document.getElementById('lagu');a.play().catch(()=>{});document.getElementById('musicBtn').innerText='⏸️';playing=true}
+// SLIDESHOW AUTO
+let curSlide=0;const slides=document.querySelectorAll('#slideshow img');const dots=document.querySelectorAll('#dots span');
+function goSlide(n){curSlide=n;slides.forEach((im,i)=>im.classList.toggle('active',i===n));dots.forEach((d,i)=>d.classList.toggle('active',i===n))}
+function nextSlide(){goSlide((curSlide+1)%slides.length)}
+function prevSlide(){goSlide((curSlide-1+slides.length)%slides.length)}
+setInterval(nextSlide,3500);
+let tx=0;const ss=document.getElementById('slideshow');ss.addEventListener('touchstart',e=>tx=e.touches[0].clientX);ss.addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-tx;if(dx<-50)nextSlide();if(dx>50)prevSlide()});
 const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')})},{threshold:.15});
 document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(e=>obs.observe(e));
 const p=new URLSearchParams(location.search);if(p.get('to')){let n=p.get('to');document.getElementById('toName').innerText=n;document.getElementById('toName2').innerText=n;document.getElementById('toNameCover').innerText=n}
