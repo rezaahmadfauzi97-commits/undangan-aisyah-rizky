@@ -57,7 +57,6 @@ input,select,textarea{width:100%;border:2px solid #2F5D43;border-radius:12px;pad
 .gallery img:active{transform:scale(1.05)}
 .footer{padding:18px;font-size:12px;opacity:.8}
 .sec-title{font-family:'DM Serif Display';font-size:32px;margin:26px 0 4px}
-/* TIAP KOLOM BEDA ANIMASI - GAK FLAT 1 ARAH LAGI */
 .a-fade{opacity:0;transition:opacity 3.5s ease}
 .a-fade.show{opacity:1}
 .a-up{opacity:0;transform:translateY(100px);transition:opacity 3.5s ease,transform 3.5s cubic-bezier(.2,.8,.2,1)}
@@ -108,6 +107,16 @@ input,select,textarea{width:100%;border:2px solid #2F5D43;border-radius:12px;pad
 .wish b{font-size:14px}.wish p{font-size:13px;line-height:1.5;margin-top:4px}.wish small{font-size:11px;opacity:.6}
 .badge{display:inline-block;font-size:10px;font-weight:700;padding:3px 8px;border-radius:100px;margin-left:4px}
 .badge-hadir{background:#C8E6C9;color:#2F5D43}.badge-tidak{background:#FFC9C9;color:#7A1F1F}.badge-ragu{background:#FFE9B0;color:#5A4A00}
+/* POPUP WEDDING GIFT */
+.modal{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center}
+.modal.open{display:flex}
+.modal-box{background:#FFF8E7;width:100%;max-width:480px;border-radius:26px 26px 0 0;padding:22px 18px 28px;max-height:88vh;overflow-y:auto;animation:slideUp .5s ease}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.gift-card{background:#fff;border:2px solid #2F5D43;border-radius:18px;padding:16px;margin-bottom:12px;text-align:center}
+.gift-card b{font-size:16px}
+.gift-card p{font-size:14px;margin:6px 0;line-height:1.6}
+.copy-btn{background:#2F5D43;color:#fff;border:none;padding:10px 18px;border-radius:100px;font-weight:700;font-size:13px;cursor:pointer;width:100%;margin-top:8px}
+.copy-btn:active{transform:scale(.96)}
 .nav{position:fixed;bottom:0;left:0;right:0;background:#FFF8E7;border-top:2px solid #2F5D43;display:flex;z-index:999;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .nav::-webkit-scrollbar{display:none}
 .nav a{flex:1;min-width:70px;text-decoration:none;color:#2F5D43;padding:8px 4px 7px;font-size:11px;white-space:nowrap;display:block;text-align:center}
@@ -161,11 +170,9 @@ input,select,textarea{width:100%;border:2px solid #2F5D43;border-radius:12px;pad
 </div>
 </div>
 
-<!-- QUOTE - DARI KIRI -->
 <div id="quote" class="section a-left" style="text-align:center;border-radius:80px 80px 20px 20px"><h3>Quote 💌</h3><p style="line-height:1.7">"Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang."</p><b style="display:block;margin-top:12px">Q.S. Ar-Rum: 21</b></div>
 
 <div id="mempelai"><div class="sec-title a-down">Mempelai <span class="float">💍</span></div>
-<!-- AISYAH - ZOOM DARI KECIL -->
 <div class="couple-wrap a-zoom">
 <img class="couple-photo" src="https://reflectionphotography.co.id/wp-content/uploads/2024/08/tema-pre-wedding-indoor.jpg">
 <div class="couple-card">
@@ -177,7 +184,6 @@ input,select,textarea{width:100%;border:2px solid #2F5D43;border-radius:12px;pad
 </div>
 </div>
 <div class="couple-amp a-fade">&</div>
-<!-- RIZKY - DARI KANAN -->
 <div class="couple-wrap a-right">
 <img class="couple-photo" src="https://ulemanti.id/wp-content/uploads/2026/08/IMG_3857-280kb.jpg">
 <div class="couple-card">
@@ -188,7 +194,6 @@ input,select,textarea{width:100%;border:2px solid #2F5D43;border-radius:12px;pad
 <span class="pill">@rizky.pratama</span>
 </div>
 </div>
-<!-- LOVE STORY - BLUR JADI JELAS -->
 <div class="section a-blur"><h3>💘 Our Love Story</h3>
 <div class="story-item"><img src="https://assets.satumomen.com/images/galleries/600297-gallery-eyV80eGX0d.jpg"><div><b>2022 • First Meet 🙈</b><br><span style="font-size:13px">Ketemu gak sengaja, sok cool sok cuek padahal salting.</span></div></div>
 <div class="story-item"><img src="https://dl.kaskus.id/akcdn.detik.net.id/community/media/visual/2018/11/04/99a483ce-c8c4-4dea-af07-fca14edf0e6d.jpeg?w=770&q=90"><div><b>2023 • Jadian 💬</b><br><span style="font-size:13px">Ditembak jam 00.00, dibales "HAHA IYA" tapi beneran IYA.</span></div></div>
@@ -199,23 +204,19 @@ input,select,textarea{width:100%;border:2px solid #2F5D43;border-radius:12px;pad
 </div>
 
 <div id="akad"><div class="sec-title a-left">Akad Nikah <span class="float">💒</span></div>
-<!-- TANGGAL - DARI BAWAH -->
 <div class="date-box a-up"><b>SELASA, 15 DESEMBER 2026 • 09.00 - 11.00 WIB</b><p>GEDUNG SERBAGUNA MAHKOTA, JAKARTA SELATAN</p></div>
 <div class="flex">
-<!-- QR - DARI KIRI -->
 <div class="qr a-left"><img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://maps.google.com/?q=Gedung+Serbaguna+Mahkota+Jakarta+Selatan"><p style="font-size:10px;margin-top:6px">SCAN FOR<br>LOCATION</p></div>
-<!-- COUNTDOWN - DARI KANAN -->
 <div class="count a-right"><small>COUNTDOWN TO OUR BIG DAY</small><div class="count-grid"><div><b id="d">00</b><span>DAYS</span></div><div><b id="h">00</b><span>H</span></div><div><b id="m">00</b><span>M</span></div><div><b id="s">00</b><span>S</span></div></div></div>
 </div>
 </div>
 
 <div id="resepsi"><div class="sec-title a-right">Resepsi <span class="float">🎉</span></div>
-<!-- RESEPSI - FADE DOANG, LEMBUT -->
 <div class="date-box a-fade"><b>SELASA, 15 DESEMBER 2026 • 11.00 - 13.00 WIB</b><p>GEDUNG SERBAGUNA MAHKOTA, JAKARTA SELATAN</p><a class="btn" href="https://maps.google.com/?q=Gedung+Serbaguna+Mahkota+Jakarta+Selatan" target="_blank">📍 Buka Maps</a></div>
-<div class="section a-down" style="text-align:center"><h3>💸 Kirim Hadiah</h3><p>BCA - 123 456 7890<br>a.n Aisyah Putri</p><button class="btn" onclick="navigator.clipboard.writeText('1234567890');alert('Udah ke-copy!')">📋 Salin No. Rek</button></div>
+<!-- WEDDING GIFT - KLIK BUAT BUKA POPUP -->
+<div class="section a-down" style="text-align:center"><h3 style="text-align:center">💝 Wedding Gift</h3><p style="text-align:center;font-size:14px;line-height:1.6">Kehadiran kamu udah hadiah terindah buat kita.<br>Tapi kalo mau kasih tanda sayang, boleh banget lewat sini 💚</p><button class="btn" onclick="openGift()">🎁 Buka Wedding Gift</button></div>
 </div>
 
-<!-- GALERI - ZOOM + MUTER -->
 <div id="galeri"><div class="sec-title a-up">Our Moments <span class="float">📸</span></div><p style="font-size:13px;opacity:.7;margin-bottom:10px">Tap foto buat zoom 💚</p><div style="padding:0 16px" class="a-rotate"><div class="gallery">
 <img src="https://invi.id/wp-content/uploads/user/1159/207670/1001455607-89969.webp">
 <img src="https://dwpinsider.com/wp-content/uploads/2024/07/Indonesia.png">
@@ -227,7 +228,6 @@ input,select,textarea{width:100%;border:2px solid #2F5D43;border-radius:12px;pad
 <img src="https://ulemanti.id/wp-content/uploads/2026/08/IMG_3857-280kb.jpg">
 </div></div></div>
 
-<!-- RSVP - DARI BAWAH -->
 <div id="rsvp"><div class="sec-title a-down">RSVP <span class="float">💌</span></div>
 <div class="section a-up" style="background:#2F5D43;color:#FFF8E7">
 <h3 style="text-align:center">Berikan Ucapan & Doa Restu 💚</h3>
@@ -240,13 +240,23 @@ input,select,textarea{width:100%;border:2px solid #2F5D43;border-radius:12px;pad
 </div>
 </div>
 
-<!-- WISHES - BLUR JADI JELAS -->
 <div id="wishes"><div class="sec-title a-left">Wishes 💌</div>
 <div class="section a-blur" style="background:#FFF8E7"><h3>💬 <span id="wishCount">10</span> Ucapan Masuk</h3><div id="wishList">
 <div class="wish"><b>🌼 Rani 💚</b><span class="badge badge-hadir">✅ Hadir</span><small> • Baru aja</small><p>Happy wedding Aisyah & Rizky! Samawa ya, langgeng sampe kakek nenek! 🥹💚</p></div>
 <div class="wish"><b>🦋 Dita</b><span class="badge badge-hadir">✅ Hadir</span><small> • Baru aja</small><p>Finallyyy! Dari jaman LDR sampe nikah, ikut terharu banget. Selamat yaa!</p></div>
 <div class="wish"><b>💒 Fajar</b><span class="badge badge-tidak">❌ Tidak Hadir</span><small> • Baru aja</small><p>Selamat Rizky! Maaf gabisa dateng, doa terbaik buat kalian! 🎉</p></div>
 </div></div>
+</div>
+
+<!-- POPUP WEDDING GIFT -->
+<div class="modal" id="giftModal" onclick="if(event.target===this) closeGift()">
+<div class="modal-box">
+<div style="text-align:center"><span style="font-size:36px">💝</span><h3 style="font-family:'DM Serif Display';font-size:26px;margin:8px 0">Wedding Gift</h3><p style="font-size:13px;line-height:1.6;color:#555">Makasih banyak atas doa & hadiahnya!<br>Semoga dibalas berlipat ganda ya 💚</p></div>
+<div class="gift-card"><span style="font-size:24px">👰‍♀️</span><br><b>Rekening Mempelai Wanita</b><p>BCA<br><b style="font-size:20px">123 456 7890</b><br>a.n Aisyah Putri</p><button class="copy-btn" onclick="copyGift('1234567890','Rek Aisyah')">📋 Salin No. Rek Aisyah</button></div>
+<div class="gift-card"><span style="font-size:24px">🤵‍♂️</span><br><b>Rekening Mempelai Pria</b><p>BCA<br><b style="font-size:20px">987 654 3210</b><br>a.n Rizky Pratama</p><button class="copy-btn" onclick="copyGift('9876543210','Rek Rizky')">📋 Salin No. Rek Rizky</button></div>
+<div class="gift-card"><span style="font-size:24px">🏠</span><br><b>Kirim Hadiah Fisik</b><p>Jl. Melati No. 12, RT 03 / RW 05<br>Kebayoran Baru, Jakarta Selatan<br>12120</p><button class="copy-btn" onclick="copyGift('Jl. Melati No. 12, RT 03 / RW 05, Kebayoran Baru, Jakarta Selatan 12120','Alamat')">📋 Salin Alamat</button></div>
+<button onclick="closeGift()" style="width:100%;background:#FFF8E7;color:#2F5D43;border:2px solid #2F5D43;padding:13px;border-radius:100px;font-weight:700;cursor:pointer">✖️ Tutup</button>
+</div>
 </div>
 
 <div class="checker"></div>
@@ -285,6 +295,9 @@ function bukaUndangan(){
   document.getElementById('musicBtn').innerText='⏸️';playing=true;
   setTimeout(startObserver,500);
 }
+function openGift(){document.getElementById('giftModal').classList.add('open')}
+function closeGift(){document.getElementById('giftModal').classList.remove('open')}
+function copyGift(teks,nama){navigator.clipboard.writeText(teks).then(()=>alert(nama+' udah ke-copy! 💚')).catch(()=>alert(teks))}
 let curSlide=0;const slides=document.querySelectorAll('#slideshow img');const dots=document.querySelectorAll('#dots span');
 function goSlide(n){curSlide=n;slides.forEach((im,i)=>im.classList.toggle('active',i===n));dots.forEach((d,i)=>d.classList.toggle('active',i===n))}
 function nextSlide(){goSlide((curSlide+1)%slides.length)}
