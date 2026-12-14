@@ -53,7 +53,8 @@ h1 span{display:block}
 .pill:active{transform:scale(1.15) rotate(-3deg)}
 input,select,textarea{width:100%;border:2px solid #2F5D43;border-radius:12px;padding:12px;margin-bottom:10px;font-family:inherit;background:#FFF8E7}
 .gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.gallery img{width:100%;height:160px;object-fit:cover;border-radius:14px;border:2px solid #2F5D43}
+.gallery img{width:100%;height:170px;object-fit:cover;border-radius:14px;border:2px solid #2F5D43;transition:transform .3s}
+.gallery img:active{transform:scale(1.05)}
 .footer{padding:18px;font-size:12px;opacity:.8}
 .sec-title{font-family:'DM Serif Display';font-size:32px;margin:26px 0 4px}
 .reveal{opacity:0;transform:translateY(35px) scale(.97);transition:all .7s cubic-bezier(.2,.8,.2,1)}
@@ -107,7 +108,6 @@ input,select,textarea{width:100%;border:2px solid #2F5D43;border-radius:12px;pad
 <span style="font-size:22px"><span class="spin-slow">✦</span> 🌼 <span class="spin-slow">✦</span></span>
 <p style="letter-spacing:3px;font-weight:700;font-size:12px;margin-top:10px">✦ THE WEDDING OF ✦</p>
 <h1 style="font-size:64px">Aisyah<br><span>& Rizky</span></h1>
-<!-- FOTO COVER - WEDDING INDO SAGE GREEN -->
 <img class="cover-photo" src="https://invi.id/wp-content/uploads/user/1159/207670/1001455607-89969.webp">
 <p style="font-size:14px">Selasa, 15 Desember 2026<br>Jakarta Selatan</p>
 <div style="margin-top:18px;background:#fff;border:2px solid #2F5D43;border-radius:16px;padding:14px 22px">
@@ -124,7 +124,6 @@ input,select,textarea{width:100%;border:2px solid #2F5D43;border-radius:12px;pad
 <div style="position:relative"><span class="st" style="left:16px;top:10px">✦</span><span class="st" style="right:16px;top:10px">✦</span><h1 class="shimmer" style="-webkit-text-stroke:0;text-shadow:none">Aisyah<span>& Rizky</span></h1><p class="sub">are tying the knot 🌸</p><p style="margin-bottom:12px">Hai <b id="toName">Kamu</b>! 🫶 Kamu diundang!</p></div>
 <div class="photo-wrap reveal show">
 <span class="st" style="left:-4px;top:-10px">🦋</span><span class="st" style="right:-4px;top:-10px">🦋</span><span class="st" style="left:-6px;bottom:20px">🌼</span><span class="st" style="right:-6px;bottom:20px">💚</span>
-<!-- SLIDESHOW - WEDDING INDO -->
 <div class="slideshow" id="slideshow">
 <img src="https://invi.id/wp-content/uploads/user/1159/207670/1001455607-89969.webp" class="active">
 <img src="https://assets.satumomen.com/images/galleries/600297-gallery-eyV80eGX0d.jpg">
@@ -140,11 +139,8 @@ input,select,textarea{width:100%;border:2px solid #2F5D43;border-radius:12px;pad
 <div id="quote" class="section reveal" style="text-align:center;border-radius:80px 80px 20px 20px"><h3>Quote 💌</h3><p style="line-height:1.7">"Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang."</p><b style="display:block;margin-top:12px">Q.S. Ar-Rum: 21</b></div>
 
 <div id="mempelai"><div class="sec-title reveal">Mempelai <span class="float">💍</span></div>
-<!-- AISYAH - CEWE INDO -->
 <div class="section reveal-left" style="text-align:center"><img src="https://reflectionphotography.co.id/wp-content/uploads/2024/08/tema-pre-wedding-indoor.jpg" style="width:110px;height:110px;object-fit:cover;border-radius:100px;border:2px solid #2F5D43"><h3 style="margin-top:8px">Aisyah Putri</h3><p style="font-size:14px">Putri Kedua dari<br>Bapak H. Ahmad & Ibu Hj. Siti</p><span class="pill">@aisyah.putri</span></div>
-<!-- RIZKY - COWO INDO -->
 <div class="section reveal-right" style="text-align:center"><img src="https://ulemanti.id/wp-content/uploads/2026/08/IMG_3857-280kb.jpg" style="width:110px;height:110px;object-fit:cover;border-radius:100px;border:2px solid #2F5D43"><h3 style="margin-top:8px">Rizky Pratama</h3><p style="font-size:14px">Putra Pertama dari<br>Bapak H. Budi & Ibu Hj. Rina</p><span class="pill">@rizky.pratama</span></div>
-<!-- LOVE STORY - FOTO INDO -->
 <div class="section reveal"><h3>💘 Our Love Story</h3>
 <div class="story-item"><img src="https://assets.satumomen.com/images/galleries/600297-gallery-eyV80eGX0d.jpg"><div><b>2022 • First Meet 🙈</b><br><span style="font-size:13px">Ketemu gak sengaja, sok cool sok cuek padahal salting.</span></div></div>
 <div class="story-item"><img src="https://dl.kaskus.id/akcdn.detik.net.id/community/media/visual/2018/11/04/99a483ce-c8c4-4dea-af07-fca14edf0e6d.jpeg?w=770&q=90"><div><b>2023 • Jadian 💬</b><br><span style="font-size:13px">Ditembak jam 00.00, dibales "HAHA IYA" tapi beneran IYA.</span></div></div>
@@ -159,14 +155,23 @@ input,select,textarea{width:100%;border:2px solid #2F5D43;border-radius:12px;pad
 <div class="flex reveal"><div class="qr"><img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://maps.google.com/?q=Gedung+Serbaguna+Mahkota+Jakarta+Selatan"><p style="font-size:10px;margin-top:6px">SCAN FOR<br>LOCATION</p></div><div class="count"><small>COUNTDOWN TO OUR BIG DAY</small><div class="count-grid"><div><b id="d">00</b><span>DAYS</span></div><div><b id="h">00</b><span>H</span></div><div><b id="m">00</b><span>M</span></div><div><b id="s">00</b><span>S</span></div></div></div></div>
 </div>
 
+<!-- RESEPSI - DRESSCODE UDAH DIHAPUS -->
 <div id="resepsi"><div class="sec-title reveal">Resepsi <span class="float">🎉</span></div>
 <div class="date-box reveal"><b>SELASA, 15 DESEMBER 2026 • 11.00 - 13.00 WIB</b><p>GEDUNG SERBAGUNA MAHKOTA, JAKARTA SELATAN</p><a class="btn" href="https://maps.google.com/?q=Gedung+Serbaguna+Mahkota+Jakarta+Selatan" target="_blank">📍 Buka Maps</a></div>
-<div class="section reveal"><h3>👗 Dresscode</h3><span class="pill">Sage Green</span><span class="pill">Pastel Pink</span><span class="pill">Cream</span><span class="pill">Lilac</span><p style="margin-top:10px;font-size:14px">Casual • Pastel • Comfy. Jangan pake putih ya, itu jatah pengantin 😜</p></div>
 <div class="section reveal" style="text-align:center"><h3>💸 Kirim Hadiah</h3><p>BCA - 123 456 7890<br>a.n Aisyah Putri</p><button class="btn" onclick="navigator.clipboard.writeText('1234567890');alert('Udah ke-copy!')">📋 Salin No. Rek</button></div>
 </div>
 
-<!-- GALERI - WEDDING INDO -->
-<div id="galeri"><div class="sec-title reveal">Our Moments <span class="float">📸</span></div><div style="padding:0 16px" class="reveal"><div class="gallery"><img src="https://invi.id/wp-content/uploads/user/1159/207670/1001455607-89969.webp"><img src="https://dwpinsider.com/wp-content/uploads/2024/07/Indonesia.png"><img src="https://weddingmarket.com/storage/images/artikelideacontent/new/6b96b594ebe9704c297a28c5ceb4218c7360289c.webp"><img src="https://images.weddingku.com/images/upload/products/images/44403-vbqd7hgts4u5.jpg?v=1"></div></div></div>
+<!-- GALERI - UDAH DITAMBAH JADI 8 FOTO -->
+<div id="galeri"><div class="sec-title reveal">Our Moments <span class="float">📸</span></div><p style="font-size:13px;opacity:.7;margin-bottom:10px">Tap foto buat zoom 💚</p><div style="padding:0 16px" class="reveal"><div class="gallery">
+<img src="https://invi.id/wp-content/uploads/user/1159/207670/1001455607-89969.webp">
+<img src="https://dwpinsider.com/wp-content/uploads/2024/07/Indonesia.png">
+<img src="https://weddingmarket.com/storage/images/artikelideacontent/new/6b96b594ebe9704c297a28c5ceb4218c7360289c.webp">
+<img src="https://images.weddingku.com/images/upload/products/images/44403-vbqd7hgts4u5.jpg?v=1">
+<img src="https://assets.satumomen.com/images/galleries/600297-gallery-eyV80eGX0d.jpg">
+<img src="https://dl.kaskus.id/akcdn.detik.net.id/community/media/visual/2018/11/04/99a483ce-c8c4-4dea-af07-fca14edf0e6d.jpeg?w=770&q=90">
+<img src="https://reflectionphotography.co.id/wp-content/uploads/2024/08/tema-pre-wedding-indoor.jpg">
+<img src="https://ulemanti.id/wp-content/uploads/2026/08/IMG_3857-280kb.jpg">
+</div></div></div>
 
 <div id="rsvp"><div class="sec-title reveal">RSVP <span class="float">💌</span></div>
 <div class="section reveal" style="background:#2F5D43;color:#FFF8E7">
