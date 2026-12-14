@@ -55,7 +55,6 @@ input,select,textarea{width:100%;border:2px solid #2F5D43;border-radius:12px;pad
 .gallery img:active{transform:scale(1.05)}
 .footer{padding:18px;font-size:12px;opacity:.8}
 .sec-title{font-family:'DM Serif Display';font-size:32px;margin:26px 0 4px}
-/* ANIMASI DILAMBATIN LAGI - DARI 3.5s JADI 4.5s */
 .a-fade{opacity:0;transition:opacity 4.5s ease}
 .a-fade.show{opacity:1}
 .a-up{opacity:0;transform:translateY(100px);transition:opacity 4.5s ease,transform 4.5s cubic-bezier(.2,.8,.2,1)}
@@ -118,6 +117,14 @@ body.opened .open-anim{opacity:1;transform:translateY(0)}
 .gift-card p{font-size:14px;margin:6px 0;line-height:1.6}
 .copy-btn{background:#2F5D43;color:#fff;border:none;padding:10px 18px;border-radius:100px;font-weight:700;font-size:13px;cursor:pointer;width:100%;margin-top:8px}
 .copy-btn:active{transform:scale(.96)}
+.big-box{margin:16px;background:#FFF8E7;border:2.5px solid #2F5D43;border-radius:26px;padding:22px 14px;overflow:hidden}
+.big-box .inner{border:1.5px dashed #7A9B84;border-radius:18px;padding:16px 8px}
+.divider{display:flex;align-items:center;gap:10px;margin:22px 6px;color:#7A9B84;font-size:12px;letter-spacing:2px;font-weight:700}
+.divider:before,.divider:after{content:"";flex:1;height:1.5px;background:#7A9B84}
+.event-title{font-family:'DM Serif Display';font-size:34px;margin:6px 0 14px}
+.event-date{background:#fff;border:2px solid #2F5D43;border-radius:16px;padding:16px;margin:0 6px}
+.event-date b{font-size:18px}
+.event-date p{font-size:12px;letter-spacing:1px;margin-top:8px}
 .nav{position:fixed;bottom:0;left:0;right:0;background:#FFF8E7;border-top:2px solid #2F5D43;display:flex;z-index:999;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .nav::-webkit-scrollbar{display:none}
 .nav a{flex:1;min-width:70px;text-decoration:none;color:#2F5D43;padding:8px 4px 7px;font-size:11px;white-space:nowrap;display:block;text-align:center}
@@ -207,18 +214,27 @@ body.opened .open-anim{opacity:1;transform:translateY(0)}
 </div>
 </div>
 
-<div id="akad"><div class="sec-title a-left">Akad Nikah 💒</div>
-<div class="date-box a-up"><b>SELASA, 15 DESEMBER 2026 • 09.00 - 11.00 WIB</b><p>GEDUNG SERBAGUNA MAHKOTA, JAKARTA SELATAN</p></div>
-<div class="flex">
+<!-- 1 KOTAK GEDE - CUMA AKAD + RESEPSI, WEDDING GIFT UDAH MISAH -->
+<div id="akad">
+<div class="big-box a-zoom">
+<div class="inner">
+<div class="event-title a-left">Akad Nikah 💒</div>
+<div class="event-date a-up"><b>SELASA, 15 DESEMBER 2026 • 09.00 - 11.00 WIB</b><p>GEDUNG SERBAGUNA MAHKOTA, JAKARTA SELATAN</p></div>
+<div style="display:flex;gap:10px;margin:16px 6px;align-items:stretch">
 <div class="qr a-left"><img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://maps.google.com/?q=Gedung+Serbaguna+Mahkota+Jakarta+Selatan"><p style="font-size:10px;margin-top:6px">SCAN FOR<br>LOCATION</p></div>
 <div class="count a-right"><small>COUNTDOWN TO OUR BIG DAY</small><div class="count-grid"><div><b id="d">00</b><span>DAYS</span></div><div><b id="h">00</b><span>H</span></div><div><b id="m">00</b><span>M</span></div><div><b id="s">00</b><span>S</span></div></div></div>
 </div>
+<div class="divider">✦ SAVE THE DATE ✦</div>
+<div id="resepsi">
+<div class="event-title a-right">Resepsi 🎉</div>
+<div class="event-date a-fade"><b>SELASA, 15 DESEMBER 2026 • 11.00 - 13.00 WIB</b><p>GEDUNG SERBAGUNA MAHKOTA, JAKARTA SELATAN</p><a class="btn" href="https://maps.google.com/?q=Gedung+Serbaguna+Mahkota+Jakarta+Selatan" target="_blank">📍 Buka Maps</a></div>
+</div>
+</div>
+</div>
 </div>
 
-<div id="resepsi"><div class="sec-title a-right">Resepsi 🎉</div>
-<div class="date-box a-fade"><b>SELASA, 15 DESEMBER 2026 • 11.00 - 13.00 WIB</b><p>GEDUNG SERBAGUNA MAHKOTA, JAKARTA SELATAN</p><a class="btn" href="https://maps.google.com/?q=Gedung+Serbaguna+Mahkota+Jakarta+Selatan" target="_blank">📍 Buka Maps</a></div>
+<!-- WEDDING GIFT - MISAH, DI LUAR KOTAK GEDE -->
 <div class="section a-down" style="text-align:center"><h3 style="text-align:center">💝 Wedding Gift</h3><p style="text-align:center;font-size:14px;line-height:1.6">Kehadiran kamu udah hadiah terindah buat kita.<br>Tapi kalo mau kasih tanda sayang, boleh banget lewat sini 💚</p><button class="btn" onclick="openGift()">🎁 Buka Wedding Gift</button></div>
-</div>
 
 <div id="galeri"><div class="sec-title a-up">Our Moments 📸</div><p style="font-size:13px;opacity:.7;margin-bottom:10px">Tap foto buat zoom 💚</p><div style="padding:0 16px" class="a-rotate"><div class="gallery">
 <img src="https://invi.id/wp-content/uploads/user/1159/207670/1001455607-89969.webp">
