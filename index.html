@@ -37,7 +37,7 @@ h1 span{display:block}
 .date-box b{font-size:19px;letter-spacing:.5px}
 .date-box p{font-size:13px;letter-spacing:1px;margin-top:8px}
 .flex{display:flex;gap:10px;padding:0 16px;align-items:stretch}
-.qr{background:#fff;border:2px solid #2F5D43;border-radius:14px;padding:10px;width:110px}
+.qr{background:#fff;border:2px solid #2F5D43;border-radius:14px;padding:10px;width:110px;flex-shrink:0}
 .qr img{width:100%}
 .count{flex:1;background:#7A9B84;border-radius:16px;padding:12px;color:#FFF8E7}
 .count small{font-size:11px;letter-spacing:1px}
@@ -57,12 +57,11 @@ input,select,textarea{width:100%;border:2px solid #2F5D43;border-radius:12px;pad
 .gallery img:active{transform:scale(1.05)}
 .footer{padding:18px;font-size:12px;opacity:.8}
 .sec-title{font-family:'DM Serif Display';font-size:32px;margin:26px 0 4px}
-/* ANIMASI SELAMBAT VIDEO BOWIE - FADE PELAN BANGET */
 .reveal{opacity:0;transform:translateY(80px);transition:opacity 3.5s ease,transform 3.5s cubic-bezier(.2,.8,.2,1)}
 .reveal.show{opacity:1;transform:translateY(0)}
-.reveal-left{opacity:0;transform:translateX(-60px);transition:opacity 3.5s ease,transform 3.5s ease}
+.reveal-left{opacity:0;transform:translateX(-80px);transition:opacity 3.5s ease,transform 3.5s ease}
 .reveal-left.show{opacity:1;transform:translateX(0)}
-.reveal-right{opacity:0;transform:translateX(60px);transition:opacity 3.5s ease,transform 3.5s ease}
+.reveal-right{opacity:0;transform:translateX(80px);transition:opacity 3.5s ease,transform 3.5s ease}
 .reveal-right.show{opacity:1;transform:translateX(0)}
 .reveal-up{opacity:0 !important;transform:translateY(100px) !important;transition:opacity 4s ease,transform 4s cubic-bezier(.2,.8,.2,1) !important}
 .reveal-up.show{opacity:1 !important;transform:translateY(0) !important}
@@ -186,9 +185,14 @@ input,select,textarea{width:100%;border:2px solid #2F5D43;border-radius:12px;pad
 </div>
 </div>
 
+<!-- AKAD - HITUNGAN MUNDUR DARI SAMPING -->
 <div id="akad"><div class="sec-title reveal">Akad Nikah <span class="float">💒</span></div>
 <div class="date-box reveal"><b>SELASA, 15 DESEMBER 2026 • 09.00 - 11.00 WIB</b><p>GEDUNG SERBAGUNA MAHKOTA, JAKARTA SELATAN</p></div>
-<div class="flex reveal"><div class="qr"><img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://maps.google.com/?q=Gedung+Serbaguna+Mahkota+Jakarta+Selatan"><p style="font-size:10px;margin-top:6px">SCAN FOR<br>LOCATION</p></div><div class="count"><small>COUNTDOWN TO OUR BIG DAY</small><div class="count-grid"><div><b id="d">00</b><span>DAYS</span></div><div><b id="h">00</b><span>H</span></div><div><b id="m">00</b><span>M</span></div><div><b id="s">00</b><span>S</span></div></div></div></div>
+<!-- INI YANG DIRUBAH: QR dari KIRI, COUNTDOWN dari KANAN -->
+<div class="flex">
+<div class="qr reveal-left"><img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://maps.google.com/?q=Gedung+Serbaguna+Mahkota+Jakarta+Selatan"><p style="font-size:10px;margin-top:6px">SCAN FOR<br>LOCATION</p></div>
+<div class="count reveal-right"><small>COUNTDOWN TO OUR BIG DAY</small><div class="count-grid"><div><b id="d">00</b><span>DAYS</span></div><div><b id="h">00</b><span>H</span></div><div><b id="m">00</b><span>M</span></div><div><b id="s">00</b><span>S</span></div></div></div>
+</div>
 </div>
 
 <div id="resepsi"><div class="sec-title reveal">Resepsi <span class="float">🎉</span></div>
