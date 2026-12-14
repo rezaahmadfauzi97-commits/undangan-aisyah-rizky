@@ -4,145 +4,210 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sender Kit - Aisyah & Rizky</title>
-<!-- OG IMAGE -->
-<meta property="og:title" content="Aisyah & Rizky - The Wedding">
-<meta property="og:description" content="Minggu, 15 Desember 2026 | Gedung Serbaguna Mahkota, Jakarta Selatan. Buka undangan nya ya! 🤎">
-<meta property="og:image" content="https://images.unsplash.com/photo-1519741497674-611481863552?w=1200&h=630&fit=crop&q=80">
-<meta property="og:image:secure_url" content="https://images.unsplash.com/photo-1519741497674-611481863552?w=1200&h=630&fit=crop&q=80">
-<meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:type" content="website">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Great+Vibes&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Poppins',sans-serif;background:#F8EDE6;color:#2E1205;min-height:100vh}
-.top{max-width:480px;margin:auto;padding:20px 16px 0;text-align:center}
-.cover{width:100%;height:220px;object-fit:cover;border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,.15)}
-h1{font-family:'Great Vibes',cursive;font-size:52px;line-height:1;margin:14px 0 4px}
-.sub{letter-spacing:4px;font-size:11px;font-weight:800;color:#8B4A2F}
-.card{max-width:480px;margin:16px auto;background:#fff;border-radius:22px;padding:20px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
-label{font-size:12px;font-weight:800;letter-spacing:1px;color:#8B4A2F}
-input{width:100%;padding:15px;border:2px solid #E8C9B5;border-radius:14px;margin-top:8px;font-size:16px;font-family:'Poppins';outline:none}
-input:focus{border-color:#8B4A2F}
-.preview{margin-top:16px;border:1.5px solid #E8C9B5;border-radius:16px;overflow:hidden;text-align:left;display:flex;gap:0;background:#FFFDF8}
-.preview img{width:110px;height:110px;object-fit:cover}
-.preview-txt{padding:12px}
-.preview-txt b{font-size:14px;line-height:1.3;display:block}
-.preview-txt p{font-size:12px;color:#777;margin-top:4px;line-height:1.4}
-.linkbox{background:#FFF6EF;border:1.5px dashed #C67B5C;border-radius:12px;padding:12px;margin-top:12px;font-size:13px;word-break:break-all;color:#6B2E0F}
-.btn{width:100%;padding:14px;border:none;border-radius:100px;font-weight:800;font-size:14px;margin-top:10px;cursor:pointer}
-.btn-brown{background:#6B2E0F;color:#fff}
-.btn-green{background:#25D366;color:#fff}
-.btn-outline{background:#fff;color:#6B2E0F;border:2px solid #6B2E0F}
-.row{display:flex;gap:10px}
-.row .btn{flex:1}
-.badge{display:inline-block;background:#D9FF4B;padding:6px 12px;border-radius:100px;font-size:11px;font-weight:800;margin-top:10px}
-.list-item{background:#fff;border-radius:16px;padding:14px;margin-top:10px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 14px rgba(0,0,0,.06);text-align:left}
-.list-item b{font-size:14px}
-.list-item span{font-size:12px;color:#888}
-.mini{padding:8px 12px;border-radius:100px;border:1px solid #E8C9B5;background:#fff;font-size:12px;font-weight:700;cursor:pointer}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#2E1205;color:#fff;padding:12px 18px;border-radius:100px;font-size:13px;font-weight:700;z-index:99;display:none;white-space:nowrap}
+body{font-family:'Space Grotesk',sans-serif;background:#FFF8E7;color:#2F5D43;padding:20px 16px 40px;max-width:520px;margin:0 auto}
+h1{font-family:'DM Serif Display';font-size:42px;line-height:1;text-align:center;margin:10px 0 4px}
+.sub{text-align:center;font-size:13px;opacity:.8;margin-bottom:18px}
+.card{background:#fff;border:2px solid #2F5D43;border-radius:20px;padding:18px;margin-bottom:14px}
+.card h3{font-family:'DM Serif Display';font-size:22px;margin-bottom:10px}
+label{font-size:12px;font-weight:700;letter-spacing:1px}
+input,select,textarea{width:100%;border:2px solid #2F5D43;border-radius:12px;padding:12px;margin:6px 0 12px;font-family:inherit;background:#FFF8E7;font-size:14px}
+.linkbox{background:#FFF8E7;border:2px dashed #7A9B84;border-radius:12px;padding:12px;font-size:13px;word-break:break-all;margin-bottom:10px}
+.btn{width:100%;background:#2F5D43;color:#fff;border:none;padding:14px;border-radius:100px;font-weight:700;font-size:14px;cursor:pointer;margin-bottom:8px}
+.btn:active{transform:scale(.97)}
+.btn2{width:100%;background:#fff;color:#2F5D43;border:2px solid #2F5D43;padding:12px;border-radius:100px;font-weight:700;font-size:13px;cursor:pointer;margin-bottom:8px}
+.btn2.active{background:#2F5D43;color:#fff}
+.tab{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto}
+.tab button{flex:1;white-space:nowrap;border:2px solid #2F5D43;background:#fff;color:#2F5D43;border-radius:100px;padding:8px 10px;font-weight:700;font-size:12px;cursor:pointer}
+.tab button.active{background:#2F5D43;color:#fff}
+.preview{background:#FFF8E7;border-radius:14px;padding:14px;font-size:13px;line-height:1.7;white-space:pre-wrap;margin-bottom:12px}
+.guest{display:flex;gap:8px;align-items:center;background:#FFF8E7;border:2px solid #2F5D43;border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:14px}
+.guest.done{opacity:.5;text-decoration:line-through}
+.guest input{width:20px;height:20px;accent-color:#2F5D43;margin:0}
+.guest b{flex:1;text-align:left}
+.guest button{background:none;border:none;font-size:16px;cursor:pointer}
+.tip{font-size:12px;line-height:1.6;opacity:.8}
 </style>
 </head>
 <body>
-<div class="top">
-<img class="cover" src="https://undangan-aisyah-rizky.vercel.app/IMG_0380.PNG">
-<p class="sub">SENDER KIT • THE WEDDING OF</p>
-<h1>Aisyah & Rizky</h1>
-<p style="font-size:13px;font-weight:600">Minggu, 15 Desember 2026 • Jakarta Selatan</p>
-<span class="badge">✨ <span id="totalTamu">0</span> TAMU DIBUAT</span>
+
+<h1>Aisyah<br>& Rizky</h1>
+<p class="sub">✦ SENDER KIT • 15 DESEMBER 2026 • JAKARTA SELATAN ✦</p>
+
+<div class="card">
+<h3>🔗 1. Generator Link Tamu</h3>
+<label>LINK UTAMA UNDANGAN</label>
+<input id="baseLink" value="https://undangan-aisyah-rizky.vercel.app/">
+<label>NAMA TAMU</label>
+<input id="guestName" placeholder="Contoh: Kak Rani & Keluarga" oninput="genLink()">
+<label>LINK JADI:</label>
+<div class="linkbox" id="finalLink">Isi nama tamu dulu ya...</div>
+<button class="btn" onclick="copyLink()">📋 Salin Link</button>
+<button class="btn2" onclick="addGuest()">➕ Tambah ke Daftar Kirim</button>
 </div>
 
 <div class="card">
-<label>👤 NAMA TAMU</label>
-<input id="nama" placeholder="Contoh: Kak Sarah & Keluarga" oninput="buatLink()">
-<p style="font-size:12px;color:#888;margin-top:8px">Ketik nama, link otomatis jadi. Bisa tambahin “& Keluarga” / “+ Pasangan”.</p>
-
-<!-- PREVIEW KAYA DI WA -->
-<div class="preview">
-<img src="https://undangan-aisyah-rizky.vercel.app/IMG_0380.PNG">
-<div class="preview-txt">
-<b id="previewTitle">Aisyah & Rizky - The Wedding</b>
-<p id="previewDesc">Kepada Yth: <span id="previewNama">Tamu Undangan</span><br>undangan-aisyah-rizky.vercel.app</p>
+<h3>💬 2. Template Chat WA</h3>
+<div class="tab">
+<button class="active" onclick="setTpl('santai',this)">😎 Santai</button>
+<button onclick="setTpl('formal',this)">🙏 Formal</button>
+<button onclick="setTpl('keluarga',this)">👨‍👩‍👧 Keluarga</button>
+<button onclick="setTpl('temen',this)">🔥 Temen</button>
 </div>
-</div>
-
-<div class="linkbox" id="link">https://undangan-aisyah-rizky.vercel.app/?to=Tamu+Undangan</div>
-
-<div class="row">
-<button class="btn btn-brown" onclick="salin()">📋 SALIN LINK</button>
-<button class="btn btn-green" onclick="kirimWA()">💬 WHATSAPP</button>
-</div>
-<button class="btn btn-outline" onclick="simpanTamu()">＋ SIMPAN KE DAFTAR TAMU</button>
+<div class="preview" id="previewMsg">Pilih template dulu ya...</div>
+<button class="btn" onclick="copyMsg()">📋 Salin Pesan</button>
+<button class="btn2" onclick="openWA()">💚 Kirim Langsung ke WA</button>
+<p class="tip">Tips: Isi dulu Nama Tamu di atas, biar link di dalam pesan otomatis keisi nama tamu nya!</p>
 </div>
 
 <div class="card">
-<div style="display:flex;justify-content:space-between;align-items:center">
-<b>📋 DAFTAR TAMU</b>
-<button class="mini" onclick="hapusSemua()">Hapus Semua</button>
-</div>
-<input id="cari" placeholder="🔍 Cari nama tamu..." oninput="renderList()" style="margin-top:12px">
-<div id="list"></div>
-<p id="empty" style="font-size:13px;color:#999;margin-top:14px;text-align:center">Belum ada tamu. Ketik nama di atas, terus tap Simpan.</p>
+<h3>✅ 3. Daftar Kirim</h3>
+<p class="tip" style="margin-bottom:10px"><span id="sentCount">0</span> terkirim dari <span id="totalCount">0</span> tamu • Centang kalo udah di kirim!</p>
+<div id="guestList"></div>
+<button class="btn2" onclick="clearDone()">🧹 Hapus yang udah terkirim</button>
 </div>
 
-<p style="text-align:center;font-size:12px;color:#999;padding:0 20px 30px">Link yang di copy udah ada foto nya (OG Image) kalo di paste di WA 🤎</p>
-<div class="toast" id="toast">Link tersalin! ✅</div>
+<div class="card">
+<h3>📌 4. Caption Buat Story / IG</h3>
+<div class="preview">💚 WE'RE GETTING MARRIED!
+
+Aisyah & Rizky
+Selasa, 15 Desember 2026
+Gedung Serbaguna Mahkota, Jakarta Selatan
+
+Undangan lengkap nya di bio ya!
+See you there! 🥹✨
+
+# AisyahRizkyWedding #15Desember2026</div>
+<button class="btn2" onclick="copyText(this.parentElement.querySelector('.preview').innerText,'Caption')">📋 Salin Caption</button>
+</div>
 
 <script>
-let tamu = JSON.parse(localStorage.getItem('tamu_aisyah_rizky')||'[]');
-function buatLink(){
-  let nama = document.getElementById('nama').value.trim() || 'Tamu Undangan';
-  let link = 'https://undangan-aisyah-rizky.vercel.app/?to=' + encodeURIComponent(nama);
-  document.getElementById('link').innerText = link;
-  document.getElementById('previewNama').innerText = nama;
-  document.getElementById('totalTamu').innerText = tamu.length;
-  return link;
+let curTpl='santai';
+let guests=JSON.parse(localStorage.getItem('aisyah_guests')||'[]');
+function getLink(){
+  let base=document.getElementById('baseLink').value.trim().replace(/\/$/,'')+'/';
+  let name=document.getElementById('guestName').value.trim();
+  if(!name) return base;
+  return base+'?to='+encodeURIComponent(name);
 }
-function showToast(t){
-  let el=document.getElementById('toast'); el.innerText=t; el.style.display='block';
-  setTimeout(()=>el.style.display='none',2000);
+function genLink(){
+  document.getElementById('finalLink').innerText=getLink();
+  updatePreview();
 }
-function salin(){
-  let link=buatLink();
-  navigator.clipboard.writeText(link).then(()=>showToast('Link tersalin! Tinggal paste di WA ✅'));
+function copyLink(){
+  navigator.clipboard.writeText(getLink()).then(()=>alert('Link ke-copy! 💚'));
 }
-function kirimWA(){
-  let nama=document.getElementById('nama').value.trim()||'Tamu Undangan';
-  let link=buatLink();
-  let pesan='Halo '+nama+'! 💌\n\nKamu diundang ke pernikahan kami!\n\n✨ Aisyah & Rizky\n📅 Minggu, 15 Desember 2026\n📍 Gedung Serbaguna Mahkota, Jakarta Selatan\n\nBuka undangan nya di sini ya:\n'+link+'\n\nDitunggu kehadiran nya! 🤎';
-  window.open('https://wa.me/?text='+encodeURIComponent(pesan),'_blank');
+function templates(){
+  let name=document.getElementById('guestName').value.trim()||'Kamu';
+  let link=getLink();
+  return {
+santai:`Hai ${name}! 🫶
+
+Aku Aisyah & Rizky, kita mau nikah nih! 🥹💚
+
+Boleh minta doa restu nya ya, undangan nya di sini:
+${link}
+
+Ditunggu kehadiran nya di 15 Desember 2026 ya!
+Makasih banyak! 🙏✨`,
+formal:`Assalamualaikum Wr. Wb.
+Yth. Bapak / Ibu / Saudara/i ${name},
+
+Dengan hormat, kami mengundang Bapak / Ibu / Saudara/i untuk hadir di acara pernikahan kami:
+
+Aisyah Putri & Rizky Pratama
+Selasa, 15 Desember 2026
+Gedung Serbaguna Mahkota, Jakarta Selatan
+
+Undangan lengkap dapat dilihat di:
+${link}
+
+Merupakan kehormatan bagi kami apabila Bapak / Ibu / Saudara/i berkenan hadir.
+Terima kasih.
+
+Wassalamualaikum Wr. Wb.
+Aisyah & Rizky`,
+keluarga:`Halo ${name}! 👨‍👩‍👧💚
+
+Keluarga besar kita mau nambah anggota baru nih!
+Aisyah & Rizky mau nikah!
+
+📅 Selasa, 15 Desember 2026
+📍 Gedung Serbaguna Mahkota, Jakarta Selatan
+
+Undangan nya di sini ya:
+${link}
+
+Wajib dateng ya, ditunggu! 🥹🙏`,
+temen:`WOYYY ${name}! 🔥
+
+FINALLY GUE NIKAH! 😭💚
+
+Aisyah & Rizky
+15 Desember 2026
+Jakarta Selatan
+
+Undangan nya nih:
+${link}
+
+LO WAJIB DATENG! Gak ada alasan! Dress code: Pastel / Comfy ya!
+See you! 🥳`
+  }
 }
-function simpanTamu(){
-  let nama=document.getElementById('nama').value.trim();
-  if(!nama){ alert('Isi nama tamu dulu ya!'); return; }
-  if(tamu.includes(nama)){ alert('Nama ini udah ada!'); return; }
-  tamu.unshift(nama);
-  localStorage.setItem('tamu_aisyah_rizky',JSON.stringify(tamu));
-  renderList(); showToast('Tamu tersimpan! ✅');
-  document.getElementById('nama').value=''; buatLink();
+function setTpl(t,btn){
+  curTpl=t;
+  document.querySelectorAll('.tab button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  updatePreview();
 }
-function hapusTamu(nama){
-  tamu=tamu.filter(x=>x!==nama);
-  localStorage.setItem('tamu_aisyah_rizky',JSON.stringify(tamu));
-  renderList();
+function updatePreview(){
+  document.getElementById('previewMsg').innerText=templates()[curTpl];
 }
-function hapusSemua(){
-  if(!confirm('Hapus semua daftar tamu?')) return;
-  tamu=[]; localStorage.setItem('tamu_aisyah_rizky','[]'); renderList();
+function copyMsg(){
+  navigator.clipboard.writeText(templates()[curTpl]).then(()=>alert('Pesan ke-copy! 💚'));
 }
-function renderList(){
-  let q=(document.getElementById('cari').value||'').toLowerCase();
-  let filtered=tamu.filter(x=>x.toLowerCase().includes(q));
-  document.getElementById('totalTamu').innerText=tamu.length;
-  document.getElementById('empty').style.display=filtered.length?'none':'block';
-  document.getElementById('list').innerHTML=filtered.map(n=>{
-    let link='https://undangan-aisyah-rizky.vercel.app/?to='+encodeURIComponent(n);
-    return '<div class="list-item"><div><b>'+n+'</b><br><span style="word-break:break-all">'+link+'</span></div><div style="display:flex;gap:6px;margin-left:8px"><button class="mini" onclick="navigator.clipboard.writeText(\''+link+'\').then(()=>showToast(\'Link '+n+' tersalin!\'))">Salin</button><button class="mini" onclick="hapusTamu(\''+n.replace(/\'/g,"")+'\')">✕</button></div></div>';
-  }).join('');
+function copyText(txt,label){
+  navigator.clipboard.writeText(txt).then(()=>alert(label+' ke-copy! 💚'));
 }
-buatLink(); renderList();
+function openWA(){
+  let msg=encodeURIComponent(templates()[curTpl]);
+  window.open('https://wa.me/?text='+msg,'_blank');
+}
+function addGuest(){
+  let n=document.getElementById('guestName').value.trim();
+  if(!n){alert('Isi nama tamu dulu!');return}
+  if(guests.find(g=>g.name===n)){alert('Udah ada di daftar!');return}
+  guests.push({name:n,done:false});
+  saveGuests();
+  document.getElementById('guestName').value='';
+  genLink();
+}
+function renderGuests(){
+  let list=document.getElementById('guestList');
+  document.getElementById('totalCount').innerText=guests.length;
+  document.getElementById('sentCount').innerText=guests.filter(g=>g.done).length;
+  if(!guests.length){list.innerHTML='<p class="tip">Belum ada tamu. Tambah dari generator di atas ya!</p>';return}
+  list.innerHTML='';
+  guests.forEach((g,i)=>{
+    let d=document.createElement('div');
+    d.className='guest'+(g.done?' done':'');
+    d.innerHTML=`<input type="checkbox" ${g.done?'checked':''} onchange="toggleGuest(${i})"><b>${g.name}</b><button onclick="copyGuestLink(${i})">📋</button><button onclick="delGuest(${i})">🗑️</button>`;
+    list.appendChild(d);
+  });
+}
+function toggleGuest(i){guests[i].done=!guests[i].done;saveGuests()}
+function delGuest(i){guests.splice(i,1);saveGuests()}
+function copyGuestLink(i){
+  let base=document.getElementById('baseLink').value.trim().replace(/\/$/,'')+'/';
+  let link=base+'?to='+encodeURIComponent(guests[i].name);
+  navigator.clipboard.writeText(link).then(()=>alert('Link '+guests[i].name+' ke-copy!'));
+}
+function clearDone(){guests=guests.filter(g=>!g.done);saveGuests()}
+function saveGuests(){localStorage.setItem('aisyah_guests',JSON.stringify(guests));renderGuests()}
+genLink();renderGuests();
 </script>
 </body>
 </html>
