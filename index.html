@@ -142,11 +142,11 @@ body.opened .open-anim{opacity:1;transform:translateY(0)}
 @keyframes coverUp{to{opacity:1;transform:translateY(0)}}
 .cover-checker{position:fixed;top:0;left:0;right:0;height:42px;background:repeating-conic-gradient(#5F8A6E 0% 25%,#FFF8E7 0% 50%) 50% / 42px 42px;border-bottom:2px solid #2F5D43;animation:slideCheck 3s linear infinite;z-index:3}
 .cover-checker.b{top:auto;bottom:0;border-bottom:none;border-top:2px solid #2F5D43}
-/* JUDUL COVER FIX - GAK NUMPUK LAGI */
-.cover-title{font-family:'DM Serif Display',serif;font-size:50px;line-height:1.15;font-weight:400;color:#2F5D43;margin:12px 0 0;letter-spacing:.5px}
-.cover-title span{display:block;margin-top:4px}
+/* JUDUL COVER - MATIIN STROKE + SHADOW BIAR GAK DOBEL, KASIH KOTAK PUTIH BIAR JELAS */
+.cover-title{font-family:'DM Serif Display',serif;font-size:46px;line-height:1.2;font-weight:400;color:#2F5D43;margin:12px 0 0;letter-spacing:.5px;-webkit-text-stroke:0 !important;text-shadow:none !important;background:rgba(255,248,231,.92);padding:14px 22px 16px;border:2px solid #2F5D43;border-radius:20px;box-shadow:4px 4px 0 #2F5D43}
+.cover-title span{display:block;margin-top:2px}
 .cover-photo{width:145px;height:145px;object-fit:cover;border:3px solid #2F5D43;border-radius:100px;box-shadow:5px 5px 0 #2F5D43;margin:14px 0}
-.cover-date{font-size:14px;font-weight:700;color:#2F5D43}
+.cover-date{font-size:14px;font-weight:700;color:#2F5D43;background:rgba(255,248,231,.9);padding:6px 14px;border-radius:100px}
 .cover-btn{background:#2F5D43;color:#fff;border:2px solid #fff;border-radius:100px;padding:17px 36px;font-family:inherit;font-weight:700;font-size:17px;cursor:pointer;box-shadow:0 8px 0 #1e3d2c,0 10px 25px rgba(0,0,0,.25);margin-top:16px;position:relative;z-index:5}
 .cover-btn:active{transform:scale(.94)}
 </style>
@@ -164,7 +164,7 @@ body.opened .open-anim{opacity:1;transform:translateY(0)}
 <p class="cover-anim c2" style="letter-spacing:3px;font-weight:700;font-size:12px;margin-top:8px;color:#2F5D43">✦ THE WEDDING OF ✦</p>
 <h1 class="cover-title cover-anim c3">Aisyah<br><span>& Rizky</span></h1>
 <img class="cover-photo cover-anim c4" src="https://invi.id/wp-content/uploads/user/1159/207670/1001455607-89969.webp">
-<p class="cover-date cover-anim c5">Selasa, 15 Desember 2026<br>Jakarta Selatan</p>
+<p class="cover-date cover-anim c5">Selasa, 15 Desember 2026 • Jakarta Selatan</p>
 <div class="cover-anim c5" style="margin-top:14px;background:#fff;border:2px solid #2F5D43;border-radius:16px;padding:12px 22px">
 <p style="font-size:12px;letter-spacing:1px">KEPADA YTH.<br>BAPAK / IBU / SAUDARA/I</p>
 <b style="font-size:22px" id="toNameCover">Tamu Undangan</b>
